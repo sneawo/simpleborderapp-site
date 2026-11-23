@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Simple Border – Changelog</title>
     <meta name="description"
-        content="See what’s new in Simple Border, including iPhone Duo and iPad editing layouts, smoother previews, and saving improvements.">
+        content="See what’s new in Simple Border. Version 9.0.0 adds double borders for photos and videos and improves media imports and exports.">
     <link rel="icon" href="i/favicon.png" sizes="32x32" type="image/png">
     <link rel="canonical" href="https://simpleborder.app/changelog.html">
     <meta property="og:title" content="Simple Border – Changelog">
-    <meta property="og:description" content="New in 8.8.0: more room to edit on iPhone Duo and iPad, smoother previews, and saving improvements.">
+    <meta property="og:description" content="Pair two colors in a double border for photos and videos. See the charcoal and white frame in Simple Border 9.0.0.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://simpleborder.app/changelog.html">
     <meta property="og:image" content="https://simpleborder.app/i/og-image.png">
@@ -294,6 +294,40 @@
             letter-spacing: -.4px;
         }
 
+        .double-border-story {
+            display: grid;
+            gap: 20px 28px;
+            align-items: start;
+        }
+
+        .double-border-story p + p,
+        .double-border-story ul {
+            margin-top: 12px;
+        }
+
+        .double-border-story figure {
+            width: min(100%, 280px);
+            margin: 0 auto;
+        }
+
+        .double-border-story img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .double-border-story figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        @media (min-width: 660px) {
+            .double-border-story {
+                grid-template-columns: minmax(0, 1fr) minmax(200px, 34%);
+            }
+        }
+
         .release-screens {
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -477,10 +511,10 @@
 </head>
 
 <body>
-    <a class="promo-bar" href="changelog.html#release-8-8-0">
+    <a class="promo-bar" href="changelog.html#release-9-0-0">
         <div class="promo-inner">
-            <span class="promo-kicker">New in 8.8.0</span>
-            <span class="promo-copy">More room to edit on iPhone Duo and iPad.</span>
+            <span class="promo-kicker">New in 9.0.0</span>
+            <span class="promo-copy">Frame photos and videos with a double border.</span>
         </div>
     </a>
     <div class="wrap">
@@ -510,6 +544,32 @@
         </nav>
 
         <ul class="changelog" aria-label="Changelog">
+
+            <li class="entry">
+                <article class="detail" id="release-9-0-0" aria-labelledby="release-9-0-0-title">
+                    <div class="container">
+                        <div class="versionline"><span class="app">Simple Border</span> <span class="version">9.0.0</span></div>
+                        <h2 class="release-title" id="release-9-0-0-title">Double borders for photos and videos</h2>
+                        <div class="double-border-story">
+                            <div>
+                                <p>A thin inner line can keep a pale photo from blending into a white frame.
+                                    Choose <strong>Inner border</strong> in the editor and give it a color from your photo.
+                                    Then choose <strong>Outer border</strong> and make it wider.</p>
+                                <p>Each border has its own width and color. For a softer edge, you can blur either one.</p>
+                                <ul>
+                                    <li>Media imports and video exports are more reliable.</li>
+                                    <li>Fixed an issue that could make some HDR photos appear black after saving.</li>
+                                </ul>
+                            </div>
+                            <figure id="double-border-example">
+                                <img src="i/changelog/v9.0.0/charcoal-and-white.webp" width="800" height="1134"
+                                    decoding="async" alt="A sleeping white cat framed by a thin charcoal line and a wide white outer border">
+                                <figcaption>A charcoal inner border keeps the white fur distinct from the white frame.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </article>
+            </li>
             <li class="entry">
                 <article class="detail" id="release-8-8-0" aria-labelledby="release-8-8-0-title">
                     <div class="container">
