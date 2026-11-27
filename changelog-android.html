@@ -278,6 +278,47 @@
             }
         }
 
+        .release-title {
+            margin: 0;
+            font-size: clamp(22px, 4vw, 28px);
+            line-height: 1.25;
+            letter-spacing: -.4px;
+        }
+
+        .double-border-story {
+            display: grid;
+            gap: 20px 28px;
+            align-items: start;
+        }
+
+        .double-border-story p + p,
+        .double-border-story ul {
+            margin-top: 12px;
+        }
+
+        .double-border-story figure {
+            width: min(100%, 280px);
+            margin: 0 auto;
+        }
+
+        .double-border-story img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .double-border-story figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        @media (min-width: 660px) {
+            .double-border-story {
+                grid-template-columns: minmax(0, 1fr) minmax(200px, 34%);
+            }
+        }
+
         .metadata {
             display: flex;
             align-items: center;
@@ -403,6 +444,30 @@
         </nav>
 
         <ul class="changelog" aria-label="Android changelog">
+            <li class="entry">
+                <article class="detail" id="release-3-0-0" aria-labelledby="release-3-0-0-title">
+                    <div class="container">
+                        <div class="versionline"><time datetime="2026-11-26">26.11.2026</time> • <span class="app">Simple Border</span> <span
+                                class="version">3.0.0</span></div>
+                        <h2 class="release-title" id="release-3-0-0-title">Double borders for photos and videos</h2>
+                        <div class="double-border-story">
+                            <div>
+                                <p>A thin inner line can keep a pale photo from blending into a white frame.
+                                    Tap the nested-squares button beside the width slider to select <strong>Inner border</strong>.
+                                    Widen it slightly and give it a color from your photo. Then tap the button again
+                                    to select <strong>Outer border</strong> and make it wider.</p>
+                                <p>Each border has its own width and color. For a softer edge, you can blur either one.</p>
+                            </div>
+                            <figure id="double-border-example">
+                                <img src="i/changelog/v9.0.0/charcoal-and-white.webp" width="800" height="1134"
+                                    decoding="async" alt="A sleeping white cat framed by a thin charcoal line and a wide white outer border">
+                                <figcaption>A charcoal inner border keeps the white fur distinct from the white frame.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </article>
+            </li>
+
             <li class="entry">
                 <article class="detail" id="release-2-1-0">
                     <div class="container">
