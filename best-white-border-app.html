@@ -354,24 +354,25 @@
         }
 
         .test-figure {
-            margin: 20px 0 4px;
+            max-width: 400px;
+            margin: 24px auto;
         }
 
         .test-figure img {
             display: block;
-            width: min(100%, 620px);
+            width: 100%;
             height: auto;
-            margin: 0 auto;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: #fff;
         }
 
         .test-figure figcaption {
-            max-width: 620px;
-            margin: 10px auto 0;
+            margin-top: 8px;
             color: var(--muted);
-            font-size: 13px;
+            font-size: 14px;
+        }
+
+        .test-figure a {
+            color: var(--accent);
+            text-decoration: underline;
         }
 
         .app-meta {
@@ -615,6 +616,12 @@
             <p class="subtitle">We framed the same Sony ZV-E10 photo in six iPhone apps. Four produced a 4:5
                 image. Whitagram and No Crop produced square images. Only Simple Border’s export kept both the
                 camera details and the location.</p>
+            <figure class="test-figure">
+                <img src="i/comparisons/simple-border-sony-zv-e10-test.jpg" width="1240" height="1550"
+                    fetchpriority="high" alt="Purple flowers photographed with a Sony ZV-E10 inside a white frame">
+                <figcaption>Simple Border export · 4:5 canvas · 5% white border.
+                    <a href="#export-results">Compare all six photo exports</a>.</figcaption>
+            </figure>
             <p class="app-meta">Written by the developer of Simple Border, one of the six apps compared.
                 Photo exports tested in August 2026. Guide updated <time datetime="2026-11-29">November 29, 2026</time>.</p>
 
@@ -1049,7 +1056,7 @@
                         general metadata but removed location.</p>
                 </div>
                 <div class="table-wrap">
-                    <table class="compare-table results-table">
+                    <table id="export-results" class="compare-table results-table">
                         <thead>
                             <tr>
                                 <th>App</th>
@@ -1136,15 +1143,8 @@
                     <li>Save each output, then compare pixel dimensions, file size, camera details, and location.
                         Inspect the image at full size as well.</li>
                 </ol>
-                <figure class="test-figure">
-                    <img src="i/comparisons/simple-border-sony-zv-e10-test.jpg" width="1240" height="1550"
-                        loading="lazy"
-                        alt="Sony ZV-E10 flower photo exported by Simple Border in a 4:5 frame with a white border">
-                    <figcaption>Resized preview: 1240 &times; 1550. The measured Simple Border export was
-                        3059 &times; 3824, 1.1 MB, 4:5 with a 5% white border, and kept camera metadata and location.
-                        <a href="i/comparisons/simple-border-sony-zv-e10-test.jpg" download>Download this resized
-                            preview (JPEG)</a>.</figcaption>
-                </figure>
+                <p><a href="i/comparisons/simple-border-sony-zv-e10-test.jpg" download>Download the resized
+                        Sony photo preview</a> (JPEG, 1240 &times; 1550). The table above reports the original exports.</p>
             </section>
 
             <section class="section" aria-labelledby="official-sources">
