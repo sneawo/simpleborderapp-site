@@ -289,6 +289,18 @@
             font-size: 14px;
         }
 
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
         @media (max-width: 640px) {
             .promo-inner {
                 flex-direction: column;
@@ -577,17 +589,14 @@
         </main>
 
         <footer>
-            <div>&copy; <span id="year"></span> Simple Border &middot; All rights reserved.</div>
-            <div>
-                <a href="/">Home</a> &middot;
-                <a href="how-to-add-borders-to-photos-on-iphone.html">iPhone border guide</a> &middot;
-                <a href="how-to-format-images-for-instagram-without-cropping.html">Instagram format guide</a> &middot;
-                <a href="changelog.html">Changelog</a> &middot;
-                <a href="how-to-add-borders-to-photos-without-losing-hdr-or-exif.html">HDR &amp; metadata guide</a> &middot;
-                <a href="mailto:support+simpleborder@sneawo.com">Support</a> &middot;
-                <a href="https://sneawo.com/privacy-policy.html" target="_blank" rel="noopener">Privacy</a> &middot;
+            <div>&copy; <span id="year"></span> <a href="/">Simple Border</a> &middot; All rights reserved.</div>
+            <nav aria-label="Footer">
+                <a href="/#guides">Guides</a>
+                <a href="changelog.html">Changelog</a>
+                <a href="mailto:support+simpleborder@sneawo.com">Support</a>
+                <a href="https://sneawo.com/privacy-policy.html" target="_blank" rel="noopener">Privacy</a>
                 <a href="https://sneawo.com/terms.html" target="_blank" rel="noopener">Terms</a>
-            </div>
+            </nav>
         </footer>
     </div>
     <script>

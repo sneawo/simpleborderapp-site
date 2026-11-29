@@ -613,6 +613,18 @@
             flex-wrap: wrap;
         }
 
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
         .pill {
             display: inline-flex;
             align-items: center;
@@ -927,7 +939,7 @@
             </div>
         </section>
 
-        <section class="guides" aria-labelledby="guides-title">
+        <section id="guides" class="guides" aria-labelledby="guides-title">
             <h3 id="guides-title">Guides</h3>
             <div class="guide-grid">
                 <a class="guide-card" href="how-to-format-images-for-instagram-without-cropping.html">
@@ -1087,18 +1099,13 @@
 
         <footer>
             <div>© <span id="year"></span> Simple Border · All rights reserved.</div>
-            <div>
-                <a href="changelog.html">Changelog</a> ·
-                <a href="how-to-format-images-for-instagram-without-cropping.html">Instagram format guide</a> ·
-                <a href="how-to-add-borders-to-photos-on-iphone.html">How to add borders on iPhone</a> ·
-                <a href="how-to-add-black-borders-to-photos.html">Black border guide</a> ·
-                <a href="how-to-prepare-instagram-carousel-photos-on-iphone.html">Instagram carousel guide</a> ·
-                <a href="best-white-border-app.html">Best white border app</a> ·
-                <a href="how-to-add-borders-to-photos-without-losing-hdr-or-exif.html">HDR &amp; metadata guide</a> ·
-                <a href="mailto:support+simpleborder@sneawo.com">Support</a> ·
-                <a href="https://sneawo.com/privacy-policy.html" target="_blank" rel="noopener">Privacy</a> ·
+            <nav aria-label="Footer">
+                <a href="/#guides">Guides</a>
+                <a href="changelog.html">Changelog</a>
+                <a href="mailto:support+simpleborder@sneawo.com">Support</a>
+                <a href="https://sneawo.com/privacy-policy.html" target="_blank" rel="noopener">Privacy</a>
                 <a href="https://sneawo.com/terms.html" target="_blank" rel="noopener">Terms</a>
-            </div>
+            </nav>
         </footer>
     </div>
     <script>
