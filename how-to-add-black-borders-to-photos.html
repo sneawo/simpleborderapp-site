@@ -4,9 +4,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>How to Add Black Borders or Black Bars to Photos – Simple Border</title>
+    <title>How to Add a Black Border to a Photo on iPhone or Android</title>
     <meta name="description"
-        content="Add a black border, black bars, or a black frame to a photo without cropping. Follow these steps in Simple Border on iPhone or Android.">
+        content="Add a black frame on all four sides or black bars above and below a photo. See both exports and the exact settings for iPhone and Android.">
     <link rel="icon" href="i/favicon.png" sizes="32x32" type="image/png">
     <link rel="canonical" href="https://simpleborder.app/how-to-add-black-borders-to-photos.html">
     <meta property="og:title" content="How to Add a Black Border or Black Bars to a Photo">
@@ -77,8 +77,7 @@
         }
 
         .promo-copy,
-        .subtitle,
-        .intro p {
+        .subtitle {
             color: var(--muted);
         }
 
@@ -165,23 +164,6 @@
             font-size: 17px;
         }
 
-        .intro {
-            margin-bottom: 28px;
-        }
-
-        .intro p {
-            margin: 0 0 12px;
-            font-size: 17px;
-        }
-
-        .quick-answer {
-            padding: 18px;
-            border-left: 3px solid var(--accent);
-            border-radius: 0 12px 12px 0;
-            background: rgba(126, 231, 135, .07);
-            color: var(--fg);
-        }
-
         .section {
             margin: 30px 0;
             padding: 20px;
@@ -239,24 +221,27 @@
             margin-top: 16px;
         }
 
-        .comparison-card {
-            padding: 16px;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            background: #101014;
+        .comparison-grid figure {
+            margin: 0;
+            min-width: 0;
         }
 
-        .comparison-card h3 {
-            margin-top: 0;
-        }
-
-        .comparison-card img {
+        .comparison-grid img {
             display: block;
             width: 100%;
             height: auto;
-            margin-top: 14px;
             border: 1px solid var(--border);
             border-radius: 10px;
+        }
+
+        .comparison-grid figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+        }
+
+        .comparison-grid strong {
+            display: block;
+            color: var(--fg);
         }
 
         .faq-item+.faq-item {
@@ -312,7 +297,7 @@
             }
 
             .comparison-grid {
-                grid-template-columns: 1fr;
+                gap: 10px;
             }
         }
     </style>
@@ -324,7 +309,7 @@
       "@type": "HowTo",
       "name": "How to add a black border or black bars to a photo",
       "description": "Step-by-step instructions for adding a black border, black frame, or black bars to a photo without cropping.",
-      "dateModified": "2026-10-14",
+      "dateModified": "2026-11-29",
       "image": "https://simpleborder.app/i/how-to/black-border-color-picker.jpg",
       "totalTime": "PT2M",
       "tool": [
@@ -431,16 +416,28 @@
 
         <main>
             <h1 class="page-title">How to add a black border or black bars to a photo</h1>
-            <p class="subtitle">Keep the full photo visible with a black frame or fit it into a new shape with black
-                bars.</p>
+            <p class="subtitle" id="quick-answer-title">On iPhone or Android, open your photo in Simple Border and
+                choose black in the color picker. Increase the frame size to add black around all four sides.
+                To add bars above and below a landscape photo, choose a square canvas and set the frame size to 0.</p>
 
-            <section class="intro" aria-labelledby="quick-answer-title">
-                <h2 id="quick-answer-title" class="quick-answer">Quick answer: choose your photo in Simple Border,
-                    select an aspect ratio, and pick black. Increase the frame size for a border, or set it to 0 for
-                    black bars.</h2>
-                <p>A black border can create a gallery-style frame, separate a light photo from the background, or
-                    make a landscape or portrait image fit a social-media format with black bars instead of cropping.
-                </p>
+            <section aria-label="Two black border settings on the same photo" id="border-vs-bars">
+                <div class="comparison-grid">
+                    <figure>
+                        <img src="i/how-to/black-frame-example.jpg" width="1280" height="1280"
+                            alt="A coastal photo on a square canvas with black space on all four sides">
+                        <figcaption><strong>Black frame on all four sides</strong>Choose Square and increase
+                            the frame size until black shows on the left and right, too.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="i/how-to/black-bars-example.jpg" width="1280" height="1280"
+                            alt="The same coast extends to the left and right edges, with black bars above and below">
+                        <figcaption><strong>Black bars above and below</strong>Choose Square and leave the frame size
+                            at 0. The full width of the photo fills the canvas.</figcaption>
+                    </figure>
+                </div>
+                <p id="choose-black-border">To keep the photo’s original shape, choose <strong>Original</strong> and
+                    increase the frame size. For bars beside a portrait, choose a wider canvas and leave the size
+                    at <strong>0</strong>. If the canvas and photo have the same shape, there is no space for bars.</p>
                 <div class="store-links intro-store" aria-label="Get Simple Border">
                     <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" target="_blank"
                         rel="noopener" data-umami-event="app-store-download"
@@ -453,16 +450,6 @@
                         <img src="i/store-badges/google-play.svg" alt="Get it on Google Play">
                     </a>
                 </div>
-            </section>
-
-            <section class="section" aria-labelledby="choose-black-border">
-                <h2 id="choose-black-border">Which result do you want?</h2>
-                <p><strong>A frame on all four sides:</strong> choose <strong>Original</strong> and increase the frame
-                    size. <strong>Bars above and below a landscape photo:</strong> choose a taller canvas, such as
-                    square, and set the frame size to <strong>0</strong>. <strong>Bars beside a portrait photo:</strong>
-                    choose a wider canvas and set the frame size to <strong>0</strong>.</p>
-                <p>If the photo already matches the chosen ratio, a frame size of 0 leaves no unused space to fill.
-                    Increase the frame size if you still want a visible border. Compare the two examples below.</p>
             </section>
 
             <section class="section" aria-labelledby="black-border-steps">
@@ -483,29 +470,6 @@
                 <img class="guide-image" src="i/how-to/black-border-color-picker.jpg"
                     alt="Selecting black in Simple Border while previewing black bars around a landscape photo"
                     width="591" height="1280" loading="lazy">
-            </section>
-
-            <section class="section" aria-labelledby="border-vs-bars">
-                <h2 id="border-vs-bars">Black border vs. black bars</h2>
-                <div class="comparison-grid">
-                    <article class="comparison-card">
-                        <h3>Black border or frame</h3>
-                        <p>Add space around all four sides when you want a consistent, print-like frame. Choose the
-                            Original ratio and increase the border width.</p>
-                        <img src="i/how-to/black-frame-example.jpg"
-                            alt="Landscape photo with a uniform black frame around all four sides"
-                            width="1280" height="1280" loading="lazy">
-                    </article>
-                    <article class="comparison-card">
-                        <h3>Black bars</h3>
-                        <p>Add space mainly above and below or at the sides when the original photo does not match the
-                            chosen output ratio. Set the frame size to <strong>0</strong> so only the unused space becomes
-                            black bars. The full photo stays visible.</p>
-                        <img src="i/how-to/black-bars-example.jpg"
-                            alt="Landscape photo fitted into a square with black bars above and below"
-                            width="1280" height="1280" loading="lazy">
-                    </article>
-                </div>
             </section>
 
             <section class="section" aria-labelledby="aspect-ratio">
