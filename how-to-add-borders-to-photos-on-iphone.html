@@ -358,6 +358,36 @@
             outline: 2px solid var(--fg);
             outline-offset: 3px;
         }
+
+        .double-border-example {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(230px, 36%);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .double-border-example figure {
+            width: min(100%, 320px);
+            margin: 0 auto;
+        }
+
+        .double-border-example img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .double-border-example figcaption {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 640px) {
+            .double-border-example {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
     <script defer src="https://cloud.umami.is/script.js"
         data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706"></script>
@@ -367,7 +397,7 @@
     "@type": "HowTo",
     "name": "How to add borders to photos on iPhone without cropping",
     "description": "Step-by-step instructions for adding clean borders to photos on iPhone using the Simple Border app.",
-    "dateModified": "2026-11-02",
+    "dateModified": "2026-11-30",
     "image": "https://simpleborder.app/i/screenshots/1.jpeg",
     "totalTime": "PT2M",
     "tool": [
@@ -393,7 +423,13 @@
       {
         "@type": "HowToStep",
         "name": "Adjust border width and color",
-        "text": "Use the border slider to choose how thick you want the border and pick a color that matches your photo or brand."
+        "text": "If the border selector is visible, choose Outer border. Use the slider to set its width and the color picker to choose white, black, or a custom color. For a single frame, keep the inner border width at 0 or turn off Second border in Settings."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Optional: add a second border",
+        "text": "In Simple Border 9.0.0, select Inner border and give it a width above 0 and its own color. Select Outer border to adjust the surrounding frame separately. For a single frame, leave the inner border at 0.",
+        "url": "https://simpleborder.app/how-to-add-borders-to-photos-on-iphone.html#double-borders"
       },
       {
         "@type": "HowToStep",
@@ -456,7 +492,8 @@
                 </div>
             </section>
 
-            <p>Using iPad or iPhone Duo? <a href="#larger-editor">See how the larger editor works</a>.</p>
+            <p>Want two colors around the same photo? <a href="#double-borders">Add a double border</a>.
+                Using iPad or iPhone Duo? <a href="#larger-editor">See how the larger editor works</a>.</p>
 
             <section class="section" aria-labelledby="crop-vs-border">
                 <h2 id="crop-vs-border">Cropping vs. adding a border</h2>
@@ -497,9 +534,10 @@
                     <li><strong>Select an aspect ratio</strong><br>Choose the format you need – for example, square
                         (1:1),
                         vertical 4:5 for Instagram feed, or <em>Original</em> to keep your existing aspect ratio.</li>
-                    <li><strong>Adjust border width and color</strong><br>Drag the border slider until the frame looks
-                        right. Use the color picker to choose white, black, or any custom color that matches your
-                        image or brand.
+                    <li><strong>Adjust border width and color</strong><br>If the border selector is visible, choose
+                        <strong>Outer border</strong>. Use the slider to set its width and the color picker to choose
+                        white, black, or a custom color. For a single frame, keep the inner border width at
+                        <strong>0</strong> or turn off <strong>Second border</strong> in Settings.
                         <div style="margin: 12px 0; text-align: center;">
                             <img src="i/how-to/step3-4.jpeg"
                                 alt="Simple Border with 4:5 selected, a white border, and the frame-width slider"
@@ -507,6 +545,10 @@
                                 style="width: 100%; height: auto; max-width: 320px; border-radius: 12px; display: inline-block;">
                         </div>
                     </li>
+                    <li><strong>Optional: add a second border</strong><br>In Simple Border 9.0.0, select
+                        <strong>Inner border</strong> and give it a width above <strong>0</strong> and its own color.
+                        Select <strong>Outer border</strong> to adjust the surrounding frame separately. For a single
+                        frame, leave the inner border at <strong>0</strong>. <a href="#double-borders">See the two-color example below</a>.</li>
                     <li><strong>Export your bordered photo</strong><br>Tap <em>Share</em> or <em>Save</em> to export
                         your
                         image back to Photos, or share directly to Instagram, Messages, and other apps.</li>
@@ -524,6 +566,38 @@
                 </ul>
                 <p><small>Tip: If you often post in the same format, enable only your favorite aspect ratios in Simple
                         Border settings to make choosing even faster.</small></p>
+            </section>
+
+            <section class="section" aria-labelledby="double-borders">
+                <h2 id="double-borders">Add a double border with two colors</h2>
+                <div class="double-border-example">
+                    <div>
+                        <p>In Simple Border 9.0.0 on iPhone and iPad, the inner and outer borders each have their own
+                            width and color. A thin dark line inside a wider white frame can separate a pale subject
+                            from the surrounding border.</p>
+                        <ol>
+                            <li><strong>Choose the inner border.</strong> Tap the nested-square border selector beside
+                                the editing controls and choose <strong>Inner border</strong>. Move the width slider
+                                above <strong>0</strong>, then open the color picker and choose a dark color.</li>
+                            <li><strong>Set the outer frame.</strong> Choose <strong>Outer border</strong>, pick white,
+                                and adjust its width. Switching between the two lets you change either border separately.</li>
+                            <li><strong>Check the preview and save.</strong> Make sure both borders are visible, then
+                                save or share the finished photo.</li>
+                        </ol>
+                        <p><strong>No border selector?</strong> Open Settings and enable <strong>Second border</strong>.
+                            The inner border starts at width <strong>0</strong>, so increase it to make it visible.</p>
+                        <p><strong>Want one border again?</strong> Set the inner width back to <strong>0</strong>,
+                            or turn off <strong>Second border</strong> in Settings.</p>
+                        <p><small>Introduced in <a href="changelog.html#release-9-0-0">Simple Border 9.0.0</a>.
+                            The same independent border controls also work with supported videos.</small></p>
+                    </div>
+                    <figure>
+                        <img src="i/changelog/v9.0.0/charcoal-and-white.webp" width="800" height="1134"
+                            loading="lazy" decoding="async"
+                            alt="A sleeping white cat with a thin charcoal inner border and a wider white outer border">
+                        <figcaption>A charcoal line separates the white fur from the white outer frame.</figcaption>
+                    </figure>
+                </div>
             </section>
 
             <section class="section" aria-labelledby="larger-editor">
