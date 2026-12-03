@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>How to Add Borders to Photos on iPhone (Without Cropping) – Simple Border</title>
     <meta name="description"
-        content="Add white, black, or colored borders to iPhone photos without cropping. Choose a ratio, adjust the frame, and save. Includes examples and export-quality tips.">
+        content="Add a border to a photo directly from iPhone Photos. Find Simple Border in the Share sheet, fit the full photo in a 4:5 frame, and save a copy.">
     <link rel="icon" href="i/favicon.png" sizes="32x32" type="image/png">
     <link rel="canonical" href="https://simpleborder.app/how-to-add-borders-to-photos-on-iphone.html">
     <meta property="og:title" content="How to Add Borders to Photos on iPhone (Without Cropping)">
     <meta property="og:description"
-        content="Add white, black, or colored borders to iPhone photos without cropping. Follow the steps, compare before and after, and check your export.">
+        content="Start in iPhone Photos, use the Share sheet to open Simple Border, and keep the full photo in a 4:5 frame. See the steps and the finished street photo.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://simpleborder.app/how-to-add-borders-to-photos-on-iphone.html">
     <meta property="og:image" content="https://simpleborder.app/i/og-image.png">
@@ -196,6 +196,16 @@
             margin: 10px 0 0;
             color: var(--muted);
             font-size: 14px;
+        }
+
+        .share-examples img {
+            width: min(100%, 340px);
+            border-radius: 0;
+        }
+
+        .share-examples figcaption {
+            max-width: 340px;
+            margin-inline: auto;
         }
 
         .store-links {
@@ -397,7 +407,7 @@
     "@type": "HowTo",
     "name": "How to add borders to photos on iPhone without cropping",
     "description": "Step-by-step instructions for adding clean borders to photos on iPhone using the Simple Border app.",
-    "dateModified": "2026-11-30",
+    "dateModified": "2026-12-03",
     "image": "https://simpleborder.app/i/screenshots/1.jpeg",
     "totalTime": "PT2M",
     "tool": [
@@ -413,7 +423,8 @@
       {
         "@type": "HowToStep",
         "name": "Choose your photo",
-        "text": "Tap the Choose Media button to pick a photo from your library, or share a photo from the Photos app into Simple Border via the Share Sheet."
+        "text": "In Photos, open your photo and tap Share. Choose Simple Border in the apps row, then tap Open in Simple Border. You can also use Choose Media inside Simple Border.",
+        "url": "https://simpleborder.app/how-to-add-borders-to-photos-on-iphone.html#from-photos"
       },
       {
         "@type": "HowToStep",
@@ -434,7 +445,7 @@
       {
         "@type": "HowToStep",
         "name": "Export your bordered photo",
-        "text": "Tap Share or Save to export your image back to Photos or post directly to Instagram and other apps."
+        "text": "Tap Save to add a framed copy to Photos, or tap Share to send the result to another app."
       }
     ]
   }
@@ -492,8 +503,46 @@
                 </div>
             </section>
 
-            <p>Want two colors around the same photo? <a href="#double-borders">Add a double border</a>.
+            <p>Already looking at your photo? <a href="#from-photos">Start in the Photos Share sheet</a>.
+                Want two colors around the same photo? <a href="#double-borders">Add a double border</a>.
                 Using iPad or iPhone Duo? <a href="#larger-editor">See how the larger editor works</a>.</p>
+
+            <section class="section" aria-labelledby="from-photos">
+                <h2 id="from-photos">Add a border directly from iPhone Photos</h2>
+                <p>In the street photo below, the sunlit treetop sits near the upper edge and a scooter rider is
+                    crossing the bottom of the frame. To fit this tall photo in a 4:5 post, add white space on
+                    the sides so both details stay in the picture.</p>
+                <ol>
+                    <li>With Simple Border installed, open the photo in <strong>Photos</strong> and tap
+                        <strong>Share</strong>, the square with the upward arrow.</li>
+                    <li>Tap <strong>Simple Border</strong> in the row of apps. On the next screen, tap
+                        <strong>Open in Simple Border</strong>.</li>
+                    <li>Choose <strong>4:5</strong> and a white outer border. Set the border width to
+                        <strong>0</strong> to add only the side space this photo needs. If you have enabled a
+                        second border, leave its width at <strong>0</strong> as well.</li>
+                    <li>Tap <strong>Save</strong> for a framed copy in Photos, or <strong>Share</strong> to send
+                        it directly to another app.</li>
+                </ol>
+                <p>If Simple Border is missing from the row, swipe left across the apps and tap
+                    <strong>More</strong>. To keep it close at hand, add it to Favorites under
+                    <strong>Edit</strong>. <a href="https://support.apple.com/guide/iphone/iphc572ca489/ios">Apple’s guide to the Share menu</a>.</p>
+                <div class="comparison-grid share-examples">
+                    <figure>
+                        <img src="i/how-to/photos-share-sheet-simple-border.jpg" width="800" height="748"
+                            alt="Photos Share sheet with the Simple Border icon immediately to the right of Mail"
+                            loading="lazy" decoding="async">
+                        <figcaption>Look for the red Simple Border icon in the apps row. This screenshot is from
+                            a set of Berlin photos.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="i/how-to/street-photo-white-border-4x5.jpg" width="960" height="1200"
+                            alt="Street photo with white strips on both sides, a sunlit tree above and a scooter rider below"
+                            loading="lazy" decoding="async">
+                        <figcaption>The finished 4:5 street photo. The white strips on the left and right leave
+                            room for the full height of the original.</figcaption>
+                    </figure>
+                </div>
+            </section>
 
             <section class="section" aria-labelledby="crop-vs-border">
                 <h2 id="crop-vs-border">Cropping vs. adding a border</h2>
@@ -529,8 +578,7 @@
                             data-umami-event="app-store-download" data-umami-event-location="howto-steps">Simple
                             Border</a> from the App Store and open the app.</li>
                     <li><strong>Choose your photo</strong><br>Tap the <strong>Choose Media</strong> button to pick a
-                        photo from your library, or share a photo from the Photos app into Simple Border via the Share
-                        Sheet.</li>
+                        photo from your library, or <a href="#from-photos">start in the Photos Share sheet</a>.</li>
                     <li><strong>Select an aspect ratio</strong><br>Choose the format you need – for example, square
                         (1:1),
                         vertical 4:5 for Instagram feed, or <em>Original</em> to keep your existing aspect ratio.</li>
