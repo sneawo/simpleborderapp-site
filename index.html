@@ -20,8 +20,6 @@
     <!-- Smart App Banner (iOS Safari) -->
     <meta name="apple-itunes-app"
         content="app-id=6451375021, affiliate-data=pt=124097192&amp;ct=website-home&amp;mt=8">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-        crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <style>
         :root {
@@ -324,17 +322,12 @@
             gap: 10px;
         }
 
-        .features .feature-icon {
-            color: var(--accent);
-            font-size: 18px;
-            line-height: 1;
-        }
-
-        .features .feature-icon.fa-stack {
+        .feature-icon {
             flex: none;
-            width: 2em;
-            font-size: 9px;
-            line-height: 2em;
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            color: var(--accent);
         }
 
         .features ul {
@@ -641,7 +634,12 @@
             display: inline-flex;
             gap: 2px;
             color: #f7c948;
-            font-size: 12px;
+        }
+
+        .rating-stars svg {
+            width: 13.5px;
+            height: 12px;
+            fill: currentColor;
         }
 
         @media (max-width: 880px) {
@@ -817,11 +815,11 @@
                 <div class="badges">
                     <span class="pill">
                         <span class="rating-stars" role="img" aria-label="4.6 out of 5 stars">
-                            <i class="fa-solid fa-star" aria-hidden="true"></i>
-                            <i class="fa-solid fa-star" aria-hidden="true"></i>
-                            <i class="fa-solid fa-star" aria-hidden="true"></i>
-                            <i class="fa-solid fa-star" aria-hidden="true"></i>
-                            <i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i>
+                            <svg aria-hidden="true"><use href="i/icons.svg#star"></use></svg>
+                            <svg aria-hidden="true"><use href="i/icons.svg#star"></use></svg>
+                            <svg aria-hidden="true"><use href="i/icons.svg#star"></use></svg>
+                            <svg aria-hidden="true"><use href="i/icons.svg#star"></use></svg>
+                            <svg aria-hidden="true"><use href="i/icons.svg#star-half-stroke"></use></svg>
                         </span>
                         <span aria-hidden="true">·</span>
                         <span>530+ App Store ratings</span>
@@ -839,7 +837,7 @@
         <section id="features" class="features">
             <div class="grid">
                 <div class="card">
-                    <h3><i class="fa-solid fa-crop feature-icon" aria-hidden="true"></i><span>No-crop framing</span>
+                    <h3><svg class="feature-icon" aria-hidden="true"><use href="i/icons.svg#crop"></use></svg><span>No-crop framing</span>
                     </h3>
                     <p>Choose aspect ratios like square, 4:5, 3:4, 9:16, and more. Borders are added as pixels, so the
                         original
@@ -847,52 +845,48 @@
                 </div>
                 <div class="card">
                     <h3>
-                        <span class="fa-stack feature-icon" aria-hidden="true">
-                            <i class="fa-regular fa-square-full fa-stack-2x"></i>
-                            <i class="fa-regular fa-square-full fa-stack-1x"></i>
-                        </span>
+                        <svg class="feature-icon" aria-hidden="true"><use href="i/icons.svg#double-border"></use></svg>
                         <span>Double borders</span>
                     </h3>
                     <p>On iPhone and iPad, pair two colors and set the width of each border to give photos and videos
                         a gallery-style frame. <a href="changelog.html#double-border-example">See an example</a>.</p>
                 </div>
                 <div class="card">
-                    <h3><i class="fa-solid fa-star feature-icon" aria-hidden="true"></i><span>HDR highlights preserved</span>
+                    <h3><svg class="feature-icon" aria-hidden="true"><use href="i/icons.svg#star"></use></svg><span>HDR highlights preserved</span>
                     </h3>
                     <p>Keep full resolution and preserve bright HDR highlights when adding borders to supported
                         photos and videos on iOS and macOS. Choose SDR whenever you prefer.</p>
                 </div>
                 <div class="card">
-                    <h3><i class="fa-solid fa-bolt feature-icon" aria-hidden="true"></i><span>Fast workflow</span></h3>
+                    <h3><svg class="feature-icon" aria-hidden="true"><use href="i/icons.svg#bolt"></use></svg><span>Fast workflow</span></h3>
                     <p>Ask Siri to frame and share your latest photo, or use Shortcuts, automations, and the Action
                         Button with your last border style.</p>
                 </div>
                 <div class="card">
-                    <h3><i class="fa-solid fa-palette feature-icon" aria-hidden="true"></i><span>Custom colors</span>
+                    <h3><svg class="feature-icon" aria-hidden="true"><use href="i/icons.svg#palette"></use></svg><span>Custom colors</span>
                     </h3>
                     <p>Match borders to your image or brand with a native color picker.</p>
                 </div>
                 <div class="card">
-                    <h3><i class="fa-solid fa-wind feature-icon" aria-hidden="true"></i><span>Soft blurred border</span>
+                    <h3><svg class="feature-icon" aria-hidden="true"><use href="i/icons.svg#wind"></use></svg><span>Soft blurred border</span>
                     </h3>
                     <p>Fill the border around your photo or video with a soft blur of the image instead of a solid
                         color — a cinematic look with no crop and full quality.</p>
                 </div>
                 <div class="card">
-                    <h3><i class="fa-solid fa-sliders feature-icon" aria-hidden="true"></i><span>Fine-tune exports</span>
+                    <h3><svg class="feature-icon" aria-hidden="true"><use href="i/icons.svg#sliders"></use></svg><span>Fine-tune exports</span>
                     </h3>
                     <p>Pick your export quality, choose a light or dark app theme, and adjust your watermark's opacity —
                         tune every export to taste.</p>
                 </div>
                 <div class="card">
-                    <h3><i class="fa-solid fa-layer-group feature-icon" aria-hidden="true"></i><span>Batch export
+                    <h3><svg class="feature-icon" aria-hidden="true"><use href="i/icons.svg#layer-group"></use></svg><span>Batch export
                             (Premium)</span></h3>
                     <p>Share up to 10 images or videos at once with Premium, including a one-time lifetime license
                         option.</p>
                 </div>
                 <div class="card">
-                    <h3><i class="fa-solid fa-shield-halved feature-icon"
-                            aria-hidden="true"></i><span>Privacy‑friendly</span></h3>
+                    <h3><svg class="feature-icon" aria-hidden="true"><use href="i/icons.svg#shield-halved"></use></svg><span>Privacy‑friendly</span></h3>
                     <p>No account needed. Your edits stay on device.</p>
                 </div>
             </div>
@@ -983,11 +977,11 @@
             <h3>5★ from creators like you</h3>
             <p class="reviews-subtitle">
                 <span class="rating-stars" role="img" aria-label="4.6 out of 5 stars">
-                    <i class="fa-solid fa-star" aria-hidden="true"></i>
-                    <i class="fa-solid fa-star" aria-hidden="true"></i>
-                    <i class="fa-solid fa-star" aria-hidden="true"></i>
-                    <i class="fa-solid fa-star" aria-hidden="true"></i>
-                    <i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i>
+                    <svg aria-hidden="true"><use href="i/icons.svg#star"></use></svg>
+                    <svg aria-hidden="true"><use href="i/icons.svg#star"></use></svg>
+                    <svg aria-hidden="true"><use href="i/icons.svg#star"></use></svg>
+                    <svg aria-hidden="true"><use href="i/icons.svg#star"></use></svg>
+                    <svg aria-hidden="true"><use href="i/icons.svg#star-half-stroke"></use></svg>
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>530+ ratings</span>
