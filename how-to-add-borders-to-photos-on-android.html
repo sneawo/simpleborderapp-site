@@ -4,12 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>How to Add Borders to Photos on Android (Without Cropping) – Simple Border</title>
-    <meta name="description" content="Add white, black, or colored borders to Android photos without cropping. Follow real app screenshots, save or share your photo, and find your exported files.">
+    <meta name="description" content="Add single or double borders to Android photos without cropping. Follow real screenshots, set each border’s width and color, and save or share your photo.">
     <link rel="icon" href="i/favicon.png" sizes="32x32" type="image/png">
     <link rel="canonical" href="https://simpleborder.app/how-to-add-borders-to-photos-on-android.html">
     <meta property="og:title" content="How to Add Borders to Photos on Android (Without Cropping)">
-    <meta property="og:description" content="Follow the Android editor step by step: choose a frame, adjust the width and color, then save or share. Includes help finding saved exports.">
+    <meta property="og:description" content="Follow the Android editor step by step, including double borders with separate widths and colors. Includes real screenshots and help finding saved exports.">
     <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2026-11-16">
+    <meta property="article:modified_time" content="2026-12-07">
     <meta property="og:url" content="https://simpleborder.app/how-to-add-borders-to-photos-on-android.html">
     <meta property="og:image" content="https://simpleborder.app/i/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -298,6 +300,8 @@
         .step-copy h3 { font-size: 19px; margin: 30px 0 8px; }
         .step-copy p { margin: 0 0 16px; }
         .step-copy a, .save-section a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .step-copy ol { padding-left: 22px; margin: 20px 0; }
+        .step-copy li { margin: 12px 0; }
         .step-copy dl { margin: 24px 0; }
         .step-copy dt { font-weight: 700; margin-top: 14px; }
         .step-copy dd { color: var(--muted); margin: 2px 0 0; }
@@ -333,7 +337,7 @@
     "description": "Choose a photo, set its border shape, width and color, then save or share it with Simple Border on Android.",
     "url": "https://simpleborder.app/how-to-add-borders-to-photos-on-android.html",
     "datePublished": "2026-11-16",
-    "dateModified": "2026-11-16",
+    "dateModified": "2026-12-07",
     "image": "https://simpleborder.app/i/how-to/android-border-editor.webp",
     "tool": [
       {
@@ -357,7 +361,7 @@
       {
         "@type": "HowToStep",
         "name": "Adjust the border width",
-        "text": "Move the slider below the format tiles to adjust the border width. Check the preview to see how much space surrounds your photo.",
+        "text": "If the nested-squares button is visible, select Outer border first; the larger square is highlighted when it is selected. Move the slider below the format tiles to make the outer border narrower or wider. Watch the preview as you adjust it.",
         "url": "https://simpleborder.app/how-to-add-borders-to-photos-on-android.html#border-width"
       },
       {
@@ -378,6 +382,22 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why can’t I see the second border on Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The inner border starts at width 0, so it is invisible until you increase its width. Select Inner border with the nested-squares button, raise the width above 0, and choose a different color from the outer frame. If the button is missing, open Settings with the gear icon and turn on Second border. Double borders require Simple Border 3.0.0 or later on Android."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I go back to a single border?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Select Inner border and move its width to 0. You can also turn off Second border in Settings to use only the outer frame. Adjust the outer width and color as usual."
+        }
+      },
       {
         "@type": "Question",
         "name": "Where are my saved photos and videos on Android?",
@@ -447,7 +467,7 @@
             </nav>
             <h1 class="page-title">How to add borders to photos on Android</h1>
             <p class="subtitle">A white frame, a black border, or a color from your photo. Keep the whole composition.</p>
-            <p class="updated">Updated <time datetime="2026-11-16">November 16, 2026</time></p>
+            <p class="updated">Updated <time datetime="2026-12-07">December 7, 2026</time></p>
             <section class="intro" aria-label="Quick answer">
                 <p class="quick-answer">Open a photo in Simple Border, choose the frame shape, then adjust the border
                     width and color. Tap <strong>Save</strong> to keep a copy on your Android device or
@@ -461,6 +481,7 @@
             <nav class="guide-nav" aria-label="On this page">
                 <a href="#choose-photo">Choose a photo and format</a>
                 <a href="#border-width">Set width and color</a>
+                <a href="#double-borders">Add a double border</a>
                 <a href="#save-photo">Save or share</a>
                 <a href="#android-saved-exports">Find saved files</a>
             </nav>
@@ -491,11 +512,11 @@
                 <section class="step-row" aria-labelledby="border-width">
                     <div class="step-copy">
                         <h2 id="border-width">3. Adjust the border width</h2>
-                        <p>Move the slider below the format tiles to make the border narrower or wider. Watch the preview as you adjust it.</p>
+                        <p>If the nested-squares button is visible, select <strong>Outer border</strong> first; the larger square is highlighted when it is selected. Move the slider below the format tiles to make the outer border narrower or wider. Watch the preview as you adjust it.</p>
                         <p>A fixed shape such as 1:1 or 4:5 can leave more space on two sides when your photo has a different shape. Choose <strong>Even</strong> if equal thickness on all four sides matters more than the final ratio.</p>
                         <h3 id="border-color">4. Choose a border color</h3>
                         <p>Tap the round color control beside the slider. Pick white, black, a suggested color, or use the color picker for a custom shade.</p>
-                        <p>Close the panel when you’re happy with the result. For a dark frame or bars, see the <a href="how-to-add-black-borders-to-photos.html">black-border guide</a>.</p>
+                        <p>Close the panel when you’re happy with the result. To use two colors, follow the <a href="#double-borders">double-border example below</a>. For a dark frame or bars, see the <a href="how-to-add-black-borders-to-photos.html">black-border guide</a>.</p>
                     </div>
                     <figure class="screen-figure">
                         <a class="screen-link" href="i/how-to/android-border-color-picker.webp" target="_blank" rel="noopener" aria-label="Open larger screenshot: Android border color panel with a cat photo, a warm gray frame, saved colors and suggested swatches">
@@ -514,8 +535,47 @@
                         inspect the saved image at full size if fine detail matters.</p>
                 </section>
             </div>
+            <section class="step-row" id="double-borders" aria-labelledby="double-border-title">
+                <div class="step-copy">
+                    <h2 id="double-border-title">Add a double border with two colors</h2>
+                    <p>In Simple Border 3.0.0 and later on Android, the inner and outer borders have separate width and color settings.
+                        A thin dark inner line can separate a pale photo from a wider white frame.</p>
+                    <p>The nested-squares button beside the color control switches between <strong>Inner border</strong> and
+                        <strong>Outer border</strong>. The highlighted square shows which one the slider and color control will change.</p>
+                    <p>To make the charcoal-and-white frame shown here:</p>
+                    <ol>
+                        <li>Choose <strong>Even</strong> in the format row.</li>
+                        <li>Tap the nested-squares button to select <strong>Inner border</strong>.
+                            Set its width to <strong>2</strong> and use the round color control to choose a dark gray.</li>
+                        <li>Tap the button again to select <strong>Outer border</strong>.
+                            Set its width to <strong>9</strong> and choose white.</li>
+                        <li>Check the preview, then tap <strong>Save</strong> to keep the bordered photo.</li>
+                    </ol>
+                    <p>You can adjust either border independently or choose <strong>Blur</strong> in its style panel.
+                        The same two-border controls are available for videos. See the
+                        <a href="changelog-android.html#release-3-0-0">Android 3.0.0 release notes</a>.</p>
+                    <p>Only seeing one frame? <a href="#missing-inner-border">Check the inner width and Second border setting</a>.</p>
+                </div>
+                <figure class="screen-figure">
+                    <a class="screen-link" href="i/how-to/android-double-border-editor.webp" target="_blank" rel="noopener"
+                        aria-label="Open larger screenshot: Android editor with a sleeping white cat, a thin charcoal inner border, and a wide white outer border">
+                        <img src="i/how-to/android-double-border-editor.webp" width="720" height="1600" loading="lazy" decoding="async"
+                            alt="Android editor showing a sleeping white cat with a charcoal inner border and a white outer border, Even selected, and outer width set to 9">
+                    </a>
+                    <figcaption>Android 3.0.0: Even, inner width 2 in charcoal, outer width 9 in white.
+                        The outer border is selected. <a href="i/how-to/android-double-border-editor.webp" target="_blank" rel="noopener">View larger screenshot</a>.</figcaption>
+                </figure>
+            </section>
             <section class="section faq" aria-labelledby="export-help">
-                <h2 id="export-help">Finding and keeping your exports</h2>
+                <h2 id="export-help">Border settings and saved exports</h2>
+                <div class="faq-item">
+                    <h3 id="missing-inner-border">Why can’t I see the second border on Android?</h3>
+                    <p>The inner border starts at width 0, so it is invisible until you increase its width. Select Inner border with the nested-squares button, raise the width above 0, and choose a different color from the outer frame. If the button is missing, open Settings with the gear icon and turn on Second border. Double borders require Simple Border 3.0.0 or later on Android.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 id="single-border">How do I go back to a single border?</h3>
+                    <p>Select Inner border and move its width to 0. You can also turn off Second border in Settings to use only the outer frame. Adjust the outer width and color as usual.</p>
+                </div>
                 <div class="faq-item">
                     <h3 id="android-saved-exports">Where are my saved photos and videos on Android?</h3>
                     <p>In Simple Border 2.1.0, new photos and videos are saved together in Pictures/Simple Border on Android 11 and later. On Android 10, look in DCIM/Simple Border. Find the folder in your gallery or file manager. Earlier exports stay in their previous locations.</p>

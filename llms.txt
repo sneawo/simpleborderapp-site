@@ -20,7 +20,7 @@ The app is designed for Instagram and other social networks where aspect ratios 
 
 - [Simple Border homepage](https://simpleborder.app/)
 - [How to add borders to photos on iPhone](https://simpleborder.app/how-to-add-borders-to-photos-on-iphone.html): Single and double borders, independent inner/outer controls introduced in 9.0.0, and iPad/iPhone Duo editor layouts.
-- [How to add borders to photos on Android](https://simpleborder.app/how-to-add-borders-to-photos-on-android.html): Real Android editor screenshots, border shape and color, Save versus Share, and where Android 2.1.0 saves photos and videos.
+- [How to add borders to photos on Android](https://simpleborder.app/how-to-add-borders-to-photos-on-android.html): Real Android editor screenshots, single and double borders with independent widths and colors, Save versus Share, and export folders introduced in Android 2.1.0.
 - [Add photo borders while preserving HDR and EXIF](https://simpleborder.app/how-to-add-borders-to-photos-without-losing-hdr-or-exif.html): Real HDR export, metadata checks, SDR recovery notices, and help with HDR appearance in Instagram and browser previews.
 - [How to add black borders or black bars to photos](https://simpleborder.app/how-to-add-black-borders-to-photos.html)
 - [How to format images for Instagram without cropping](https://simpleborder.app/how-to-format-images-for-instagram-without-cropping.html): Choose a canvas and add borders, including blurred bars above and below landscape photos.
