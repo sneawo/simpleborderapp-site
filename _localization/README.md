@@ -29,6 +29,8 @@ A later, explicitly approved release can use the existing Pages setup. Set the a
 
 The translations were drafted with machine translation of the already-public English text and then edited locally. The app strings for the main tap targets and the Siri phrase were checked against Simple Border iOS 9.1.1 (build 132) and Android 3.1.0. Screenshots remain the original app captures, with a note where controls may be labelled in English. iOS and Android retain separate steps and release histories. The Android HDR note is limited to device- and codec-dependent video export. The app comparison retains the historic dates, market and measurements.
 
+The automated check also validates localized navigation labels against their destinations, catches long passages left in English, and checks known product terms and the comparison dimensions.
+
 French has had the most editorial attention on navigation, headings, double-border instructions and main claims. It remains a candidate for the first release after independent review of all ten pages. German, Spanish and Brazilian Portuguese have reviewed headings and key controls, with a full idiomatic copy pass still due. Hindi, Japanese and Korean also need native-language review of phrasing, typography, and fit in the interface. All seven are draft bundles. Prioritize a complete, clear localized experience over the number of indexed pages.
 
 References: [Google localized pages](https://developers.google.com/search/docs/specialty/international/localized-versions) and [scaled content abuse policy](https://developers.google.com/search/docs/essentials/spam-policies#scaled-content).

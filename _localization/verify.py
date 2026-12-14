@@ -10,6 +10,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
 from build import SITE, ORIGIN, PAGES, LOCALES, filename, original_english
+from editorial import check as verify_editorial
 
 
 class Page(HTMLParser):
@@ -132,6 +133,7 @@ def verify(directory, enabled, preview):
                     assert original_english(actual) == base, (route, 'English HTML changed')
             if lang != 'en':
                 assert parsed.title != ref.title and parsed.description != ref.description and parsed.headlines != ref.headlines, route
+                verify_editorial(source, route, actual, base, lang)
                 assert not any(token in actual for token in ('data-sb=', '◆', 'translate.google', 'simpleborder-app.translate.goog')), route
     assert not file_set, file_set
     assert not (directory / '_localization').exists(), 'Private sources copied'
