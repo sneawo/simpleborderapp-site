@@ -41,11 +41,10 @@ def original_english(text):
     return strip_block(strip_block(text, 'head'), 'nav')
 
 
-def insert(text, anchor, block, after=False):
+def insert(text, anchor, block):
     if text.count(anchor) != 1:
         raise ValueError(f'Expected one {anchor}')
-    replacement = anchor + block if after else block + anchor
-    return text.replace(anchor, replacement)
+    return text.replace(anchor, block + anchor)
 
 
 def filename(route):
@@ -91,8 +90,8 @@ def augment(text, routes, lang, enabled):
                              for tag in enabled)
     alternatives += f'\n<link rel="alternate" hreflang="x-default" href="{ORIGIN}{routes["en"]}">'
     css = '''<style>
-.sb-languages{margin:8px 0;color:var(--muted,#b7b7bd);font-size:.875rem}
-.sb-languages summary{width:fit-content;cursor:pointer;padding:7px 0;color:var(--fg,#f5f7f5)}
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
 .sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
 .sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
 .sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
@@ -108,7 +107,7 @@ def augment(text, routes, lang, enabled):
     nav = (f'\n<nav class="sb-languages" aria-label="{escape(label)}"><details>'
            f'<summary>{escape(label)} · {escape(LOCALES[lang]["label"])}</summary>\n<ul>\n'
            + '\n'.join(links) + '\n</ul>\n</details></nav>')
-    return insert(text, '</header>', marked('nav', nav), after=True)
+    return insert(text, '</footer>', marked('nav', nav))
 
 
 def check_source(source, english):

@@ -131,9 +131,9 @@ def verify(directory, enabled, preview):
                 assert parsed.robots == ref.robots and parsed.analytics == ref.analytics, route
                 if lang == 'en':
                     assert original_english(actual) == base, (route, 'English HTML changed')
+            verify_editorial(source, route, actual, base, lang, enabled)
             if lang != 'en':
                 assert parsed.title != ref.title and parsed.description != ref.description and parsed.headlines != ref.headlines, route
-                verify_editorial(source, route, actual, base, lang)
                 assert not any(token in actual for token in ('data-sb=', '◆', 'translate.google', 'simpleborder-app.translate.goog')), route
     assert not file_set, file_set
     assert not (directory / '_localization').exists(), 'Private sources copied'

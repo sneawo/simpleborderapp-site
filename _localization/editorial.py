@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from build import PAGES
+from build import LOCALES, PAGES, SOURCE, filename
 
 LABELS = json.loads((Path(__file__).parent / 'navigation.json').read_text())
 COPY_BLOCKS = {'p', 'h1', 'h2', 'h3', 'h4', 'li', 'dt', 'figcaption'}
@@ -22,6 +22,10 @@ class EditorialPage(HTMLParser):
     def __init__(self, source):
         super().__init__(convert_charrefs=True)
         self.footer = False
+        self.footer_navs = []
+        self.language_members = []
+        self.promo_links = []
+        self.promo = False
         self.nav = None
         self.groups = {}
         self.link = None
@@ -45,17 +49,25 @@ class EditorialPage(HTMLParser):
         if tag == 'footer':
             self.footer = True
         if tag == 'nav':
-            if self.footer:
+            if 'sb-languages' in cls:
+                assert self.footer, 'Language switcher outside footer'
+                key = 'sb-languages'
+            elif self.footer:
                 key = 'footer'
             else:
-                key = next((name for name in ('platform-switch', 'guide-nav', 'contents', 'platform-promo') if name in cls), None)
+                key = next((name for name in ('platform-switch', 'guide-nav', 'contents') if name in cls), None)
             if key:
+                if self.footer:
+                    self.footer_navs.append(key)
                 assert key not in self.groups
                 self.groups[key] = (a.get('aria-label'), [])
                 self.nav = key
-        if tag == 'a' and (self.nav or 'store-badge' in cls):
+        if self.nav == 'sb-languages' and tag in ('a', 'span'):
+            self.language_members.append((tag, a.get('lang'), a.get('hreflang'), a.get('href'), a.get('aria-current')))
+        if tag == 'a' and (self.nav or 'store-badge' in cls or 'promo-bar' in cls):
             self.link = [a.get('href'), a.get('aria-current'), a.get('aria-label'), []]
             self.cta = 'store-badge' in cls
+            self.promo = 'promo-bar' in cls
 
     def handle_endtag(self, tag):
         if tag in COPY_BLOCKS:
@@ -68,8 +80,11 @@ class EditorialPage(HTMLParser):
                 self.groups[self.nav][1].append(link)
             if self.cta:
                 self.ctas.append((urlsplit(href).hostname, link[2]))
+            if self.promo:
+                self.promo_links.append(link)
             self.link = None
             self.cta = False
+            self.promo = False
         if tag == 'nav':
             self.nav = None
         if tag == 'footer':
@@ -91,11 +106,26 @@ class EditorialPage(HTMLParser):
                     yield ' '.join(words[i:i+9])
 
 
-def check(source, route, actual, base, lang):
-    labels = LABELS[lang]
+def check(source, route, actual, base, lang, enabled):
     parsed = EditorialPage(actual)
-    baseline = EditorialPage(base)
     link = lambda href, label, active=False: (href, 'page' if active else None, label)
+    footer_navs = ['footer']
+    if len(enabled) > 1:
+        footer_navs.append('sb-languages')
+        routes = PAGES[source]['routes']
+        other_links = [link(routes[code], LOCALES[code]['label']) for code in enabled if code != lang]
+        assert parsed.groups['sb-languages'] == (LOCALES[lang]['switchLabel'], other_links), (route, 'language link purpose')
+        members = [('span', lang, None, None, 'page') if code == lang else
+                   ('a', code, code, routes[code], None) for code in enabled]
+        assert parsed.language_members == members, (route, 'language list membership')
+    else:
+        assert 'sb-languages' not in parsed.groups, (route, 'unexpected language switcher')
+    assert parsed.footer_navs == footer_navs, (route, 'footer navigation placement')
+
+    if lang == 'en':
+        return
+    labels = LABELS[lang]
+    baseline = EditorialPage(base)
 
     home = PAGES['index.html']['routes'][lang]
     footer = [link(home+'#guides', labels['guides'])]
@@ -135,11 +165,10 @@ def check(source, route, actual, base, lang):
     if source == 'how-to-add-borders-to-photos-on-iphone.html':
         assert f'<strong>{labels["appleTutorial"]}</strong>' in actual, (route, 'iOS tutorial label')
     if source == 'index.html':
-        title, platforms = parsed.groups['platform-promo']
-        assert title and platforms == [
-            link(PAGES['changelog.html']['routes'][lang] + '#release-9-0-0', labels['iosDevices'] + ' (9.0.0+)'),
-            link(PAGES['changelog-android.html']['routes'][lang] + '#release-3-0-0', 'Android (3.0.0+)'),
-        ], (route, 'homepage promo links')
+        changelog = PAGES['changelog.html']['routes'][lang]
+        expected = EditorialPage((SOURCE / filename(changelog)).read_text()).promo_links
+        assert len(expected) == 1 and expected[0][0] == changelog + '#release-9-0-0', (route, 'iOS promo reference')
+        assert parsed.promo_links == expected, (route, 'homepage promo')
         control_labels = [value for tag, _, value in parsed.labels if tag == 'button']
         assert control_labels == [labels['scrollLeft'], labels['scrollRight']], (route, 'screenshot controls')
 
