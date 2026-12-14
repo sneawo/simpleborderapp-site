@@ -83,6 +83,30 @@
             color: var(--muted);
         }
 
+
+        .platform-promo {
+            cursor: default;
+        }
+
+        .platform-promo .promo-copy {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            column-gap: 16px;
+        }
+
+        .platform-promo a {
+            display: inline-block;
+            padding: 4px 2px;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .platform-promo a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
         @media (max-width: 540px) {
             .promo-inner {
                 flex-direction: column;
@@ -795,9 +819,15 @@
 </style>
 </head>
 <body>
-<a class="promo-bar" href="/de/versionsverlauf-ios.html#release-9-0-0">
-<div class="promo-inner"><span class="promo-kicker">Doppelrahmen für Fotos und Videos</span> <span class="promo-copy">Auf iPhone und iPad ab 9.0.0, auf Android ab 3.0.0.</span></div>
-</a>
+<nav class="promo-bar platform-promo" aria-label="Doppelrahmen für Fotos und Videos">
+<div class="promo-inner">
+<span class="promo-kicker">Doppelrahmen für Fotos und Videos</span>
+<span class="promo-copy">
+<a href="/de/versionsverlauf-ios.html#release-9-0-0">iPhone und iPad (9.0.0+)</a>
+<a href="/de/versionsverlauf-android.html#release-3-0-0">Android (3.0.0+)</a>
+</span>
+</div>
+</nav>
 <div class="wrap">
 <header>
 <div class="brand">

@@ -83,6 +83,30 @@
             color: var(--muted);
         }
 
+
+        .platform-promo {
+            cursor: default;
+        }
+
+        .platform-promo .promo-copy {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            column-gap: 16px;
+        }
+
+        .platform-promo a {
+            display: inline-block;
+            padding: 4px 2px;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .platform-promo a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
         @media (max-width: 540px) {
             .promo-inner {
                 flex-direction: column;
@@ -795,9 +819,15 @@
 </style>
 </head>
 <body>
-<a aria-label="Double bordure : nouveautés pour iPhone, iPad et Android" class="promo-bar" href="/fr/nouveautes-ios.html#release-9-0-0">
-<div class="promo-inner"><span class="promo-kicker">Double bordure pour les photos et vidéos</span> <span class="promo-copy">À partir de la version 9.0.0 sur iPhone et iPad, et de la version 3.0.0 sur Android.</span></div>
-</a>
+<nav class="promo-bar platform-promo" aria-label="Double bordure pour les photos et vidéos">
+<div class="promo-inner">
+<span class="promo-kicker">Double bordure pour les photos et vidéos</span>
+<span class="promo-copy">
+<a href="/fr/nouveautes-ios.html#release-9-0-0">iPhone et iPad (9.0.0+)</a>
+<a href="/fr/nouveautes-android.html#release-3-0-0">Android (3.0.0+)</a>
+</span>
+</div>
+</nav>
 <div class="wrap">
 <header>
 <div class="brand">
@@ -957,7 +987,7 @@
 </article>
 <article class="review-card">
 <span aria-label="Noté 5 sur 5" class="review-stars">★★★★★</span>
-<h4 class="review-title">Application Perfect Border pour les photographes</h4>
+<h4 class="review-title">L’application idéale pour encadrer les photos</h4>
 <p class="review-body">"Si vous souhaitez des bordures simples et nettes sur vos photos ou vidéos, sans recadrage, le tout dans un flux de travail efficace, c'est tout. J'ai payé pour la licence à vie, ça vaut vraiment le coup."</p>
 </article>
 </div>

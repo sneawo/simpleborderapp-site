@@ -83,6 +83,30 @@
             color: var(--muted);
         }
 
+
+        .platform-promo {
+            cursor: default;
+        }
+
+        .platform-promo .promo-copy {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            column-gap: 16px;
+        }
+
+        .platform-promo a {
+            display: inline-block;
+            padding: 4px 2px;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .platform-promo a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
         @media (max-width: 540px) {
             .promo-inner {
                 flex-direction: column;
@@ -795,9 +819,15 @@
 </style>
 </head>
 <body>
-<a class="promo-bar" href="/es/novedades-ios.html#release-9-0-0">
-<div class="promo-inner"><span class="promo-kicker">Doble borde para fotos y vídeos</span> <span class="promo-copy">Desde la versión 9.0.0 en iPhone y iPad y la 3.0.0 en Android.</span></div>
-</a>
+<nav class="promo-bar platform-promo" aria-label="Doble borde para fotos y vídeos">
+<div class="promo-inner">
+<span class="promo-kicker">Doble borde para fotos y vídeos</span>
+<span class="promo-copy">
+<a href="/es/novedades-ios.html#release-9-0-0">iPhone y iPad (9.0.0+)</a>
+<a href="/es/novedades-android.html#release-3-0-0">Android (3.0.0+)</a>
+</span>
+</div>
+</nav>
 <div class="wrap">
 <header>
 <div class="brand">

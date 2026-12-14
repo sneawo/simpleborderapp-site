@@ -48,7 +48,7 @@ class EditorialPage(HTMLParser):
             if self.footer:
                 key = 'footer'
             else:
-                key = next((name for name in ('platform-switch', 'guide-nav', 'contents') if name in cls), None)
+                key = next((name for name in ('platform-switch', 'guide-nav', 'contents', 'platform-promo') if name in cls), None)
             if key:
                 assert key not in self.groups
                 self.groups[key] = (a.get('aria-label'), [])
@@ -135,6 +135,11 @@ def check(source, route, actual, base, lang):
     if source == 'how-to-add-borders-to-photos-on-iphone.html':
         assert f'<strong>{labels["appleTutorial"]}</strong>' in actual, (route, 'iOS tutorial label')
     if source == 'index.html':
+        title, platforms = parsed.groups['platform-promo']
+        assert title and platforms == [
+            link(PAGES['changelog.html']['routes'][lang] + '#release-9-0-0', labels['iosDevices'] + ' (9.0.0+)'),
+            link(PAGES['changelog-android.html']['routes'][lang] + '#release-3-0-0', 'Android (3.0.0+)'),
+        ], (route, 'homepage promo links')
         control_labels = [value for tag, _, value in parsed.labels if tag == 'button']
         assert control_labels == [labels['scrollLeft'], labels['scrollRight']], (route, 'screenshot controls')
 
