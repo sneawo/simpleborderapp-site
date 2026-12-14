@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Cara menambahkan bingkai pada foto di Android – Simple Border</title>
+<meta content="Tambahkan bingkai tunggal atau ganda di Android. Lihat tangkapan layar, atur warna dan lebar, lalu simpan atau bagikan foto." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/id/tambah-bingkai-foto-android.html" rel="canonical"/>
+<meta content="Cara menambahkan bingkai pada foto di Android" property="og:title"/>
+<meta content="Tambahkan bingkai tunggal atau ganda di Android. Lihat tangkapan layar, atur warna dan lebar, lalu simpan atau bagikan foto." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-11-16" property="article:published_time"/>
+<meta content="2026-12-07" property="article:modified_time"/>
+<meta content="https://simpleborder.app/id/tambah-bingkai-foto-android.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .intro .quick-answer {
+            padding: 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(126, 231, 135, .07);
+            color: var(--fg);
+        }
+
+        .intro a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .faq {
+            margin-top: 24px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+
+        .platform-switch {
+            display: inline-flex;
+            gap: 4px;
+            margin: 16px 0 4px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #111;
+        }
+        .platform-switch a {
+            padding: 9px 14px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .platform-switch a[aria-current="page"] {
+            background: var(--accent);
+            color: #041a08;
+        }
+        .platform-switch a:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+        }
+
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        [id] { scroll-margin-top: 24px; }
+        .intro { max-width: 74ch; }
+        .updated { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+        .guide-nav { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 24px 0 32px; }
+        .guide-nav a { text-decoration: underline; text-underline-offset: 4px; }
+        .walkthrough { margin: 40px 0; }
+        .step-row { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: center; padding: 36px 0; border-top: 1px solid var(--border); }
+        .step-copy { max-width: 52ch; }
+        .step-copy h2 { font-size: 24px; line-height: 1.3; margin: 0 0 18px; }
+        .step-copy h3 { font-size: 19px; margin: 30px 0 8px; }
+        .step-copy p { margin: 0 0 16px; }
+        .step-copy a, .save-section a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .step-copy ol { padding-left: 22px; margin: 20px 0; }
+        .step-copy li { margin: 12px 0; }
+        .step-copy dl { margin: 24px 0; }
+        .step-copy dt { font-weight: 700; margin-top: 14px; }
+        .step-copy dd { color: var(--muted); margin: 2px 0 0; }
+        .screen-figure { margin: 0; width: 100%; }
+        .screen-link { display: block; width: min(100%, 360px); margin: 0 auto; padding: 5px; border: 1px solid #58585e; border-radius: 30px; background: #252528; }
+        .screen-link img { display: block; width: 100%; height: auto; border-radius: 24px; }
+        .screen-figure figcaption { max-width: 360px; margin: 14px auto 0; color: var(--muted); font-size: 14px; text-align: center; }
+        .screen-figure figcaption a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .save-section { max-width: 72ch; padding: 28px 0; border-top: 1px solid var(--border); }
+        .save-section h2 { font-size: 24px; margin: 0 0 12px; }
+        .faq-item + .faq-item { margin-top: 28px; }
+        .faq-item p { max-width: 78ch; }
+        .faq-item .release-link { margin-top: 10px; }
+        .section { padding: 24px; }
+        @media (max-width: 760px) {
+            .step-row { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
+            .step-copy { max-width: none; }
+            .screen-figure { max-width: 380px; margin: 0 auto; }
+        }
+        @media (max-width: 400px) {
+            .wrap { padding: 18px; }
+            .section { padding: 18px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .store-badge { transition: none; } }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Cara menambahkan border pada foto di Android tanpa crop",
+    "description": "Pilih foto, atur bentuk, lebar, dan warna tepinya, lalu simpan atau bagikan dengan Simple Border di Android.",
+    "url": "https://simpleborder.app/id/tambah-bingkai-foto-android.html",
+    "datePublished": "2026-11-16",
+    "dateModified": "2026-12-07",
+    "image": "https://simpleborder.app/i/how-to/android-border-editor.webp",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "Ponsel Android dengan Simple Border"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "1. Pilih foto Anda",
+        "text": "Instal Simple Border dari Google Play dan buka. Ketuk Pilih media , lalu pilih foto Anda di pemilih sistem Android.",
+        "url": "https://simpleborder.app/id/tambah-bingkai-foto-android.html#choose-photo"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "2. Pilih bentuk bingkai",
+        "text": "1:1 atau 4:5 Kanvas persegi atau potret, masing-masing. Tangkapan layar menunjukkan 4:5 . Asli Pertahankan rasio aspek foto saat Anda menambahkan bingkai. Rata Gunakan ketebalan pembatas yang sama di setiap sisi. Rasio aspek akhir dapat berubah.",
+        "url": "https://simpleborder.app/id/tambah-bingkai-foto-android.html#choose-format"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "3. Sesuaikan lebar batas",
+        "text": "Jika tombol kotak bersarang terlihat, pilih Bingkai luar terlebih dahulu; kotak yang lebih besar disorot ketika dipilih. Pindahkan penggeser ke bawah ubin format untuk membuat bingkai luar lebih sempit atau lebih lebar. Tonton pratinjau saat Anda menyesuaikannya.",
+        "url": "https://simpleborder.app/id/tambah-bingkai-foto-android.html#border-width"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "4. Pilih warna tepian",
+        "text": "Ketuk kontrol warna bulat di samping penggeser. Pilih putih, hitam, warna yang disarankan, atau gunakan pemilih warna untuk warna khusus.",
+        "url": "https://simpleborder.app/id/tambah-bingkai-foto-android.html#border-color"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "5. Simpan atau bagikan foto Anda",
+        "text": "Ketuk Simpan , ikon panah bawah di kanan bawah, dan tunggu hingga Berhasil disimpan . Buka file yang disimpan di galeri Anda dan periksa sebelum memposting.",
+        "url": "https://simpleborder.app/id/tambah-bingkai-foto-android.html#save-photo"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Mengapa saya tidak bisa melihat batas kedua di Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Batas bagian dalam dimulai dari lebar 0, sehingga tidak terlihat sampai Anda menambah lebarnya. Pilih Batas dalam dengan tombol kotak bersarang, naikkan lebarnya di atas 0, dan pilih warna berbeda dari bingkai luar. Jika tombolnya hilang, buka Pengaturan dengan ikon roda gigi dan aktifkan Perbatasan kedua. Perbatasan ganda memerlukan Simple Border 3.0.0 atau lebih baru di Android."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Bagaimana cara kembali ke satu perbatasan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pilih Batas dalam dan pindahkan lebarnya ke 0. Anda juga dapat mematikan Batas kedua di Pengaturan untuk hanya menggunakan bingkai luar. Sesuaikan lebar dan warna luar seperti biasa."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Di mana foto dan video saya yang disimpan di Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Di Simple Border 2.1.0, foto dan video baru disimpan bersama di Pictures/Simple Border di Android 11 dan lebih baru. Di Android 10, lihat di DCIM/Simple Border . Temukan folder di galeri atau pengelola file Anda. Ekspor sebelumnya tetap di lokasi sebelumnya."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Apa perbedaan antara Simpan dan Bagikan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Simpan membuat salinan di perpustakaan media perangkat Anda. Bagikan menyiapkan salinan berbatas sementara untuk aplikasi lain; membuka menu berbagi juga tidak menyimpan salinan galeri. Pilih Simpan jika Anda ingin menyimpan file yang diekspor di perangkat Anda."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Mengapa saya tidak dapat melihat tombol Simpan atau Bagikan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Buka Pengaturan menggunakan ikon roda gigi dan centang Tampilkan Tombol Simpan dan Tampilkan Tombol Bagikan. Anda dapat menyembunyikan salah satu tindakan, namun setidaknya satu tindakan tetap terlihat."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Simple Border",
+        "item": "https://simpleborder.app/id/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Panduan perbatasan foto Android",
+        "item": "https://simpleborder.app/id/tambah-bingkai-foto-android.html"
+      }
+    ]
+  }
+]
+</script>
+<style>
+.store-badge .localized-store-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #6e6e72;
+    border-radius: 9px;
+    background: #080809;
+    color: #f5f5f7;
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 650;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Ke beranda" href="/id/"><img alt="Ikon aplikasi Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/id/">Simple Border</a></div>
+</div>
+<nav aria-label="Unduh Simple Border untuk Android" class="store-links header-store">
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Unduh di Google Play</span>
+</a>
+</nav>
+</header>
+<main>
+<nav aria-label="Panduan foto menurut platform" class="platform-switch"><a href="/id/tambah-bingkai-foto-iphone.html">iPhone dan iPad</a> <a aria-current="page" href="/id/tambah-bingkai-foto-android.html">Android</a></nav>
+<h1 class="page-title">Cara menambahkan bingkai pada foto di Android</h1>
+<p class="subtitle">Bingkai putih, bingkai hitam, atau warna dari foto Anda. Simpan seluruh komposisinya.</p>
+<p class="updated">Diperbarui <time datetime="2026-12-07">7 Desember 2026</time></p>
+<p class="guide-language-note"><small>Tangkapan layar dapat menampilkan nama tombol dalam bahasa Inggris.</small></p><section aria-label="Jawaban singkat" class="intro">
+<p class="quick-answer">Buka foto di Simple Border, pilih bentuk bingkai, lalu sesuaikan lebar dan warna tepinya. Ketuk <strong>Simpan</strong> untuk menyimpan salinan di perangkat Android Anda atau <strong>Bagikan</strong> untuk mengirimkannya ke aplikasi lain. Perbatasan menambah ruang di sekitar foto Anda tanpa memotongnya.</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-intro" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Unduh di Google Play</span>
+</a></div>
+</section>
+<nav aria-label="Di halaman ini" class="guide-nav"><a href="#choose-photo">Pilih foto dan format</a> <a href="#border-width">Atur lebar dan warna</a> <a href="#double-borders">Tambahkan bingkai ganda</a> <a href="#save-photo">Simpan atau bagikan</a> <a href="#android-saved-exports">Temukan file yang disimpan</a> </nav>
+<div class="walkthrough">
+<section aria-labelledby="choose-photo" class="step-row">
+<div class="step-copy">
+<h2 id="choose-photo">1. Pilih foto Anda</h2>
+<p>Instal <a data-umami-event="google-play-download" data-umami-event-location="android-guide-steps" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">Simple Border dari Google Play</a> dan buka. Ketuk <strong>Pilih media</strong>, lalu pilih foto Anda di pemilih sistem Android.</p>
+<h3 id="choose-format">2. Pilih bentuk bingkai</h3>
+<p>Gunakan ubin format di bawah pratinjau. Foto itu pas di dalam kanvas baru; ruang ekstra menjadi perbatasan.</p>
+<dl>
+<dt>1:1 atau 4:5</dt><dd>Kanvas persegi atau potret, masing-masing. Tangkapan layar menunjukkan 4:5.</dd>
+<dt>Asli</dt><dd>Pertahankan rasio aspek foto saat Anda menambahkan bingkai.</dd>
+<dt>Rata</dt><dd>Gunakan ketebalan pembatas yang sama di setiap sisi. Rasio aspek akhir dapat berubah.</dd>
+</dl>
+<p>Anda dapat menggulir baris format untuk melihat pilihan lainnya. Gunakan pratinjau untuk memeriksa komposisi lengkap sebelum melanjutkan.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="Buka tangkapan layar yang lebih besar: Editor Android Simple Border dengan foto pantai, tepi putih, dipilih 4:5, dan penggeser lebar disetel ke 8" class="screen-link" href="/i/how-to/android-border-editor.webp" rel="noopener" target="_blank">
+<img alt="Editor Android Simple Border dengan foto pantai, tepi putih, dipilih 4:5, dan penggeser lebar disetel ke 8" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-border-editor.webp" width="720"/>
+</a>
+<figcaption>Editor Android dengan 4:5 dipilih dan bingkai putih. <a href="/i/how-to/android-border-editor.webp" rel="noopener" target="_blank">Lihat tangkapan layar yang lebih besar</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="border-width" class="step-row">
+<div class="step-copy">
+<h2 id="border-width">3. Sesuaikan lebar batas</h2>
+<p>Jika tombol kotak bersarang terlihat, pilih <strong>Bingkai luar</strong> terlebih dahulu; kotak yang lebih besar disorot ketika dipilih. Pindahkan penggeser ke bawah ubin format untuk membuat bingkai luar lebih sempit atau lebih lebar. Tonton pratinjau saat Anda menyesuaikannya.</p>
+<p>Bentuk tetap seperti 1:1 atau 4:5 dapat memberikan lebih banyak ruang pada kedua sisi bila foto Anda memiliki bentuk yang berbeda. Pilih <strong>Rata</strong> jika ketebalan yang sama pada keempat sisi lebih penting daripada rasio akhir.</p>
+<h3 id="border-color">4. Pilih warna tepian</h3>
+<p>Ketuk kontrol warna bulat di samping penggeser. Pilih putih, hitam, warna yang disarankan, atau gunakan pemilih warna untuk warna khusus.</p>
+<p>Tutup panel jika Anda puas dengan hasilnya. Untuk menggunakan dua warna, ikuti <a href="#double-borders">contoh bingkai ganda di bawah ini</a>. Untuk bingkai atau bilah berwarna gelap, lihat <a href="/id/tambah-bingkai-hitam-foto.html">panduan bingkai hitam</a>.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="Buka tangkapan layar yang lebih besar: Panel warna batas Android dengan foto kucing, bingkai abu-abu hangat, warna yang disimpan, dan contoh yang disarankan" class="screen-link" href="/i/how-to/android-border-color-picker.webp" rel="noopener" target="_blank">
+<img alt="Panel warna tepi Android dengan foto kucing, bingkai abu-abu hangat, warna tersimpan, dan contoh yang disarankan" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-border-color-picker.webp" width="720"/>
+</a>
+<figcaption>Pilih warna yang disarankan atau buat sendiri di panel warna Android. <a href="/i/how-to/android-border-color-picker.webp" rel="noopener" target="_blank">Lihat tangkapan layar yang lebih besar</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="save-photo" class="save-section">
+<h2 id="save-photo">5. Simpan atau bagikan foto Anda</h2>
+<p>Ketuk <strong>Simpan</strong>, ikon panah bawah di kanan bawah, dan tunggu hingga <strong>Berhasil disimpan</strong>. Buka file yang disimpan di galeri Anda dan periksa sebelum memposting.</p>
+<p>Gunakan <strong>Bagikan</strong>, ikon titik terhubung di samping Simpan, untuk mengirim salinan berbatas ke aplikasi lain. Jika Anda juga ingin salinan galeri, gunakan Simpan. <a href="#android-saved-exports">Temukan folder ekspor di bawah ini</a>.</p>
+<p>Mempertahankan komposisi lengkap tidak berarti file tersebut tidak ada kerugiannya. Ekspor foto Android adalah JPEG; periksa gambar yang disimpan dalam ukuran penuh jika detail halus penting.</p>
+</section>
+</div>
+<section aria-labelledby="double-border-title" class="step-row" id="double-borders">
+<div class="step-copy">
+<h2 id="double-border-title">Bingkai ganda untuk foto dan video</h2>
+<p>Di Simple Border 3.0.0 dan yang lebih baru di Android, bingkai dalam dan luar memiliki pengaturan lebar dan warna yang terpisah. Garis dalam yang tipis dan gelap dapat memisahkan foto pucat dari bingkai putih yang lebih lebar.</p>
+<p>Tombol kotak bertumpuk di samping kontrol warna akan beralih antara <strong>Bingkai dalam</strong> dan <strong>Bingkai luar</strong>. Kotak yang disorot menunjukkan mana yang akan diubah oleh penggeser dan kontrol warna.</p>
+<p>Untuk membuat bingkai arang putih seperti yang ditunjukkan di sini:</p>
+<ol>
+<li>Pilih <strong>Rata</strong> di baris format.</li>
+<li>Ketuk tombol kotak bersarang untuk memilih <strong>Bingkai dalam</strong>. Atur lebarnya menjadi <strong>2</strong> dan gunakan kontrol warna bulat untuk memilih abu-abu gelap.</li>
+<li>Ketuk tombol itu lagi untuk memilih <strong>Bingkai luar</strong>. Atur lebarnya menjadi <strong>9</strong> dan pilih putih.</li>
+<li>Periksa pratinjau, lalu ketuk <strong>Simpan</strong> untuk menyimpan foto yang diberi batas.</li>
+</ol>
+<p>Anda dapat menyesuaikan batas secara mandiri atau memilih <strong>Buram</strong> di panel gayanya. Kontrol dua batas yang sama juga tersedia untuk video. Lihat <a href="/id/pembaruan-android.html#release-3-0-0">catatan rilis Android 3.0.0</a>.</p>
+<p>Hanya melihat satu bingkai? <a href="#missing-inner-border">Periksa pengaturan lebar bagian dalam dan batas kedua</a>.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="Buka tangkapan layar yang lebih besar: Editor Android dengan kucing putih yang sedang tidur, batas dalam berwarna arang tipis, dan batas luar berwarna putih lebar" class="screen-link" href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">
+<img alt="Editor Android menampilkan kucing putih yang sedang tidur dengan batas dalam berwarna arang dan batas luar berwarna putih, bahkan dipilih, dan lebar luar disetel ke 9" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-double-border-editor.webp" width="720"/>
+</a>
+<figcaption>Android 3.0.0: Genap, lebar bagian dalam 2 warna arang, lebar bagian luar 9 warna putih. Batas luar dipilih. <a href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">Lihat tangkapan layar yang lebih besar</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="export-help" class="section faq">
+<h2 id="export-help">Pengaturan perbatasan dan ekspor yang disimpan</h2>
+<div class="faq-item">
+<h3 id="missing-inner-border">Mengapa saya tidak bisa melihat batas kedua di Android?</h3>
+<p>Batas bagian dalam dimulai dari lebar 0, sehingga tidak terlihat sampai Anda menambah lebarnya. Pilih Batas dalam dengan tombol kotak bersarang, naikkan lebarnya di atas 0, dan pilih warna berbeda dari bingkai luar. Jika tombolnya hilang, buka Pengaturan dengan ikon roda gigi dan aktifkan Perbatasan kedua. Perbatasan ganda memerlukan Simple Border 3.0.0 atau lebih baru di Android.</p>
+</div>
+<div class="faq-item">
+<h3 id="single-border">Bagaimana cara kembali ke satu perbatasan?</h3>
+<p>Pilih Batas dalam dan pindahkan lebarnya ke 0. Anda juga dapat mematikan Batas kedua di Pengaturan untuk hanya menggunakan bingkai luar. Sesuaikan lebar dan warna luar seperti biasa.</p>
+</div>
+<div class="faq-item">
+<h3 id="android-saved-exports">Di mana foto dan video saya yang disimpan di Android?</h3>
+<p>Di Simple Border 2.1.0, foto dan video baru disimpan bersama di Pictures/Simple Border di Android 11 dan lebih baru. Di Android 10, lihat di DCIM/Simple Border. Temukan folder di galeri atau pengelola file Anda. Ekspor sebelumnya tetap di lokasi sebelumnya.</p>
+<p class="release-link"><a href="/id/pembaruan-android.html#release-2-1-0">Apa yang berubah di Android 2.1.0</a>.</p>
+</div>
+<div class="faq-item">
+<h3 id="save-or-share">Apa perbedaan antara Simpan dan Bagikan?</h3>
+<p>Simpan membuat salinan di perpustakaan media perangkat Anda. Bagikan menyiapkan salinan berbatas sementara untuk aplikasi lain; membuka menu berbagi juga tidak menyimpan salinan galeri. Pilih Simpan jika Anda ingin menyimpan file yang diekspor di perangkat Anda.</p>
+</div>
+<div class="faq-item">
+<h3 id="missing-save">Mengapa saya tidak dapat melihat tombol Simpan atau Bagikan?</h3>
+<p>Buka Pengaturan menggunakan ikon roda gigi dan centang Tampilkan Tombol Simpan dan Tampilkan Tombol Bagikan. Anda dapat menyembunyikan salah satu tindakan, namun setidaknya satu tindakan tetap terlihat.</p>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Pilih gaya untuk foto Anda berikutnya</h2>
+<p>Untuk alur kerja bingkai gelap yang terfokus, baca <a href="/id/tambah-bingkai-hitam-foto.html">cara menambahkan bingkai hitam atau bilah hitam</a>. Untuk memilih kanvas untuk postingan, lihat <a href="/id/foto-instagram-tanpa-potong.html">panduan format Instagram</a>.</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-bottom" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Unduh di Google Play</span>
+</a></div>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/id/">Simple Border</a> · Hak cipta dilindungi undang-undang.</div>
+<nav aria-label="Navigasi bagian bawah halaman"><a href="/id/#guides">Panduan</a> <a href="/id/pembaruan-android.html">Pembaruan</a> <a href="mailto:support+simpleborder@sneawo.com">Bantuan</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Privasi</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Ketentuan Penggunaan</a> </nav>
+</footer>
+</div>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

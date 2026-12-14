@@ -158,10 +158,23 @@ def check(source, route, actual, base, lang, enabled):
     stores = {'apps.apple.com': labels['apple'], 'play.google.com': labels['google']}
     assert all(stores.get(vendor) == name for vendor, name in parsed.ctas), (route, 'store label/destination mismatch')
 
-    if source == 'how-to-add-borders-to-photos-on-android.html':
+    android_guide = source == 'how-to-add-borders-to-photos-on-android.html'
+    english_android = android_guide and 'android' not in LOCALES[lang]['appUi']
+    ios_workflow = source in (
+        'how-to-add-borders-to-photos-on-iphone.html',
+        'how-to-add-borders-to-photos-without-losing-hdr-or-exif.html',
+        'how-to-prepare-instagram-carousel-photos-on-iphone.html',
+    )
+    if english_android or (ios_workflow and 'ios' not in LOCALES[lang]['appUi']):
+        assert '<p class="guide-language-note">' in actual and labels['guideLanguageNote'] in actual, (route, 'missing UI language note')
+
+    if android_guide:
         formats = [cleaned(parts) for tag, parts in parsed.blocks if tag == 'dt']
         assert formats[1:] == labels['androidFormats'], (route, 'Android format labels')
         assert f'<strong>{labels["androidBlur"]}</strong>' in actual, (route, 'Android blur label')
+        if english_android:
+            for name in ('Choose Media', 'Outer border', 'Inner border', 'Save Complete'):
+                assert f'<strong>{name}</strong>' in actual, (route, 'English app control', name)
     if source == 'how-to-add-borders-to-photos-on-iphone.html':
         assert f'<strong>{labels["appleTutorial"]}</strong>' in actual, (route, 'iOS tutorial label')
     if source == 'index.html':
@@ -174,7 +187,9 @@ def check(source, route, actual, base, lang, enabled):
 
     untranslated = set(parsed.word_runs()) & set(baseline.word_runs())
     assert not untranslated, (route, 'untranslated copy', untranslated)
-    assert 'After in square' not in actual and '<strong>Blur</strong>' not in actual, (route, 'English fragments')
+    assert 'After in square' not in actual, (route, 'untranslated caption')
+    if not english_android:
+        assert '<strong>Blur</strong>' not in actual, (route, 'untranslated blur label')
     if lang == 'fr':
         assert not re.search(r'une culture|frontière|poteaux de grille|L.IA dérogne|faits saillants|Tutoriel Frame|Toujours enregistrer en tant que SDR', actual, re.I), (route, 'known word-choice regression')
 

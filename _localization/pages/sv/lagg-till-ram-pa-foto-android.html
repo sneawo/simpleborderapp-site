@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Så lägger du till en ram på ett foto på Android – Simple Border</title>
+<meta content="Lägg till en enkel eller dubbel ram på Android. Se skärmbilder, ställ in färg och bredd och hitta dina sparade filer." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/sv/lagg-till-ram-pa-foto-android.html" rel="canonical"/>
+<meta content="Så lägger du till en ram på ett foto på Android" property="og:title"/>
+<meta content="Lägg till en enkel eller dubbel ram på Android. Se skärmbilder, ställ in färg och bredd och hitta dina sparade filer." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-11-16" property="article:published_time"/>
+<meta content="2026-12-07" property="article:modified_time"/>
+<meta content="https://simpleborder.app/sv/lagg-till-ram-pa-foto-android.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .intro .quick-answer {
+            padding: 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(126, 231, 135, .07);
+            color: var(--fg);
+        }
+
+        .intro a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .faq {
+            margin-top: 24px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+
+        .platform-switch {
+            display: inline-flex;
+            gap: 4px;
+            margin: 16px 0 4px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #111;
+        }
+        .platform-switch a {
+            padding: 9px 14px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .platform-switch a[aria-current="page"] {
+            background: var(--accent);
+            color: #041a08;
+        }
+        .platform-switch a:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+        }
+
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        [id] { scroll-margin-top: 24px; }
+        .intro { max-width: 74ch; }
+        .updated { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+        .guide-nav { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 24px 0 32px; }
+        .guide-nav a { text-decoration: underline; text-underline-offset: 4px; }
+        .walkthrough { margin: 40px 0; }
+        .step-row { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: center; padding: 36px 0; border-top: 1px solid var(--border); }
+        .step-copy { max-width: 52ch; }
+        .step-copy h2 { font-size: 24px; line-height: 1.3; margin: 0 0 18px; }
+        .step-copy h3 { font-size: 19px; margin: 30px 0 8px; }
+        .step-copy p { margin: 0 0 16px; }
+        .step-copy a, .save-section a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .step-copy ol { padding-left: 22px; margin: 20px 0; }
+        .step-copy li { margin: 12px 0; }
+        .step-copy dl { margin: 24px 0; }
+        .step-copy dt { font-weight: 700; margin-top: 14px; }
+        .step-copy dd { color: var(--muted); margin: 2px 0 0; }
+        .screen-figure { margin: 0; width: 100%; }
+        .screen-link { display: block; width: min(100%, 360px); margin: 0 auto; padding: 5px; border: 1px solid #58585e; border-radius: 30px; background: #252528; }
+        .screen-link img { display: block; width: 100%; height: auto; border-radius: 24px; }
+        .screen-figure figcaption { max-width: 360px; margin: 14px auto 0; color: var(--muted); font-size: 14px; text-align: center; }
+        .screen-figure figcaption a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .save-section { max-width: 72ch; padding: 28px 0; border-top: 1px solid var(--border); }
+        .save-section h2 { font-size: 24px; margin: 0 0 12px; }
+        .faq-item + .faq-item { margin-top: 28px; }
+        .faq-item p { max-width: 78ch; }
+        .faq-item .release-link { margin-top: 10px; }
+        .section { padding: 24px; }
+        @media (max-width: 760px) {
+            .step-row { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
+            .step-copy { max-width: none; }
+            .screen-figure { max-width: 380px; margin: 0 auto; }
+        }
+        @media (max-width: 400px) {
+            .wrap { padding: 18px; }
+            .section { padding: 18px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .store-badge { transition: none; } }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Hur man lägger till ramar till foton på Android utan att beskära",
+    "description": "Välj ett foto, ställ in dess kantform, bredd och färg och spara eller dela det sedan med Simple Border på Android.",
+    "url": "https://simpleborder.app/sv/lagg-till-ram-pa-foto-android.html",
+    "datePublished": "2026-11-16",
+    "dateModified": "2026-12-07",
+    "image": "https://simpleborder.app/i/how-to/android-border-editor.webp",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "Android-telefon med Simple Border"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "1. Välj ditt foto",
+        "text": "Installera Simple Border från Google Play och öppna den. Tryck på Choose Media och välj sedan ditt foto i Android-systemväljaren.",
+        "url": "https://simpleborder.app/sv/lagg-till-ram-pa-foto-android.html#choose-photo"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "2. Välj ramform",
+        "text": "1:1 eller 4:5 En fyrkantig eller porträttduk, respektive. Skärmdumpen visar 4:5 . Original Behåll bildens bildförhållande när du lägger till ramen. Even Använd samma kanttjocklek på varje sida. Det slutliga bildförhållandet kan ändras.",
+        "url": "https://simpleborder.app/sv/lagg-till-ram-pa-foto-android.html#choose-format"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "3. Justera kantens bredd",
+        "text": "Om knappen för kapslade kvadrater är synlig, välj Outer border först; den större fyrkanten markeras när den väljs. Flytta skjutreglaget under formatbrickorna för att göra den yttre kanten smalare eller bredare. Titta på förhandsvisningen när du justerar den.",
+        "url": "https://simpleborder.app/sv/lagg-till-ram-pa-foto-android.html#border-width"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "4. Välj en kantfärg",
+        "text": "Tryck på den runda färgkontrollen bredvid skjutreglaget. Välj vitt, svart, en föreslagen färg eller använd färgväljaren för en anpassad nyans.",
+        "url": "https://simpleborder.app/sv/lagg-till-ram-pa-foto-android.html#border-color"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "5. Spara eller dela ditt foto",
+        "text": "Tryck på Save , ikonen med nedåtpilen längst ner till höger och vänta på att Save Complete . Öppna den sparade filen i ditt galleri och kontrollera den innan du postar.",
+        "url": "https://simpleborder.app/sv/lagg-till-ram-pa-foto-android.html#save-photo"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Varför kan jag inte se den andra gränsen på Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Den inre gränsen börjar vid bredden 0, så den är osynlig tills du ökar dess bredd. Välj Inre kant med knappen för kapslade kvadrater, höj bredden över 0 och välj en annan färg från den yttre ramen. Om knappen saknas, öppna Inställningar med kugghjulsikonen och aktivera Andra kantlinjen. Dubbla ramar kräver Simple Border 3.0.0 eller senare på Android."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hur går jag tillbaka till en enda gräns?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Välj Inre ram och flytta dess bredd till 0. Du kan också stänga av Andra ram i Inställningar för att endast använda den yttre ramen. Justera den yttre bredden och färgen som vanligt."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Var är mina sparade foton och videor på Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "I Simple Border 2.1.0 sparas nya foton och videor tillsammans i Pictures/Simple Border på Android 11 och senare. På Android 10, titta i DCIM/Simple Border . Hitta mappen i ditt galleri eller filhanteraren. Tidigare exporter stannar på sina tidigare platser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Vad är skillnaden mellan Spara och Dela?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Spara skapar en kopia i enhetens mediabibliotek. Share förbereder en tillfällig kantad kopia för en annan app; att öppna delningsmenyn sparar inte också en gallerikopia. Välj Spara om du vill behålla den exporterade filen på din enhet."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Varför kan jag inte se knappen Spara eller dela?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Öppna Inställningar med hjälp av kugghjulsikonen och markera Visa Spara-knapp och Visa Delningsknapp. Du kan dölja båda åtgärderna, men minst en förblir synlig."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Simple Border",
+        "item": "https://simpleborder.app/sv/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Android fotogränsguide",
+        "item": "https://simpleborder.app/sv/lagg-till-ram-pa-foto-android.html"
+      }
+    ]
+  }
+]
+</script>
+<style>
+.store-badge .localized-store-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #6e6e72;
+    border-radius: 9px;
+    background: #080809;
+    color: #f5f5f7;
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 650;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Till startsidan" href="/sv/"><img alt="Appikon för Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/sv/">Simple Border</a></div>
+</div>
+<nav aria-label="Hämta Simple Border för Android" class="store-links header-store">
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Hämta på Google Play</span>
+</a>
+</nav>
+</header>
+<main>
+<nav aria-label="Fotoguide per plattform" class="platform-switch"><a href="/sv/lagg-till-ram-pa-foto-iphone.html">iPhone och iPad</a> <a aria-current="page" href="/sv/lagg-till-ram-pa-foto-android.html">Android</a></nav>
+<h1 class="page-title">Så lägger du till en ram på ett foto på Android</h1>
+<p class="subtitle">En vit ram, en svart ram eller en färg från ditt foto. Behåll hela kompositionen.</p>
+<p class="updated">Uppdaterad <time datetime="2026-12-07">7 december 2026</time></p>
+<p class="guide-language-note"><small>Guiden är på svenska. Android-appen har inget svenskt gränssnitt, så exemplen använder engelska knappnamn.</small></p><section aria-label="Kort svar" class="intro">
+<p class="quick-answer">Öppna ett foto i Simple Border, välj ramform och justera kantens bredd och färg. Tryck på <strong>Save</strong> för att behålla en kopia på din Android-enhet eller <strong>Share</strong> för att skicka den till en annan app. Ramen lägger till utrymme runt fotot utan att beskära det.</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-intro" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Hämta på Google Play</span>
+</a></div>
+</section>
+<nav aria-label="På den här sidan" class="guide-nav"><a href="#choose-photo">Välj foto och format</a> <a href="#border-width">Ställ in bredd och färg</a> <a href="#double-borders">Lägg till en dubbel ram</a> <a href="#save-photo">Spara eller dela</a> <a href="#android-saved-exports">Hitta sparade filer</a> </nav>
+<div class="walkthrough">
+<section aria-labelledby="choose-photo" class="step-row">
+<div class="step-copy">
+<h2 id="choose-photo">1. Välj ditt foto</h2>
+<p>Installera <a data-umami-event="google-play-download" data-umami-event-location="android-guide-steps" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">Simple Border från Google Play</a> och öppna den. Tryck på <strong>Choose Media</strong> och välj sedan ditt foto i Android-systemväljaren.</p>
+<h3 id="choose-format">2. Välj ramform</h3>
+<p>Använd formatbrickorna under förhandsgranskningen. Fotot får plats inuti den nya duken; det extra utrymmet blir gränsen.</p>
+<dl>
+<dt>1:1 eller 4:5</dt><dd>En fyrkantig eller porträttduk, respektive. Skärmdumpen visar 4:5.</dd>
+<dt>Original</dt><dd>Behåll bildens bildförhållande när du lägger till ramen.</dd>
+<dt>Even</dt><dd>Använd samma kanttjocklek på varje sida. Det slutliga bildförhållandet kan ändras.</dd>
+</dl>
+<p>Du kan bläddra i formatraden för att se fler alternativ. Använd förhandsgranskningen för att kontrollera hela kompositionen innan du går vidare.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="Öppna större skärmdump: Simple Border Android-redigerare med ett kustfoto, en vit kant, 4:5 vald och breddreglaget inställt på 8" class="screen-link" href="/i/how-to/android-border-editor.webp" rel="noopener" target="_blank">
+<img alt="Simple Border Android-redigerare med ett kustfoto, en vit kant, 4:5 vald och breddreglaget inställt på 8" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-border-editor.webp" width="720"/>
+</a>
+<figcaption>Android-redigerare med 4:5 valt och en vit ram. <a href="/i/how-to/android-border-editor.webp" rel="noopener" target="_blank">Visa större skärmdump</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="border-width" class="step-row">
+<div class="step-copy">
+<h2 id="border-width">3. Justera kantens bredd</h2>
+<p>Om knappen för kapslade kvadrater är synlig, välj <strong>Outer border</strong> först; den större fyrkanten markeras när den väljs. Flytta skjutreglaget under formatbrickorna för att göra den yttre kanten smalare eller bredare. Titta på förhandsvisningen när du justerar den.</p>
+<p>En fast form som 1:1 eller 4:5 kan lämna mer utrymme på två sidor när ditt foto har en annan form. Välj <strong>Even</strong> om lika tjocklek på alla fyra sidor är viktigare än det slutliga förhållandet.</p>
+<h3 id="border-color">4. Välj en kantfärg</h3>
+<p>Tryck på den runda färgkontrollen bredvid skjutreglaget. Välj vitt, svart, en föreslagen färg eller använd färgväljaren för en anpassad nyans.</p>
+<p>Stäng panelen när du är nöjd med resultatet. För att använda två färger, följ <a href="#double-borders">exemplet med dubbla ramar nedan</a>. För en mörk ram eller staplar, se <a href="/sv/lagg-till-svart-ram-pa-foto.html">guiden för svarta ramar</a>.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="Öppna en större skärmdump: Android kantfärgpanel med ett kattfoto, en varm grå ram, sparade färger och föreslagna färgrutor" class="screen-link" href="/i/how-to/android-border-color-picker.webp" rel="noopener" target="_blank">
+<img alt="Android kantfärgpanel med ett kattfoto, en varm grå ram, sparade färger och föreslagna färgrutor" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-border-color-picker.webp" width="720"/>
+</a>
+<figcaption>Välj en föreslagen färg eller gör din egen i Android-färgpanelen. <a href="/i/how-to/android-border-color-picker.webp" rel="noopener" target="_blank">Visa större skärmdump</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="save-photo" class="save-section">
+<h2 id="save-photo">5. Spara eller dela ditt foto</h2>
+<p>Tryck på <strong>Save</strong>, ikonen med nedåtpilen längst ner till höger och vänta på att <strong>Save Complete</strong>. Öppna den sparade filen i ditt galleri och kontrollera den innan du postar.</p>
+<p>Använd <strong>Share</strong>, ikonen med anslutna punkter bredvid Spara, för att skicka en kantad kopia till en annan app. Om du också vill ha en gallerikopia, använd Spara. <a href="#android-saved-exports">Hitta exportmappen nedan</a>.</p>
+<p>Att behålla hela kompositionen betyder inte att filen är förlustfri. Android-fotoexporter är JPEG-filer; inspektera den sparade bilden i full storlek om fina detaljer är viktiga.</p>
+</section>
+</div>
+<section aria-labelledby="double-border-title" class="step-row" id="double-borders">
+<div class="step-copy">
+<h2 id="double-border-title">Dubbla ramar för foton och videor</h2>
+<p>I Simple Border 3.0.0 och senare på Android har de inre och yttre gränserna separata bredd- och färginställningar. En tunn mörk inre linje kan skilja ett blekt foto från en bredare vit ram.</p>
+<p>Knappen för kapslade kvadrater bredvid färgkontrollen växlar mellan <strong>Inner border</strong> och <strong>Outer border</strong>. Den markerade fyrkanten visar vilken skjutreglaget och färgkontrollen kommer att ändras.</p>
+<p>Så här gör du den kol-vita ramen som visas här:</p>
+<ol>
+<li>Välj <strong>Even</strong> i formatraden.</li>
+<li>Tryck på knappen för kapslade kvadrater för att välja <strong>Inner border</strong>. Ställ in dess bredd till <strong>2</strong> och använd den runda färgkontrollen för att välja en mörkgrå.</li>
+<li>Tryck på knappen igen för att välja <strong>Outer border</strong>. Ställ in dess bredd till <strong>9</strong> och välj vit.</li>
+<li>Kontrollera förhandsgranskningen och tryck sedan på <strong>Save</strong> för att behålla det kantade fotot.</li>
+</ol>
+<p>Du kan justera endera kanten oberoende av varandra eller välja <strong>Blur</strong> i dess stilpanel. Samma tvåkantskontroller är tillgängliga för videor. Se <a href="/sv/nyheter-android.html#release-3-0-0">versionsinformationen för Android 3.0.0</a>.</p>
+<p>Ser du bara en ram? <a href="#missing-inner-border">Kontrollera inställningen för inre bredd och andra kant</a>.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="Öppna större skärmdump: Android-redigerare med en sovande vit katt, en tunn inre kant av trä och en bred vit yttre kant" class="screen-link" href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">
+<img alt="Android-redigerare som visar en sovande vit katt med en inre kant av kol och en vit yttre kant, jämnt vald och yttre bredd inställd på 9" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-double-border-editor.webp" width="720"/>
+</a>
+<figcaption>Android 3.0.0: Jämn, inre bredd 2 i kol, yttre bredd 9 i vitt. Den yttre kanten är vald. <a href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">Visa större skärmdump</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="export-help" class="section faq">
+<h2 id="export-help">Kantinställningar och sparade exporter</h2>
+<div class="faq-item">
+<h3 id="missing-inner-border">Varför kan jag inte se den andra gränsen på Android?</h3>
+<p>Den inre gränsen börjar vid bredden 0, så den är osynlig tills du ökar dess bredd. Välj Inre kant med knappen för kapslade kvadrater, höj bredden över 0 och välj en annan färg från den yttre ramen. Om knappen saknas, öppna Inställningar med kugghjulsikonen och aktivera Andra kantlinjen. Dubbla ramar kräver Simple Border 3.0.0 eller senare på Android.</p>
+</div>
+<div class="faq-item">
+<h3 id="single-border">Hur går jag tillbaka till en enda gräns?</h3>
+<p>Välj Inre ram och flytta dess bredd till 0. Du kan också stänga av Andra ram i Inställningar för att endast använda den yttre ramen. Justera den yttre bredden och färgen som vanligt.</p>
+</div>
+<div class="faq-item">
+<h3 id="android-saved-exports">Var är mina sparade foton och videor på Android?</h3>
+<p>I Simple Border 2.1.0 sparas nya foton och videor tillsammans i Pictures/Simple Border på Android 11 och senare. På Android 10, titta i DCIM/Simple Border. Hitta mappen i ditt galleri eller filhanteraren. Tidigare exporter stannar på sina tidigare platser.</p>
+<p class="release-link"><a href="/sv/nyheter-android.html#release-2-1-0">Vad förändrades i Android 2.1.0</a>.</p>
+</div>
+<div class="faq-item">
+<h3 id="save-or-share">Vad är skillnaden mellan Spara och Dela?</h3>
+<p>Spara skapar en kopia i enhetens mediabibliotek. Share förbereder en tillfällig kantad kopia för en annan app; att öppna delningsmenyn sparar inte också en gallerikopia. Välj Spara om du vill behålla den exporterade filen på din enhet.</p>
+</div>
+<div class="faq-item">
+<h3 id="missing-save">Varför kan jag inte se knappen Spara eller dela?</h3>
+<p>Öppna Inställningar med hjälp av kugghjulsikonen och markera Visa Spara-knapp och Visa Delningsknapp. Du kan dölja båda åtgärderna, men minst en förblir synlig.</p>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Välj en stil för ditt nästa foto</h2>
+<p>För ett fokuserat arbetsflöde med mörka ramar, läs <a href="/sv/lagg-till-svart-ram-pa-foto.html">hur du lägger till svarta kanter eller svarta fält</a>. För att välja en arbetsyta för ett inlägg, se <a href="/sv/instagram-bilder-utan-beskarning.html">Instagram -formatguiden</a>.</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-bottom" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Hämta på Google Play</span>
+</a></div>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/sv/">Simple Border</a> · Alla rättigheter reserverade.</div>
+<nav aria-label="Navigering i sidfoten"><a href="/sv/#guides">Guider</a> <a href="/sv/nyheter-android.html">Nyheter</a> <a href="mailto:support+simpleborder@sneawo.com">Support</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Integritet</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Användarvillkor</a> </nav>
+</footer>
+</div>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

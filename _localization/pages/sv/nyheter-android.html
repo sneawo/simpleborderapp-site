@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Nyheter för Android – Simple Border</title>
+<meta content="Se versionshistoriken för Simple Border på Android, inklusive dubbla ramar, videoexport och nya språk." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/sv/nyheter-android.html" rel="canonical"/>
+<meta content="Nyheter för Android" property="og:title"/>
+<meta content="Se versionshistoriken för Simple Border på Android, inklusive dubbla ramar, videoexport och nya språk." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://simpleborder.app/sv/nyheter-android.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .platform-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin: 0 0 8px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #111;
+        }
+
+        .platform-switch a {
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 9px 12px;
+        }
+
+        .platform-switch a[aria-current="page"] {
+            background: var(--accent);
+            color: #041a08;
+        }
+
+        .platform-switch a:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 2px;
+        }
+
+        .changelog {
+            list-style: none;
+            padding: 0;
+            margin: 24px 0 60px;
+            display: grid;
+            gap: 14px;
+        }
+
+        .entry {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .entry .container {
+            padding: 16px 18px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .entry p {
+            margin: 0;
+            color: var(--fg);
+        }
+
+        .entry ul {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--fg);
+        }
+
+        .entry li {
+            margin: 4px 0;
+        }
+
+        .changelog-video {
+            border-radius: 14px;
+            background: #000;
+            width: 300px;
+        }
+
+        .container.with-media {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .container.with-media .changelog-video {
+            grid-column: 1;
+            grid-row: auto;
+            justify-self: center;
+            margin-top: 8px;
+        }
+
+        @media (min-width: 720px) {
+            .container.with-media {
+                grid-template-columns: minmax(0, 1fr) auto;
+                align-items: start;
+            }
+
+            .container.with-media> :not(.changelog-video) {
+                grid-column: 1;
+            }
+
+            .container.with-media .changelog-video {
+                grid-column: 2;
+                grid-row: 1 / span 10;
+                align-self: start;
+                margin-left: 16px;
+                margin-top: 0;
+                justify-self: end;
+            }
+        }
+
+        .release-title {
+            margin: 0;
+            font-size: clamp(22px, 4vw, 28px);
+            line-height: 1.25;
+            letter-spacing: -.4px;
+        }
+
+        .double-border-story {
+            display: grid;
+            gap: 20px 28px;
+            align-items: start;
+        }
+
+        .double-border-story p + p,
+        .double-border-story ul {
+            margin-top: 12px;
+        }
+
+        .double-border-story figure {
+            width: min(100%, 280px);
+            margin: 0 auto;
+        }
+
+        .double-border-story img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .double-border-story figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        @media (min-width: 660px) {
+            .double-border-story {
+                grid-template-columns: minmax(0, 1fr) minmax(200px, 34%);
+            }
+        }
+
+        .metadata {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+            color: var(--muted);
+        }
+
+        .metadata h4 {
+            margin: 0;
+            font-size: 16px;
+            color: var(--fg);
+        }
+
+        .metadata time {
+            font-size: 14px;
+        }
+
+        .versionline {
+            margin-top: 4px;
+            font-size: 14px;
+            color: var(--muted);
+            align-self: start;
+        }
+
+        .versionline .app {
+            color: var(--muted);
+        }
+
+        .versionline .version {
+            background: linear-gradient(90deg, #7ee787, #a8f0b2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 600;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Simple Border - Vad är nytt (Android)",
+  "description": "Uppdateringar för Simple Border på Google Play .",
+  "url": "https://simpleborder.app/sv/nyheter-android.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Simple Border",
+    "url": "https://simpleborder.app/sv/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Hem",
+        "item": "https://simpleborder.app/sv/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Vad är nytt (Android)",
+        "item": "https://simpleborder.app/sv/nyheter-android.html"
+      }
+    ]
+  },
+  "inLanguage": "sv"
+}
+</script>
+<style>
+.store-badge .localized-store-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #6e6e72;
+    border-radius: 9px;
+    background: #080809;
+    color: #f5f5f7;
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 650;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<a class="promo-bar" href="/sv/nyheter-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Nytt i 9.0.0</span> <span class="promo-copy">Rama in foton och videor med en dubbel ram på iPhone och iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Till startsidan" href="/sv/"><img alt="Appikon för Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/sv/">Simple Border</a></div>
+</div>
+<nav aria-label="Hämta Simple Border" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="changelog-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-android-changelog&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Hämta i App Store</span>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="changelog-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Hämta på Google Play</span>
+</a>
+</nav>
+</header>
+<h1 class="page-title">Nyheter för Android</h1>
+<p class="subtitle">Uppdateringar för Simple Border på Google Play.</p>
+<nav aria-label="Nyheter per plattform" class="platform-switch"><a href="/sv/nyheter-ios.html">iOS</a> <a aria-current="page" href="/sv/nyheter-android.html">Android</a></nav>
+<ul aria-label="Nyheter för Android" class="changelog">
+<li class="entry">
+<article aria-labelledby="release-3-1-0-title" class="detail" id="release-3-1-0">
+<div class="container">
+<div class="versionline" id="release-3-1-0-title"><time datetime="2026-12-02">02.12.2026</time> • <span class="app">Simple Border</span> <span class="version">3.1.0</span></div>
+<p>Denna version av No Crop - Simple Border innehåller:</p>
+<ul>
+<li>Japanska (<span lang="ja">日本語</span>) och koreanska ( <span lang="ko">한국어</span> ) översättningar för redigeraren, inställningar och spara och dela kontroller.</li>
+<li>En appspråkinställning på Android 13 och senare. Välj önskat språk för Simple Border i dina enhetsinställningar.</li>
+</ul>
+</div>
+</article>
+</li>
+<li class="entry">
+<article aria-labelledby="release-3-0-0-title" class="detail" id="release-3-0-0">
+<div class="container">
+<div class="versionline"><time datetime="2026-11-26">26.11.2026</time> • <span class="app">Simple Border</span> <span class="version">3.0.0</span></div>
+<h2 class="release-title" id="release-3-0-0-title">Dubbla ramar för foton och videor</h2>
+<div class="double-border-story">
+<div>
+<p>En tunn inre linje kan förhindra att ett blekt foto smälter in i en vit ram. Tryck på knappen för kapslade kvadrater bredvid breddreglaget för att välja <strong>Inner border</strong>. Bredda den något och ge den en färg från ditt foto. Tryck sedan på knappen igen för att välja <strong>Outer border</strong> och göra den bredare.</p>
+<p>Varje kant har sin egen bredd och färg. För en mjukare kant kan du sudda ut båda.</p>
+</div>
+<figure id="double-border-example">
+<img alt="En sovande vit katt inramad av en tunn kollinje och en bred vit ytterkant" decoding="async" height="1134" src="/i/changelog/v9.0.0/charcoal-and-white.webp" width="800"/>
+<figcaption>En inre bård i kol håller den vita pälsen skild från den vita ramen.</figcaption>
+</figure>
+</div>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail" id="release-2-1-0">
+<div class="container">
+<div class="versionline"><time datetime="2026-11-11">11.11.2026</time> • <span class="app">Simple Border</span> <span class="version">2.1.0</span></div>
+<p>En liten uppdatering för att hålla dina foton och videor organiserade och göra gränsval tydligare.</p>
+<ul>
+<li>Foton och videor sparas nu tillsammans i en Simple Border mapp.</li>
+<li>Förbättrat medieval och bevarande av platsdetaljer.</li>
+<li>Tydligare indikering när suddiga kanter är valda.</li>
+</ul>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail" id="release-2-0-0">
+<div class="container">
+<div class="versionline"><time datetime="2026-10-31">31.10.2026</time> • <span class="app">Simple Border</span> <span class="version">2.0.0</span></div>
+<p>Lägg till ramar till videor utan att beskära:</p>
+<ul>
+<li>Välj vita kanter, anpassade färgramar eller suddiga bakgrunder för dina videor.</li>
+<li>Anpassa videor till 1:1, 4:5 och 9:16 för Instagram samtidigt som du behåller hela bilden.</li>
+<li>Smidigare liveförhandsvisningar, snabbare oskärpa effekter och mer tillförlitlig videoexport.</li>
+<li>Nya tyska, indonesiska och brasiliansk portugisiska översättningar, plus översättningsförbättringar i hela appen.</li>
+</ul>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2026-08-30">30.08.2026</time> • <span class="app">Simple Border</span> <span class="version">1.3.0</span></div>
+<p>Skapa vackra suddiga bakgrunder för dina foton och videor. Den här uppdateringen förbättrar också föreslagna färger, sparade färger och bakgrundskontroller.</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2026-07-28">28.07.2026</time> • <span class="app">Simple Border</span> <span class="version">1.2.0</span></div>
+<p>Den här versionen av Simple Border innehåller förbättringar bakom kulisserna för en smidigare och mer pålitlig upplevelse.</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2026-05-08">08.05.2026</time> • <span class="app">Simple Border</span> <span class="version">1.1.0</span></div>
+<p>Små buggfixar och förbättringar.</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2026-05-07">07.05.2026</time> • <span class="app">Simple Border</span> <span class="version">1.0.0</span></div>
+<p>Första lanseringen på Google Play.</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><span class="app">Android app funktioner</span></div>
+<p>Simple Border för Android inkluderar:</p>
+<ul>
+<li>Rama in foton i kvadrat, 4:5 och många andra proportioner utan att beskäras.</li>
+<li>Behåll bildupplösningen genom att lägga till kanter runt fotot.</li>
+<li>Använd ett snabbt, enkelt gränssnitt för inramning.</li>
+<li>Välj en kantfärg som matchar din bild.</li>
+<li>Bevara fotoposition och kameradetaljer.</li>
+<li>Spara exporter till albumet " Simple Border " i Foton.</li>
+<li>Behåll dina senast använda inställningar.</li>
+<li>Använd Premium för att dela upp till 10 bilder samtidigt utan några begränsningar för att spara.</li>
+</ul>
+</div>
+</article>
+</li>
+</ul>
+<footer>
+<div>© <span id="year"></span> <a href="/sv/">Simple Border</a> · Alla rättigheter reserverade.</div>
+<nav aria-label="Navigering i sidfoten"><a href="/sv/#guides">Guider</a> <a href="mailto:support+simpleborder@sneawo.com">Support</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Integritet</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Användarvillkor</a> </nav>
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

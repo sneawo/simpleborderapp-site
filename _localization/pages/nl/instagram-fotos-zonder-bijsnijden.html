@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+
+<html lang="nl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Maak foto’s klaar voor Instagram zonder ze bij te snijden – Simple Border</title>
+<meta content="Maak foto’s geschikt voor Instagram zonder ze bij te snijden. Vergelijk voorbeelden in 1:1, 4:5, 3:4 en 9:16." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/nl/instagram-fotos-zonder-bijsnijden.html" rel="canonical"/>
+<meta content="Maak foto’s klaar voor Instagram zonder ze bij te snijden" property="og:title"/>
+<meta content="Maak foto’s geschikt voor Instagram zonder ze bij te snijden. Vergelijk voorbeelden in 1:1, 4:5, 3:4 en 9:16." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://simpleborder.app/nl/instagram-fotos-zonder-bijsnijden.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(26px, 5vw, 44px);
+            letter-spacing: -.4px;
+            line-height: 1.12;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 17px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .format-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .format-card,
+        .choice-card {
+            border: 1px solid var(--border);
+            background: #101014;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .format-preview {
+            height: 132px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 12px;
+        }
+
+        .ratio-shape {
+            display: grid;
+            place-items: center;
+            border: 2px solid rgba(126, 231, 135, .8);
+            background: linear-gradient(145deg, #24242a, #101014);
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .ratio-square {
+            width: 96px;
+            height: 96px;
+        }
+
+        .ratio-portrait {
+            width: 84px;
+            height: 105px;
+        }
+
+        .ratio-photo {
+            width: 84px;
+            height: 112px;
+        }
+
+        .ratio-story {
+            width: 70px;
+            height: 124px;
+        }
+
+        .format-card h3,
+        .choice-card h3 {
+            margin-top: 0;
+        }
+
+        .format-card p,
+        .choice-card p {
+            color: var(--muted);
+        }
+
+        .format-dims {
+            color: var(--accent) !important;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 0 6px !important;
+            letter-spacing: .2px;
+        }
+
+        .example-grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .example-card {
+            margin: 0;
+        }
+
+        .example-card img {
+            width: 100%;
+            display: block;
+            border: 1px solid var(--border);
+            background: #111;
+        }
+
+        .example-card figcaption {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .step-image {
+            margin: 14px 0 4px;
+            text-align: center;
+        }
+
+        .step-image img {
+            width: 100%;
+            max-width: 320px;
+            display: inline-block;
+            border: 1px solid var(--border);
+            background: #111;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .faq {
+            margin-top: 16px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 820px) {
+            .format-grid,
+            .example-grid,
+            .choice-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+
+            .format-preview {
+                height: 118px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Foto's opmaken voor Instagram zonder bijsnijden",
+  "dateModified": "2026-10-26",
+  "description": "Stapsgewijze instructies voor het opmaken van foto's voor Instagram met Simple Border zonder belangrijke delen van de afbeelding bij te snijden.",
+  "image": "https://simpleborder.app/i/how-to/ig-white-border.jpg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone of Android-telefoon"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Kies uw foto of video",
+      "text": "Open Simple Border en kies de foto of video die je wilt voorbereiden voor Instagram ."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Kies een Instagram formaat",
+      "text": "Kies vierkant, 4:5 , 3:4 of 9:16 , afhankelijk van waar je wilt posten."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Kies de randstijl",
+      "text": "Gebruik een effen gekleurde rand of een zachte, vervaagde rand om de lege ruimte te vullen zonder de afbeelding bij te snijden."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Exporteren en posten",
+      "text": "Sla het resultaat op en upload het naar Instagram terwijl de volledige foto nog steeds zichtbaar is."
+    }
+  ],
+  "inLanguage": "nl"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hoe voorkom ik dat Instagram mijn foto bijsnijdt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Plaats de foto in een formaat Instagram kan laten zien. Simple Border voegt ruimte rond de afbeelding toe in plaats van erin te snijden."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Zal het toevoegen van een rand de beeldkwaliteit verminderen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border voegt pixels toe rond de originele afbeelding en is gebouwd om de export scherp te houden."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welk formaat moet ik gebruiken voor een carrousel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gebruik één formaat voor elke dia. Vierkant is eenvoudig voor gemengde foto's, terwijl 4:5 meer verticale ruimte in de feed geeft."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hoe plaats ik een landschapsfoto met vage balken boven en onder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open de landschapsfoto in Simple Border , kies een groter canvas, zoals vierkant ( 1:1 ) of 4:5 , en selecteer een zachte, vervaagde rand. De toegevoegde ruimte boven en onder maakt gebruik van een wazige versie van de foto, terwijl de volledige compositie zichtbaar blijft. Voor een verhaal kiest u 9:16 . Controleer het voorbeeld, exporteer de ingelijste afbeelding en upload dat opgeslagen bestand naar Instagram ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Moet ik witte randen of vage randen gebruiken?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gebruik wit of zwart voor een strakke galerijlook. Gebruik zachte vervaging als u wilt dat de lege ruimte deel uitmaakt van de afbeelding."
+      }
+    }
+  ],
+  "inLanguage": "nl"
+}
+</script>
+<style>
+.store-badge .localized-store-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #6e6e72;
+    border-radius: 9px;
+    background: #080809;
+    color: #f5f5f7;
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 650;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<a class="promo-bar" href="/nl/updates-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Nieuw in 9.0.0</span> <span class="promo-copy">Geef foto’s en video’s een dubbele rand op iPhone en iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Naar de startpagina" href="/nl/"><img alt="Apppictogram van Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/nl/">Simple Border</a></div>
+</div>
+<nav aria-label="Download Simple Border" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="instagram-format-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-instagram-formats&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Download in de App Store</span>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="instagram-format-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Download op Google Play</span>
+</a>
+</nav>
+</header>
+<main>
+<h1 class="page-title">Maak foto’s klaar voor Instagram zonder ze bij te snijden</h1>
+<p class="subtitle">Kies de juiste vorm, houd de volledige foto zichtbaar en exporteer een schoon bericht vanuit Simple Border.</p>
+<section class="intro">
+<p>Instagram werkt het beste als je foto al op de plek past waar je hem wilt plaatsen. Als de vorm te breed of te hoog is, kan Instagram deze bijsnijden. Simple Border lost dat op door ruimte rond de foto toe te voegen, zodat de volledige afbeelding zichtbaar blijft.</p>
+</section>
+<section aria-labelledby="pick-format" class="section">
+<h2 id="pick-format">Kies het formaat</h2>
+<p>Begin met waar de foto zal verschijnen. Dit zijn de praktische keuzes die de meeste mensen nodig hebben.</p>
+<div class="format-grid">
+<article class="format-card">
+<div aria-hidden="true" class="format-preview">
+<div class="ratio-shape ratio-square">1:1</div>
+</div>
+<h3>1:1 Vierkant</h3>
+<p class="format-dims">1080 × 1080 pixels</p>
+<p>Klassieke rasterlook. Handig als je portret- en landschapsfoto's in één set hebt gecombineerd.</p>
+</article>
+<article class="format-card">
+<div aria-hidden="true" class="format-preview">
+<div class="ratio-shape ratio-portrait">4:5</div>
+</div>
+<h3>4:5 Portret</h3>
+<p class="format-dims">1080 × 1350 pixels</p>
+<p>Een veilige feedstandaard. Het geeft de foto meer verticale ruimte zonder dat deze te groot aanvoelt.</p>
+</article>
+<article class="format-card">
+<div aria-hidden="true" class="format-preview">
+<div class="ratio-shape ratio-photo">3:4</div>
+</div>
+<h3>3:4 Foto</h3>
+<p class="format-dims">1080 × 1440 pixels</p>
+<p>Een hoge portretvorm die goed past in het voer en op profielroosters. Het komt overeen met een iPhone foto die rechtop is genomen – de camera maakt standaard 4:3, wat 3:4 verticaal is – dus het volledige frame past zonder uitsnede.</p>
+</article>
+<article class="format-card">
+<div aria-hidden="true" class="format-preview">
+<div class="ratio-shape ratio-story">9:16</div>
+</div>
+<h3>9:16 Verhaal/rol</h3>
+<p class="format-dims">1080 × 1920 pixels</p>
+<p>Vult het verticale scherm voor Verhalen, Rollencovers en delen op volledige hoogte.</p>
+</article>
+</div>
+<p><small>Dit zijn gewoonlijk aanbevolen maten voor elke vorm. Simple Border wordt uw foto nooit kleiner. Er wordt een rand toegevoegd met de volledige resolutie van uw afbeelding, zodat de export meestal groter is dan deze cijfers en scherp blijft. Veel fotografen vinden ook dat bij het posten vanaf een computer op instagram.com iets meer details behouden blijven dan bij de telefoonapp. Zie <a href="https://www.facebook.com/help/instagram/1631821640426723" rel="noopener" target="_blank">Instagram Help</a> voor de officiële limieten.</small></p>
+</section>
+<section aria-labelledby="showcases" class="section">
+<h2 id="showcases">Waarom een rand beter is dan bijsnijden</h2>
+<p>Forceer een foto om het kader te vullen en Instagram moet iets knippen. Een rand houdt de hele opname vast.</p>
+<div class="example-grid">
+<figure class="example-card">
+<img alt="Hoge foto die het frame vult en de onderkant van de scène is afgesneden" loading="lazy" src="/i/how-to/ig-no-border-top.jpg"/>
+<figcaption>Vul het frame en je behoudt de bovenkant – maar de voedselteller is afgesneden.</figcaption>
+</figure>
+<figure class="example-card">
+<img alt="Dezelfde foto lager ingelijst, zodat de bovenkant van de scène wordt afgesneden" loading="lazy" src="/i/how-to/ig-no-border-bottom.jpg"/>
+<figcaption>Verschuif deze naar beneden om de teller op te slaan en nu valt de bovenkant eruit.</figcaption>
+</figure>
+<figure class="example-card">
+<img alt="Dezelfde foto met een witte rand zodat het volledige beeld zichtbaar blijft" loading="lazy" src="/i/how-to/ig-white-border.jpg"/>
+<figcaption>Voeg een witte rand toe en de volledige foto past – er wordt niets bijgesneden.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="steps" class="section">
+<h2 id="steps">Maak een foto op in Simple Border</h2>
+<ol>
+<li><strong>Kies een foto of video</strong> <br/> Open Simple Border en kies de media die je wilt posten.</li>
+<li><strong>Kies een Instagram formaat</strong> <br/> Gebruik vierkant, 4:5, 3:4 of 9:16, afhankelijk van het bericht.</li>
+<li><strong>Kies een effen of vage rand</strong> <br/> Gebruik wit, zwart, een aangepaste kleur of de zachte, vervaagde rand als u wilt dat de toegevoegde ruimte opvalt.</li>
+<li><strong>Exporteren en posten</strong> <br/> Sla het resultaat op en upload het vervolgens naar Instagram terwijl de volledige afbeelding nog steeds zichtbaar is.</li>
+</ol>
+</section>
+<section aria-labelledby="which-format" class="section">
+<h2 id="which-format">Welk formaat moet ik gebruiken?</h2>
+<div class="choice-grid">
+<article class="choice-card">
+<h3>Enkele feedfoto</h3>
+<p>Gebruik 4:5 als je meer schermruimte wilt. Gebruik vierkant als de compositie al in balans is.</p>
+</article>
+<article class="choice-card">
+<h3>Carrousel</h3>
+<p>Gebruik één formaat voor elke dia. Vierkant is het gemakkelijkst voor gemengde vormen; 4:5 voelt meeslepender aan.</p>
+</article>
+<article class="choice-card">
+<h3>Landschapsfoto</h3>
+<p>Gebruik vierkant of 4:5 met randen als bijsnijden belangrijke delen van de scène zou verwijderen. <a href="#landscape-blurred-bars">Gebruik vage balken voor een zachte achtergrond</a>.</p>
+</article>
+<article class="choice-card">
+<h3>Portretfoto</h3>
+<p>Probeer eerst 3:4 als dit overeenkomt met de camerafoto. Gebruik 4:5 als u een vertrouwde voervorm wilt.</p>
+</article>
+<article class="choice-card">
+<h3>Verhalen en rollen</h3>
+<p>Gebruik 9:16. Voeg een vervaagde rand toe als de originele foto niet hoog genoeg is.</p>
+</article>
+<article class="choice-card">
+<h3>Strakke galerijlook</h3>
+<p>Gebruik witte randen of volg de <a href="/nl/zwarte-rand-om-foto.html">zwarte randgeleider</a> en houd vervolgens dezelfde dikte over een set.</p>
+</article>
+</div>
+</section>
+<section aria-labelledby="faq" class="section">
+<h2 id="faq">Veelgestelde vragen</h2>
+<div class="faq">
+<div class="faq-item">
+<h3>Hoe voorkom ik dat Instagram mijn foto bijsnijdt?</h3>
+<p>Plaats de foto in een formaat Instagram kan laten zien. Simple Border voegt ruimte rond de afbeelding toe in plaats van erin te snijden.</p>
+</div>
+<div class="faq-item">
+<h3>Zal het toevoegen van een rand de beeldkwaliteit verminderen?</h3>
+<p>Simple Border voegt pixels toe rond de originele afbeelding en is gebouwd om de export scherp te houden.</p>
+</div>
+<div class="faq-item">
+<h3>Welk formaat moet ik gebruiken voor een carrousel?</h3>
+<p>Gebruik één formaat voor elke dia. Vierkant is eenvoudig voor gemengde foto's, terwijl 4:5 meer verticale ruimte in de feed geeft.</p>
+</div>
+<div class="faq-item">
+<h3 id="landscape-blurred-bars">Hoe plaats ik een landschapsfoto met vage balken boven en onder?</h3>
+<p>Open de landschapsfoto in Simple Border, kies een groter canvas, zoals vierkant ( 1:1 ) of 4:5, en selecteer een zachte, vervaagde rand. De toegevoegde ruimte boven en onder maakt gebruik van een wazige versie van de foto, terwijl de volledige compositie zichtbaar blijft. Voor een verhaal kiest u 9:16. Controleer het voorbeeld, exporteer de ingelijste afbeelding en upload dat opgeslagen bestand naar Instagram.</p>
+</div>
+<div class="faq-item">
+<h3>Moet ik witte randen of vage randen gebruiken?</h3>
+<p>Gebruik wit of zwart voor een strakke galerijlook. Gebruik zachte vervaging als u wilt dat de lege ruimte deel uitmaakt van de afbeelding.</p>
+</div>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Gerelateerde handleidingen</h2>
+<p>Een volledig bericht voorbereiden? Lees de <a href="/nl/instagram-carrousel-iphone.html">Instagram carrouselgids</a>. Nieuw bij grenzen? Begin met de <a href="/nl/fotorand-toevoegen-iphone.html">fotorandgeleider</a>. Voor een donker galerijframe bekijkt u <a href="/nl/zwarte-rand-om-foto.html">hoe u zwarte randen of zwarte balken toevoegt</a>.</p>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/nl/">Simple Border</a> · Alle rechten voorbehouden.</div>
+<nav aria-label="Navigatie onderaan de pagina"><a href="/nl/#guides">Handleidingen</a> <a href="/nl/updates-ios.html">Updates</a> <a href="mailto:support+simpleborder@sneawo.com">Ondersteuning</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Privacy</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Gebruiksvoorwaarden</a> </nav>
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

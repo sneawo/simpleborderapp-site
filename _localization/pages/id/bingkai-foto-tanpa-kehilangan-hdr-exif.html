@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Tambahkan bingkai foto tanpa kehilangan HDR atau EXIF – Simple Border</title>
+<meta content="Tambahkan bingkai pada foto HDR yang kompatibel di iPhone atau Mac. Lihat contoh HDR asli dan periksa resolusi serta EXIF setelah ekspor." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html" rel="canonical"/>
+<meta content="Tambahkan bingkai foto tanpa kehilangan HDR atau EXIF" property="og:title"/>
+<meta content="Tambahkan bingkai pada foto HDR yang kompatibel di iPhone atau Mac. Lihat contoh HDR asli dan periksa resolusi serta EXIF setelah ekspor." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://simpleborder.app/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="2026-10-14" property="article:published_time"/>
+<meta content="2026-11-09" property="article:modified_time"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .intro .quick-answer {
+            padding: 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(126, 231, 135, .07);
+            color: var(--fg);
+        }
+
+        .intro a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .faq {
+            margin-top: 24px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+
+        .page-title {
+            line-height: 1.15;
+        }
+        .article-meta {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 12px 0 22px;
+        }
+        .contents {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .contents a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+            border-radius: 3px;
+        }
+        .section p, .section li {
+            max-width: 74ch;
+        }
+        .steps li {
+            margin: 14px 0;
+        }
+        .evidence {
+            display: grid;
+            grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+            margin: 20px 0;
+        }
+        .evidence figure {
+            margin: 0;
+        }
+        .evidence img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+        .evidence figcaption {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        .hdr-example {
+            grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+        }
+        .hdr-example img {
+            dynamic-range-limit: no-limit;
+        }
+        .section .export-link {
+            display: inline-block;
+            max-width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+        }
+        .facts {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+            gap: 10px 16px;
+            margin: 0 0 20px;
+        }
+        .facts dt {
+            color: var(--muted);
+        }
+        .facts dd {
+            margin: 0;
+        }
+        .terms {
+            margin: 0;
+        }
+        .terms dt {
+            font-weight: 700;
+            margin-top: 16px;
+        }
+        .terms dd {
+            margin: 4px 0 0;
+            max-width: 74ch;
+        }
+        .bottom-cta .store-links {
+            margin-top: 16px;
+        }
+        .section h2 {
+            scroll-margin-top: 16px;
+        }
+        @media (max-width: 720px) {
+            .hdr-example {
+                grid-template-columns: 1fr;
+            }
+            .hdr-example figure {
+                max-width: 360px;
+                margin: 0 auto;
+            }
+        }
+        @media (max-width: 640px) {
+            .evidence {
+            grid-template-columns: 1fr;
+        }
+            .evidence figure {
+            max-width: 320px;
+            margin: 0 auto;
+        }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://simpleborder.app/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html#article",
+      "headline": "Cara menambahkan batas pada foto tanpa kehilangan data HDR atau EXIF",
+      "description": "Alur kerja iPhone dan Mac untuk batas foto, dengan ekspor HDR yang dapat diunduh dan pengujian metadata kamera terpisah.",
+      "url": "https://simpleborder.app/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html",
+      "mainEntityOfPage": "https://simpleborder.app/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html",
+      "image": "https://simpleborder.app/i/examples/hdr-iphone-13-preview.jpg",
+      "datePublished": "2026-10-14",
+      "dateModified": "2026-11-09",
+      "author": {
+        "@type": "Organization",
+        "name": "Simple Border",
+        "url": "https://simpleborder.app/id/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Simple Border",
+        "url": "https://simpleborder.app/id/"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://simpleborder.app/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html#workflow",
+      "name": "Tambahkan batas foto dan periksa HDR dan metadata",
+      "description": "Bingkai foto yang didukung di Simple Border di iOS atau macOS, tetap aktifkan HDR , dan verifikasi hasil yang disimpan.",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "Simple Border di iOS atau macOS"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Mulailah dengan foto aslinya.",
+          "text": "Pilih sumber yang sudah berisi informasi HDR dan detail kamera yang ingin Anda simpan. Di Foto, buka dokumen asli dan geser ke atas atau ketuk Info untuk memeriksa informasi kamera dan lokasinya.",
+          "url": "https://simpleborder.app/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html#step-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Pilih bingkai.",
+          "text": "Buka foto di Simple Border . Pilih Asli untuk bingkai di sekitar bentuk yang ada, atau pilih rasio target seperti persegi atau 4:5 . Atur warna dan lebar batas.",
+          "url": "https://simpleborder.app/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html#step-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Tetap aktifkan HDR .",
+          "text": "Untuk foto HDR yang didukung, biarkan HDR diaktifkan di editor. Jika Anda lebih suka foto tanpa HDR , Anda dapat mematikannya dengan mengaktifkan Selalu simpan sebagai SDR di Pengaturan atau mengetuk tombol HDR di editor.",
+          "url": "https://simpleborder.app/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html#step-3"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Simpan dan periksa ekspor.",
+          "text": "Simpan foto yang dibatasi dan baca pesan simpan atau ekspor untuk pemberitahuan pemulihan SDR apa pun. Bandingkan dengan aslinya. Periksa detail kamera dan lokasi di Foto, lalu bandingkan sorotan di penampil berkemampuan HDR pada layar yang sama. Periksa juga file yang diterima oleh aplikasi tujuan.",
+          "url": "https://simpleborder.app/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html#step-4"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://simpleborder.app/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Apakah menambahkan batas akan menghapus data EXIF ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hal ini bergantung pada aplikasi dan alur kerja ekspor. Dalam pengujian foto tunggal kami pada bulan Agustus 2026, Simple Border menyimpan metadata dan lokasi kamera. Mulailah dengan file yang berisi detail yang Anda perlukan, lalu periksa ekspor yang disimpan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah nama file HEIC atau JPEG membuktikan HDR dipertahankan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak. HEIF dan JPEG dapat membawa data peta perolehan HDR , tetapi ekstensi file saja tidak mengonfirmasi bahwa file tersebut selamat dari pengeditan. Periksa sumber dan simpanan ekspor dalam penampil berkemampuan HDR ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mengapa foto saya yang diberi pembatas terlihat kurang cerah?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Periksa apakah sumbernya adalah HDR , HDR diaktifkan di Simple Border , dan Selalu simpan sebagai SDR tidak aktif. Bandingkan yang asli dan ekspor pada tampilan yang sama di aplikasi tampilan yang sama. Aplikasi penerima mungkin menampilkan rendisi SDR ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mengapa Simple Border mengatakan foto saya disimpan dalam SDR ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Simple Border 8.8.0 mencoba lagi di SDR jika ekspor HDR gagal. Ketika pemulihan berhasil, aplikasi melaporkan bahwa item yang terpengaruh telah disimpan atau diekspor dalam SDR . Salinan tersebut adalah SDR meskipun HDR dipilih pada awalnya. Simpan foto HDR asli dan periksa salinan tersimpan sebelum dibagikan. Pesan pemulihan saja tidak mengidentifikasi mengapa upaya HDR gagal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mengapa HDR dapat ditampilkan di Instagram tetapi terlihat datar di pratinjau browser?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dua halaman dapat menampilkan terjemahan berbeda dari foto yang sama. Tampilan HDR juga bergantung pada format gambar, browser, dan tampilan; layar SDR tidak dapat menampilkan kecerahan ekstra dari sorotan HDR . Panduan ini menggunakan pratinjau HDR yang diubah ukurannya dan menawarkan ekspor aplikasi yang tidak diubah secara terpisah. Jika pratinjau tampak datar, unduh JPEG ukuran penuh dan buka di Foto pada layar berkemampuan HDR yang sama. Jika HDR muncul di sana, pratinjau browser datar saja tidak menunjukkan bahwa ekspor kehilangan HDR ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah alur kerja HDR ini berlaku untuk Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kontrol HDR untuk foto dan video dalam panduan ini berlaku di iOS dan macOS. Ekspor video HDR di Android bergantung pada perangkat dan codec."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+.store-badge .localized-store-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #6e6e72;
+    border-radius: 9px;
+    background: #080809;
+    color: #f5f5f7;
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 650;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<a class="promo-bar" href="/id/pembaruan-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Baru di 9.0.0</span> <span class="promo-copy">Tambahkan bingkai ganda pada foto dan video di iPhone dan iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Ke beranda" href="/id/"><img alt="Ikon aplikasi Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/id/">Simple Border</a></div>
+</div>
+<nav aria-label="Unduh Simple Border" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="hdr-exif-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-hdr-exif&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Unduh di App Store</span>
+</a>
+</nav>
+</header>
+<main>
+<article>
+<h1 class="page-title">Tambahkan bingkai foto tanpa kehilangan HDR atau EXIF</h1>
+<p class="subtitle">Pertahankan sorotan terang, simpan detail kamera, dan periksa foto yang sebenarnya Anda simpan.</p>
+<p class="article-meta">Ditulis oleh pengembang Simple Border. Diperbarui <time datetime="2026-11-09">9 November 2026</time>. Alur kerja HDR : iOS dan macOS.</p>
+<p class="guide-language-note"><small>Panduan ini berbahasa Indonesia. Aplikasi iPhone dan iPad belum menyediakan antarmuka bahasa Indonesia; contoh di sini memakai label bahasa Inggris.</small></p><section aria-label="Jawaban singkat" class="intro">
+<p class="quick-answer"><strong>Jawaban cepat:</strong> Buka foto HDR yang didukung di Simple Border di iPhone atau Mac, pilih batas Anda, dan biarkan HDR aktif saat menyimpan. Jika Anda lebih suka foto tanpa HDR, Anda dapat mematikannya dengan mengaktifkan <strong>Always save as SDR</strong> di Pengaturan. Untuk menyimpan detail kamera EXIF, mulailah dengan foto asli dan periksa hasil yang disimpan. HDR dan EXIF adalah properti terpisah: verifikasi keduanya sebelum berbagi.</p>
+<p>Simple Border memperkenalkan ekspor foto dan video HDR di iOS dan macOS dalam <a href="/id/pembaruan-ios.html#release-8-7-0">versi 8.7.0</a>. Alur kerja di bawah ini menggunakan kontrol tersebut. Lihat ekspor HDR nyata dan pengujian metadata dan resolusi terpisah di bagian bawah.</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="hdr-exif-intro" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-hdr-exif&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Unduh di App Store</span>
+</a></div>
+</section>
+<nav aria-label="Di halaman ini" class="contents"><a href="#workflow">Langkah ekspor</a> <a href="#hdr-and-exif">Perbedaan HDR dan EXIF</a> <a href="#hdr-example">Contoh HDR</a> <a href="#export-example">Uji metadata</a> <a href="#verify-export">Periksa hasil</a> <a href="#faq">Pertanyaan umum</a> </nav>
+<section aria-labelledby="workflow" class="section">
+<h2 id="workflow">Tambahkan batas dan simpan detail yang Anda perlukan</h2>
+<ol class="steps">
+<li id="step-1"><strong>Mulailah dengan foto aslinya.</strong> Pilih sumber yang sudah berisi informasi HDR dan detail kamera yang ingin Anda simpan. Di Foto, buka dokumen asli dan geser ke atas atau ketuk Info untuk memeriksa informasi kamera dan lokasinya.</li>
+<li id="step-2"><strong>Pilih bingkai.</strong> Buka foto di Simple Border. Pilih Asli untuk bingkai di sekitar bentuk yang ada, atau pilih rasio target seperti persegi atau 4:5. Atur warna dan lebar batas.</li>
+<li id="step-3"><strong>Tetap aktifkan HDR.</strong> Untuk foto HDR yang didukung, biarkan HDR diaktifkan di editor. Jika Anda lebih suka foto tanpa HDR, Anda dapat mematikannya dengan mengaktifkan Selalu simpan sebagai SDR di Pengaturan atau mengetuk tombol HDR di editor.</li>
+<li id="step-4"><strong>Simpan dan periksa ekspor.</strong> Simpan foto yang dibatasi dan baca pesan simpan atau ekspor untuk pemberitahuan pemulihan SDR apa pun. Bandingkan dengan aslinya. Periksa detail kamera dan lokasi di Foto, lalu bandingkan sorotan di penampil berkemampuan HDR pada layar yang sama. Periksa juga file yang diterima oleh aplikasi tujuan.</li>
+</ol>
+<p>Di Mac, pilihan HDR/SDR yang sama berlaku. Gunakan jendela Info Foto untuk membandingkan sumber dan foto yang disimpan. Untuk pengenalan lebih lengkap mengenai pemilihan rasio dan warna, lihat <a href="/id/tambah-bingkai-foto-iphone.html">panduan batas iPhone</a>.</p>
+</section>
+<section aria-labelledby="hdr-and-exif" class="section">
+<h2 id="hdr-and-exif">HDR, EXIF, dan resolusi memiliki arti yang berbeda</h2>
+<dl class="terms">
+<dt>HDR : bagaimana sorotan ditampilkan</dt>
+<dd>Rentang dinamis tinggi dapat menampilkan langit cerah, pantulan, dan cahaya di luar rentang SDR normal pada layar yang kompatibel. Data gambar HDR dan penampil yang mendukungnya, keduanya penting. Beberapa foto membawa gambar SDR ditambah informasi peta tambahan HDR.</dd>
+<dt>EXIF : informasi tentang foto</dt>
+<dd>Model kamera, lensa, pengaturan eksposur, dan waktu pengambilan menjelaskan bagaimana foto itu dibuat. Bidang GPS dapat mencatat lokasi pengambilannya. Menyimpan kolom ini tidak berarti bahwa gambar tersebut masih HDR.</dd>
+<dt>Resolusi: dimensi piksel</dt>
+<dd>Perbatasan menambahkan kanvas di sekeliling foto, sehingga file yang sudah jadi dapat memiliki dimensi lebih besar. Menyimpan dimensi piksel terpisah dari menyimpan HDR atau metadata, dan tidak membuktikan bahwa file yang baru dikodekan tidak memiliki kerugian.</dd>
+</dl>
+<p><small>Untuk mengetahui perilaku format HDR yang mendasarinya, lihat <a href="https://developer.apple.com/videos/play/wwdc2024/10177/" rel="noopener" target="_blank">Ikhtisar gambar HDR</a> Apple.</small></p>
+</section>
+<section aria-labelledby="hdr-example" class="section">
+<h2 id="hdr-example">Ekspor HDR nyata dari Simple Border</h2>
+<p>Foto iPhone 13 ini dibingkai dan diekspor dengan Simple Border. Pengembang memeriksa secara visual tampilan HDR -nya di layar MacBook dan iPhone pada 14 Oktober 2026.</p>
+<div class="evidence hdr-example">
+<figure>
+<picture>
+<source srcset="/i/examples/hdr-iphone-13-preview.avif" type="image/avif"/>
+<img alt="Foto iPhone berbatas putih berupa teluk berwarna biru kehijauan dengan perahu, dibingkai oleh pepohonan pinus yang rindang" decoding="async" height="1200" loading="lazy" src="/i/examples/hdr-iphone-13-preview.jpg" width="960"/>
+</picture>
+<figcaption>Pratinjau HDR yang dioptimalkan, 960 × 1200. Browser dan layar yang kompatibel menampilkan sorotan HDR ; pengaturan lain menunjukkan rendisi SDR.</figcaption>
+</figure>
+<div>
+<dl class="facts">
+<dt>Kamera</dt><dd>iPhone 13</dd>
+<dt>Ekspor berbingkai</dt><dd>3395 × 4244 piksel</dd>
+<dt>File ukuran penuh</dt><dd>JPEG, 6,2 MB</dd>
+<dt>Peta perolehan HDR</dt><dd>Hadir dalam ekspor</dd>
+<dt>Pemeriksaan visual</dt><dd>MacBook dan iPhone</dd>
+</dl>
+<p><a aria-describedby="hdr-viewing-note" class="export-link" data-umami-event="hdr-export-download" download="simple-border-hdr-iphone-13.jpg" href="/i/examples/hdr-iphone-13-export.jpg">Unduh foto HDR ukuran penuh · 6,2 MB</a></p>
+<p id="hdr-viewing-note">Jika HDR tidak muncul di browser Anda, unduh JPEG asli dan buka di Foto pada iPhone atau Mac, atau penampil berkemampuan HDR lainnya pada layar yang kompatibel. <a href="#hdr-browser-faq">Mengapa HDR terlihat berbeda di Instagram dan browser?</a></p>
+<p><small>Pratinjau berukuran sekitar 138 KB dalam format HDR AVIF, dengan fallback JPEG peta gain 350 KB. Ekspor 6,2 MB yang tidak berubah hanya diunduh jika Anda memilihnya.</small></p>
+</div>
+</div>
+<p><small>Pratinjau web diubah ukurannya dan dikodekan ulang dari gambar ekspor dan peta perolehan HDR. Ini adalah satu foto yang diekspor dan pemeriksaan visual oleh pengembang, bukan perbandingan terkontrol dengan pengambilan aslinya. Pembuatan aplikasi, versi penampil, dan model tampilan persisnya tidak dicatat.</small></p>
+</section>
+<section aria-labelledby="export-example" class="section">
+<h2 id="export-example">Ekspor foto asli: dimensi dan metadata</h2>
+<p>Dalam perbandingan Agustus 2026, kami menggunakan gambar <strong>2422 × 3633</strong> dari alur kerja Sony ZV-E10 RAW dan meminta <strong>bingkai 4:5 dengan bingkai putih 5%</strong>. Ekspor Simple Border yang direkam menyimpan metadata dan lokasi kamera.</p>
+<div class="evidence">
+<figure>
+<img alt="Foto bunga Sony ZV-E10 dibingkai dengan Simple Border dengan border putih 4:5" height="1550" loading="lazy" src="/i/comparisons/simple-border-sony-zv-e10-test.jpg" width="1240"/>
+<figcaption>Pratinjau JPEG yang diubah ukurannya, 1240 × 1550. Ini mengilustrasikan komposisi; ini bukan demonstrasi HDR atau ekspor terukur asli.</figcaption>
+</figure>
+<div>
+<dl class="facts">
+<dt>Sumber gambar</dt><dd>2422 × 3633 piksel</dd>
+<dt>Ekspor berbingkai</dt><dd>3059 × 3824 piksel</dd>
+<dt>Ukuran file yang direkam</dt><dd>1,1 MB</dd>
+<dt>Metadata kamera</dt><dd>Disimpan</dd>
+<dt>Lokasi</dt><dd>Disimpan</dd>
+<dt>HDR</dt><dd>Tidak diukur dalam tes ini</dd>
+</dl>
+<p>Baca <a href="/id/aplikasi-bingkai-putih.html#methodology">perbandingan enam aplikasi dan metode pengujian</a> untuk pengukuran yang direkam.</p>
+<p><small>Ini adalah satu masukan dan satu ekspor tercatat. Pengujian yang dipublikasikan tidak mencatat nomor build aplikasi, model perangkat, atau versi OS. Gunakan foto sumber Anda sendiri untuk memverifikasi hasil alur kerja Anda.</small></p>
+</div>
+</div>
+<p>Simpan file RAW atau kamera asli Anda serta salinan berbatasnya. Gambar berbingkai adalah ekspor baru; kanvasnya yang lebih besar tidak menggantikan tangkapan aslinya.</p>
+</section>
+<section aria-labelledby="verify-export" class="section">
+<h2 id="verify-export">Periksa foto yang disimpan sebelum mengirimnya</h2>
+<h3>Periksa detail dan lokasi kamera</h3>
+<p>Di iPhone, buka dokumen asli di Foto dan <strong>geser ke atas atau ketuk Info</strong>. Catat kamera, lensa, waktu pengambilan, dan lokasi yang tersedia. Buka foto berbatas yang disimpan dan bandingkan bidang yang sama. Di Mac, pilih foto di Foto dan klik <strong>Info</strong>.</p>
+<p>Hanya mengharapkan bidang yang ada di sumbernya. Foto tanpa data GPS tidak dapat menyimpan rekaman lokasi yang belum pernah ada. Keterangan atau tanggal perpustakaan yang diedit secara manual juga berbeda dengan metadata kamera yang disematkan.</p>
+<h3>Periksa HDR pada tampilan yang sama</h3>
+<p>Baca pesan penyimpanan atau ekspor aplikasi terlebih dahulu. <a href="#hdr-sdr-recovery">Pemberitahuan pemulihan SDR</a> berarti salinan yang terpengaruh diekspor dalam SDR, meskipun HDR dipilih.</p>
+<p>Bandingkan yang asli dan ekspor dalam penampil berkemampuan HDR pada tampilan yang sama, dengan kondisi tampilan yang sama. Jika salinan berbatas terlihat datar, pertama periksa pilihan HDR di Simple Border dan pengaturan <strong>Always save as SDR</strong>. Kemudian periksa apakah aplikasi tampilan mendukung HDR. Perbandingan visual adalah pemeriksaan pertama yang berguna, bukan sertifikasi format file.</p>
+<h3>Periksa file setelah dibagikan</h3>
+<p>Periksa salinan yang diterima melalui rute berbagi yang Anda inginkan, bukan hanya salinan di Foto. Aplikasi atau layanan penerima dapat mengonversi gambar atau menghapus metadata. Untuk versi SDR yang konsisten, pilih SDR secara eksplisit di Simple Border dan periksa versi tersimpan tersebut sebelum memposting.</p>
+<p>Jika Anda memilih untuk menghilangkan lokasi, opsi berbagi Foto memungkinkan Anda mematikan <strong>Lokasi</strong> untuk berbagi. Menyimpan pengaturan kamera dan memilih apakah akan berbagi informasi GPS adalah keputusan terpisah.</p>
+</section>
+<section aria-labelledby="faq" class="section faq">
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<div class="faq-item">
+<h3>Apakah menambahkan batas akan menghapus data EXIF ?</h3>
+<p>Hal ini bergantung pada aplikasi dan alur kerja ekspor. Dalam pengujian foto tunggal kami pada bulan Agustus 2026, Simple Border menyimpan metadata dan lokasi kamera. Mulailah dengan file yang berisi detail yang Anda perlukan, lalu periksa ekspor yang disimpan.</p>
+</div>
+<div class="faq-item">
+<h3>Apakah nama file HEIC atau JPEG membuktikan HDR dipertahankan?</h3>
+<p>Tidak. HEIF dan JPEG dapat membawa data peta perolehan HDR, tetapi ekstensi file saja tidak mengonfirmasi bahwa file tersebut selamat dari pengeditan. Periksa sumber dan simpanan ekspor dalam penampil berkemampuan HDR.</p>
+</div>
+<div class="faq-item">
+<h3>Mengapa foto saya yang diberi pembatas terlihat kurang cerah?</h3>
+<p>Periksa apakah sumbernya adalah HDR, HDR diaktifkan di Simple Border, dan Selalu simpan sebagai SDR tidak aktif. Bandingkan yang asli dan ekspor pada tampilan yang sama di aplikasi tampilan yang sama. Aplikasi penerima mungkin menampilkan rendisi SDR.</p>
+</div>
+<div class="faq-item">
+<h3 id="hdr-sdr-recovery">Mengapa Simple Border mengatakan foto saya disimpan dalam SDR ?</h3>
+<p>Simple Border 8.8.0 mencoba lagi di SDR jika ekspor HDR gagal. Ketika pemulihan berhasil, aplikasi melaporkan bahwa item yang terpengaruh telah disimpan atau diekspor dalam SDR. Salinan tersebut adalah SDR meskipun HDR dipilih pada awalnya. Simpan foto HDR asli dan periksa salinan tersimpan sebelum dibagikan. Pesan pemulihan saja tidak mengidentifikasi mengapa upaya HDR gagal.</p>
+<p>Lihat <a href="/id/pembaruan-ios.html#release-8-8-0">catatan rilis 8.8.0</a> untuk perilaku percobaan ulang SDR.</p>
+</div>
+<div class="faq-item">
+<h3 id="hdr-browser-faq">Mengapa HDR dapat ditampilkan di Instagram tetapi terlihat datar di pratinjau browser?</h3>
+<p>Dua halaman dapat menampilkan terjemahan berbeda dari foto yang sama. Tampilan HDR juga bergantung pada format gambar, browser, dan tampilan; layar SDR tidak dapat menampilkan kecerahan ekstra dari sorotan HDR. Panduan ini menggunakan pratinjau HDR yang diubah ukurannya dan menawarkan ekspor aplikasi yang tidak diubah secara terpisah. Jika pratinjau tampak datar, unduh JPEG ukuran penuh dan buka di Foto pada layar berkemampuan HDR yang sama. Jika HDR muncul di sana, pratinjau browser datar saja tidak menunjukkan bahwa ekspor kehilangan HDR.</p>
+<p><a href="https://webkit.org/blog/17333/webkit-features-in-safari-26-0/" rel="noopener" target="_blank">WebKit menjelaskan dukungan gambar HDR dan kontrol rendering di Safari</a>.</p>
+</div>
+<div class="faq-item">
+<h3>Apakah alur kerja HDR ini berlaku untuk Android?</h3>
+<p>Kontrol HDR untuk foto dan video dalam panduan ini berlaku di iOS dan macOS. Ekspor video HDR di Android bergantung pada perangkat dan codec.</p>
+<p><a href="/id/pembaruan-android.html">Pembaruan Android</a>.</p>
+</div>
+</section>
+<section aria-labelledby="sources" class="section">
+<h2 id="sources">Sumber dan panduan terkait</h2>
+<ul>
+<li><a href="/id/pembaruan-ios.html#release-8-7-0">Catatan rilis Simple Border 8.7.0</a> : Kontrol ekspor HDR di iOS dan macOS.</li>
+<li><a href="/id/pembaruan-ios.html#release-8-8-0">Catatan rilis Simple Border 8.8.0</a> : Percobaan ulang SDR dan pemberitahuan setelah ekspor HDR gagal.</li>
+<li><a href="/id/aplikasi-bingkai-putih.html#methodology">Perbandingan ekspor foto kami</a> : contoh metadata dan resolusi yang direkam.</li>
+<li><a href="https://support.apple.com/guide/iphone/iph0edb9c18f/ios" rel="noopener" target="_blank">Apple: lihat informasi foto dan video di iPhone</a>.</li>
+<li><a href="https://support.apple.com/guide/personal-safety/ips0d7a5df82/web" rel="noopener" target="_blank">Apple: kelola metadata lokasi di Foto</a>.</li>
+<li><a href="https://developer.apple.com/videos/play/wwdc2024/10177/" rel="noopener" target="_blank">Apple: Perilaku gambar HDR dan dapatkan peta</a>.</li>
+</ul>
+<p>Untuk tampilan tertentu, ikuti <a href="/id/tambah-bingkai-hitam-foto.html">panduan bingkai hitam</a>. Untuk postingan sosial, pilih kanvas dengan <a href="/id/foto-instagram-tanpa-potong.html">panduan format Instagram</a>.</p>
+</section>
+<section aria-labelledby="get-simple-border" class="section bottom-cta">
+<h2 id="get-simple-border">Simpan seluruh foto, lalu periksa ekspor</h2>
+<p>Pilih batas, tetap aktifkan HDR untuk media yang didukung, dan simpan salinan dengan Simple Border di iPhone, iPad, atau Apple-silicon Mac.</p>
+<div aria-label="Unduh Simple Border" class="store-links"><a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="hdr-exif-bottom" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-hdr-exif&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Unduh di App Store</span>
+</a></div>
+</section>
+</article>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/id/">Simple Border</a> · Hak cipta dilindungi undang-undang.</div>
+<nav aria-label="Navigasi bagian bawah halaman"><a href="/id/#guides">Panduan</a> <a href="/id/pembaruan-ios.html">Pembaruan</a> <a href="mailto:support+simpleborder@sneawo.com">Bantuan</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Privasi</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Ketentuan Penggunaan</a> </nav>
+</footer>
+</div>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

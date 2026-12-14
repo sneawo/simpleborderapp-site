@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Cara menambahkan bingkai pada foto di iPhone – Simple Border</title>
+<meta content="Tambahkan bingkai dari Foto di iPhone. Buka foto di Simple Border melalui menu berbagi, sesuaikan ke 4:5, lalu simpan salinannya." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/id/tambah-bingkai-foto-iphone.html" rel="canonical"/>
+<meta content="Cara menambahkan bingkai pada foto di iPhone" property="og:title"/>
+<meta content="Tambahkan bingkai dari Foto di iPhone. Buka foto di Simple Border melalui menu berbagi, sesuaikan ke 4:5, lalu simpan salinannya." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-12-14" property="article:modified_time"/>
+<meta content="https://simpleborder.app/id/tambah-bingkai-foto-iphone.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .intro .quick-answer {
+            padding: 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(126, 231, 135, .07);
+            color: var(--fg);
+        }
+
+        .intro a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .comparison-grid figure {
+            margin: 0;
+        }
+
+        .comparison-grid img {
+            display: block;
+            width: min(100%, 250px);
+            height: auto;
+            margin: 0 auto;
+            border-radius: 12px;
+        }
+
+        .comparison-grid figcaption {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .share-examples img {
+            width: min(100%, 340px);
+            border-radius: 0;
+        }
+
+        .share-examples figcaption {
+            max-width: 340px;
+            margin-inline: auto;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .faq {
+            margin-top: 24px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .platform-switch {
+            display: inline-flex;
+            gap: 4px;
+            margin: 16px 0 4px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #111;
+        }
+        .platform-switch a {
+            padding: 9px 14px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .platform-switch a[aria-current="page"] {
+            background: var(--accent);
+            color: #041a08;
+        }
+        .platform-switch a:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+        }
+
+        #double-borders,
+        #method-simple-border {
+            scroll-margin-top: 40px;
+        }
+
+        .frame-guide {
+            padding: clamp(20px, 3.5vw, 32px);
+        }
+
+        .frame-guide h2 {
+            font-size: 22px;
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+
+        .frame-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 36%;
+            gap: clamp(24px, 5vw, 48px);
+            align-items: center;
+        }
+
+        .frame-layout ol {
+            display: grid;
+            gap: 18px;
+            margin: 0 0 0 1.3em;
+        }
+
+        .frame-layout li {
+            margin: 0;
+            padding-left: 4px;
+        }
+
+        .frame-layout li::marker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .frame-layout img {
+            display: block;
+            width: min(100%, 290px);
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .frame-layout .editor-screen {
+            border-radius: 12px;
+        }
+
+        .frame-guide .border-recipe {
+            margin-top: 24px;
+        }
+
+        .border-recipe ol {
+            gap: 28px;
+        }
+
+        .border-recipe p {
+            margin: 4px 0 12px;
+        }
+
+        .frame-guide details {
+            border-top: 1px solid var(--border);
+            margin-top: 24px;
+            padding-top: 16px;
+        }
+
+        .frame-guide summary {
+            cursor: pointer;
+            color: var(--accent);
+            font-weight: 600;
+            padding: 4px 0;
+        }
+
+        .frame-guide details p {
+            margin: 12px 0 0;
+        }
+
+        /* Static illustrations of the iPhone toolbar. Both sliders run from 0 to 30. */
+        .border-toolbar {
+            --blue: #109bff;
+            --swatch: #4a4a4a;
+            --width: 1;
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 2vw, 18px);
+            padding: 16px;
+            border-radius: 12px;
+            background: #222225;
+            color: #b7b7bd;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .border-toolbar.outer {
+            --swatch: white;
+            --width: 9;
+        }
+
+        .layer-icon,
+        .layer-icon::before {
+            box-sizing: border-box;
+            width: 28px;
+            height: 28px;
+            border: 1.5px solid #a2a2a7;
+            border-radius: 4px;
+            display: grid;
+            place-items: center;
+        }
+
+        .layer-icon::before {
+            content: "";
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+        }
+
+        .inner .layer-icon::before,
+        .outer .layer-icon {
+            border: 3px solid var(--blue);
+        }
+
+        .border-toolbar .type-icon {
+            color: var(--blue);
+            font-size: 19px;
+            line-height: 1;
+        }
+
+        .color-ring {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: radial-gradient(circle closest-side, var(--swatch) 68%, #151517 71% 76%, transparent 79%),
+                conic-gradient(#4ea7ff, #ec43cd, #ff5750, #ffd24d, #4cdb68, #37deed, #4ea7ff);
+        }
+
+        .width-track {
+            flex: 1;
+            height: 6px;
+            border-radius: 4px;
+            background: linear-gradient(to right, var(--blue) calc(var(--width) / 30 * 100%), #48484c 0);
+        }
+
+        .width-track::before {
+            content: "";
+            display: block;
+            width: min(34px, 30%);
+            height: 22px;
+            border-radius: 12px;
+            background: white;
+            position: relative;
+            top: -8px;
+            left: calc(var(--width) / 30 * 100%);
+            transform: translateX(calc(var(--width) / 30 * -100%));
+        }
+
+        @media (max-width: 660px) {
+            .frame-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .border-toolbar {
+                margin-left: calc(-1.3em - 4px);
+            }
+
+            .border-recipe img {
+                max-width: 230px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Bagaimana cara menambahkan batas pada foto di iPhone tanpa memotong",
+  "description": "Petunjuk langkah demi langkah untuk menambahkan batas bersih ke foto di iPhone menggunakan aplikasi Simple Border .",
+  "dateModified": "2026-12-14",
+  "image": "https://simpleborder.app/i/screenshots/1.jpeg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone atau iPad"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Instal Simple Border",
+      "text": "Dapatkan Simple Border dari App Store ."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Pilih foto Anda",
+      "text": "Ketuk Choose Media atau mulai di lembar Berbagi Foto .",
+      "url": "https://simpleborder.app/id/tambah-bingkai-foto-iphone.html#from-photos"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Pilih rasio aspek",
+      "text": "Pilih Original untuk mempertahankan bentuk foto, 1:1 untuk persegi, atau 4:5 untuk kiriman potret."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Sesuaikan lebar dan warna batas",
+      "text": "Ketuk roda warna untuk memilih warna. Seret penggeser untuk mengatur lebarnya."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Opsional: tambahkan batas kedua",
+      "text": "Beralih ke Inner border dan atur lebarnya di atas 0 . Lihat contoh dua warna .",
+      "url": "https://simpleborder.app/id/tambah-bingkai-foto-iphone.html#double-borders"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Ekspor foto berbingkai Anda",
+      "text": "Ketuk Save untuk menambahkan salinan berbingkai ke Foto, atau ketuk Share untuk mengirim hasilnya ke aplikasi lain."
+    }
+  ],
+  "inLanguage": "id"
+}
+</script>
+<style>
+.store-badge .localized-store-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #6e6e72;
+    border-radius: 9px;
+    background: #080809;
+    color: #f5f5f7;
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 650;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<a class="promo-bar" href="/id/pembaruan-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Baru di 9.0.0</span> <span class="promo-copy">Tambahkan bingkai ganda pada foto dan video di iPhone dan iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Ke beranda" href="/id/"><img alt="Ikon aplikasi Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/id/">Simple Border</a></div>
+</div>
+<nav aria-label="Unduh Simple Border" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="howto-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Unduh di App Store</span>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="howto-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Unduh di Google Play</span>
+</a>
+</nav>
+</header>
+<main>
+<nav aria-label="Panduan foto menurut platform" class="platform-switch"><a aria-current="page" href="/id/tambah-bingkai-foto-iphone.html">iPhone dan iPad</a> <a href="/id/tambah-bingkai-foto-android.html">Android</a></nav>
+<h1 class="page-title">Cara menambahkan bingkai pada foto di iPhone</h1>
+<p class="subtitle">Tambahkan bingkai putih, hitam, atau berwarna sambil menjaga seluruh foto tetap terlihat.</p>
+<p><small>Diperbarui <time datetime="2026-12-14">14 Desember 2026</time>.</small></p>
+<p class="guide-language-note"><small>Panduan ini berbahasa Indonesia. Aplikasi iPhone dan iPad belum menyediakan antarmuka bahasa Indonesia; contoh di sini memakai label bahasa Inggris.</small></p><section class="intro">
+<p class="quick-answer"><strong>Jawaban cepat:</strong> Buka foto Anda di Simple Border, pilih <strong>Original</strong> untuk bingkai atau rasio target seperti <strong>1:1</strong> atau <strong>4:5</strong>, lalu pilih warna dan lebar tepi. Simpan atau bagikan hasilnya: tepian mengisi ruang ekstra di sekitar foto Anda sehingga Anda dapat menyimpan komposisi penuh.</p>
+<p>Hanya ingin memotong atau memutar foto? Gunakan <a href="https://support.apple.com/guide/iphone/iph0f3ebb1dd/ios" rel="noopener" target="_blank">alat edit bawaan di Foto</a>. Tambahkan bingkai jika ingin mengubah format sambil mempertahankan seluruh foto.</p>
+<div class="store-links intro-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="howto-hero" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Unduh di App Store</span>
+</a>
+</div>
+</section>
+<p>Sudah melihat fotomu? <a href="#from-photos">Mulai di lembar Berbagi Foto</a>. Ingin dua warna di sekitar foto yang sama? <a href="#double-borders">Tambahkan bingkai ganda</a>. Menggunakan iPad atau iPhone Duo ? <a href="#larger-editor">Lihat cara kerja editor yang lebih besar</a>.</p>
+<section aria-labelledby="from-photos" class="section">
+<h2 id="from-photos">Tambahkan batas langsung dari Foto iPhone</h2>
+<p>Pada foto jalanan di bawah, puncak pohon yang diterangi matahari berada di dekat tepi atas dan seorang pengendara skuter melintasi bagian bawah bingkai. Untuk menyesuaikan foto tinggi ini dalam postingan 4:5, tambahkan ruang putih di samping sehingga kedua detail tetap berada di dalam gambar.</p>
+<ol>
+<li>Dengan Simple Border terpasang, buka foto di <strong>Foto</strong> dan ketuk <strong>Share</strong>, kotak dengan panah ke atas.</li>
+<li>Ketuk <strong>Simple Border</strong> di deretan aplikasi. Di layar berikutnya, ketuk <strong>Open in Simple Border</strong>.</li>
+<li>Pilih <strong>4:5</strong> dan bingkai luar berwarna putih. Atur lebar tepi ke <strong>0</strong> untuk menambahkan hanya ruang samping yang dibutuhkan foto ini. Jika Anda telah mengaktifkan batas kedua, biarkan lebarnya pada <strong>0</strong> juga.</li>
+<li>Ketuk <strong>Save</strong> untuk salinan berbingkai di Foto, atau <strong>Share</strong> untuk mengirimkannya langsung ke aplikasi lain.</li>
+</ol>
+<p>Jika Simple Border tidak ada di baris, geser ke kiri pada aplikasi dan ketuk <strong>Lainnya</strong>. Agar mudah diakses, tambahkan ke Favorit di bawah <strong>Edit</strong>. <a href="https://support.apple.com/guide/iphone/iphc572ca489/ios">Panduan Apple untuk menu Bagikan</a>.</p>
+<div class="comparison-grid share-examples">
+<figure>
+<img alt="Lembar Bagikan Foto dengan ikon Simple Border tepat di sebelah kanan Mail" decoding="async" height="748" loading="lazy" src="/i/how-to/photos-share-sheet-simple-border.jpg" width="800"/>
+<figcaption>Cari ikon Simple Border berwarna merah di baris aplikasi. Tangkapan layar ini diambil dari sekumpulan foto Berlin.</figcaption>
+</figure>
+<figure>
+<img alt="Foto jalanan dengan garis putih di kedua sisinya, pohon yang diterangi matahari di atas, dan pengendara skuter di bawah" decoding="async" height="1200" loading="lazy" src="/i/how-to/street-photo-white-border-4x5.jpg" width="960"/>
+<figcaption>Foto jalanan 4:5 yang sudah jadi. Garis putih di kiri dan kanan memberikan ruang setinggi aslinya.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="crop-vs-border" class="section">
+<h2 id="crop-vs-border">Memangkas vs. menambahkan batas</h2>
+<p>Memotong mengisi bentuk baru dengan menghapus sebagian foto. Perbatasan memberi ruang untuk keseluruhan gambar. Dalam contoh Instagram ini, pembatas membuat detail langit-langit dan bagian bawah pemandangan tetap terlihat.</p>
+<div class="comparison-grid">
+<figure>
+<img alt="Pratinjau pemotongan Instagram menampilkan bagian atas adegan sambil memotong bagian bawah" height="1496" loading="lazy" src="/i/how-to/ig-no-border-top.jpg" width="800"/>
+<figcaption><strong>Tanpa batas:</strong> menyesuaikan foto dengan memotong akan menghilangkan sebagian pemandangan.</figcaption>
+</figure>
+<figure>
+<img alt="Pemandangan yang sama dengan batas putih, membuat langit-langit dan bagian bawah tetap terlihat" height="1496" loading="lazy" src="/i/how-to/ig-white-border.jpg" width="800"/>
+<figcaption><strong>Dengan pembatas:</strong> komposisi lengkap pas di dalam kanvas baru.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="method-simple-border" class="section frame-guide">
+<h2 id="method-simple-border">Tambahkan batas dengan Simple Border</h2>
+<div class="frame-layout">
+<ol>
+<li><strong>Instal Simple Border</strong> <br/> Dapatkan <a data-umami-event="app-store-download" data-umami-event-location="howto-steps" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">Simple Border</a> dari App Store.</li>
+<li><strong>Pilih foto Anda</strong> <br/> Ketuk <strong>Choose Media</strong> atau <a href="#from-photos">mulai di lembar Berbagi Foto</a>.</li>
+<li><strong>Pilih rasio aspek</strong> <br/> Pilih <strong>Original</strong> untuk mempertahankan bentuk foto, <strong>1:1</strong> untuk persegi, atau <strong>4:5</strong> untuk kiriman potret.</li>
+<li><strong>Sesuaikan lebar dan warna batas</strong> <br/> Ketuk roda warna untuk memilih warna. Seret penggeser untuk mengatur lebarnya.</li>
+<li><strong>Opsional: tambahkan batas kedua</strong> <br/> Beralih ke <strong>Inner border</strong> dan atur lebarnya di atas <strong>0</strong>. <a href="#double-borders">Lihat contoh dua warna</a>.</li>
+<li><strong>Ekspor foto berbingkai Anda</strong> <br/> Ketuk <strong>Save</strong> untuk menambahkan salinan berbingkai ke Foto, atau ketuk <strong>Share</strong> untuk mengirim hasilnya ke aplikasi lain.</li>
+</ol>
+<img alt="Simple Border dengan pilihan 4:5, batas putih, dan penggeser lebar bingkai" class="editor-screen" decoding="async" height="1259" loading="lazy" src="/i/how-to/step3-4.jpeg" width="716"/>
+</div>
+</section>
+<section aria-labelledby="double-borders" class="section frame-guide">
+<h2 id="double-borders">Tambahkan bingkai ganda</h2>
+<p>Simple Border memungkinkan Anda menambahkan dua batas pada foto di iPhone atau iPad, masing-masing memiliki warna dan lebarnya sendiri.</p>
+<p>Di Simple Border 9.1.1, pilih <strong>Even</strong>. Ketuk ikon di sebelah kiri <strong>Aa</strong> untuk berpindah batas.</p>
+<div class="frame-layout border-recipe">
+<ol>
+<li><strong>Inner border</strong><p>Saat kotak kecil berwarna biru, pilih abu-abu arang dan atur lebarnya ke <strong>1</strong>.</p>
+<div aria-label="Batas bagian dalam dipilih, warna arang, penggeser di 1" class="border-toolbar inner" role="img"><span class="layer-icon"></span> <span class="type-icon">Aa</span> <span class="color-ring"></span> <span class="width-track"></span> <span>1</span></div>
+</li>
+<li><strong>Outer border</strong><p>Ketuk lagi untuk menyorot kotak besar. Pilih putih dan atur lebarnya ke <strong>9</strong>.</p>
+<div aria-label="Batas luar dipilih, warna putih, penggeser di 9" class="border-toolbar outer" role="img"><span class="layer-icon"></span> <span class="type-icon">Aa</span> <span class="color-ring"></span> <span class="width-track"></span> <span>9</span></div>
+</li>
+</ol>
+<img alt="Seekor kucing putih sedang tidur dengan batas dalam arang tipis dan batas luar berwarna putih lebih lebar" decoding="async" height="1134" loading="lazy" src="/i/changelog/v9.0.0/charcoal-and-white.webp" width="800"/>
+</div>
+<details>
+<summary>Tidak dapat menemukan tombol perbatasan?</summary>
+<p>Aktifkan <strong>Pengaturan → Batas kedua</strong>. Untuk kembali ke satu batas, atur lebar bagian dalam menjadi <strong>0</strong>.</p>
+<p>Di <a href="/id/pembaruan-ios.html#release-9-0-0">Simple Border 9.0</a>, pilih perbatasan dari menu. Di versi 9.1 dan yang lebih baru, satu ketukan akan mengubah batas.</p>
+<p>Tonton demonya di <strong>Settings → Support → Frame tutorial</strong> (9.1.1).</p>
+</details>
+</section>
+<section aria-labelledby="larger-editor" class="section">
+<h2 id="larger-editor">Gunakan editor yang lebih besar di iPad atau iPhone Duo</h2>
+<p>Ikuti langkah yang sama di atas untuk memilih foto, format, warna tepi, dan lebar. Di Simple Border 8.8.0, iPad dan iPhone Duo dapat menampilkan kontrol foto dan pengeditan secara berdampingan dalam lanskap. Tata letaknya beradaptasi saat Anda memutar perangkat, membuka Duo, atau mengubah ukuran jendela. Kontrol dapat berpindah seiring perubahan ruang yang tersedia; periksa pratinjau foto sebelum menyimpan.</p>
+<p><small>Tata letak dijelaskan dalam catatan rilis 8.8.0 di <a data-umami-event="app-store-download" data-umami-event-location="howto-layout-release" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">App Store</a>.</small></p>
+</section>
+<section aria-labelledby="check-export" class="section">
+<h2 id="check-export">Periksa resolusi, metadata, dan HDR sebelum berbagi</h2>
+<p>Mempertahankan keseluruhan komposisi dan mempertahankan dimensi piksel berbeda dengan menghasilkan file lossless. Format ekspor dan pengaturan kualitas tetap penting. Simpan satu gambar terlebih dahulu dan periksa dalam ukuran penuh sebelum menerapkan gaya yang sama ke kumpulan gambar.</p>
+<p>Untuk dimensi keluaran terukur dan hasil metadata kamera, lihat <a href="/id/aplikasi-bingkai-putih.html#methodology">pengujian ekspor foto enam aplikasi</a> kami. Perbandingannya menggunakan satu foto Sony ZV-E10; itu tidak memberikan hasil yang sama untuk setiap masukan atau versi aplikasi.</p>
+<p>Di iOS dan macOS, Simple Border mendukung pelestarian HDR di foto dan video yang kompatibel. Tetap aktifkan HDR untuk ekspor HDR, atau ketuk tombol HDR atau aktifkan <strong>Always save as SDR</strong> di Pengaturan untuk SDR. Tampilan dan aplikasi tampilan memengaruhi tampilan sorotan. Ikuti <a href="/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html">panduan ekspor HDR dan EXIF</a> untuk pemeriksaan langkah demi langkah mengenai sorotan dan detail kamera.</p>
+</section>
+<section aria-labelledby="tips-borders" class="section">
+<h2 id="tips-borders">Kiat agar tepian terlihat lebih baik di iPhone</h2>
+<ul>
+<li><strong>Jaga konsistensi ketebalan.</strong> Gunakan lebar batas yang sama di seluruh rangkaian sehingga feed Anda terlihat disengaja.</li>
+<li><strong>Cocokkan subjek Anda.</strong> Perbatasan putih terasa klasik; <a href="/id/tambah-bingkai-hitam-foto.html">bingkai hitam atau gelap</a> dapat berfungsi lebih baik untuk gambar malam hari atau gambar murung; batas warna sangat bagus untuk konsistensi merek.</li>
+<li><strong>Gunakan rasio aspek yang tepat.</strong> Untuk feed Instagram, vertikal 4:5 biasanya mendapat lebih banyak ruang layar daripada persegi; Cerita dan Gulungan adalah 9:16.</li>
+<li><strong>Perhatikan kualitas gambar.</strong> Hindari aplikasi yang mengompresi foto Anda secara berlebihan; periksa hasilnya dalam ukuran penuh sebelum memposting.</li>
+</ul>
+<p><small>Simple Border dibuat untuk menjaga resolusi tetap tinggi dan menambahkan batas sebagai piksel, sehingga sangat cocok untuk fotografer, aset pemasaran, dan pencetakan.</small></p>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Panduan terkait</h2>
+<p>Ingin memilih ukuran Instagram yang tepat terlebih dahulu? Baca <a href="/id/foto-instagram-tanpa-potong.html">panduan format Instagram</a>. Mempersiapkan banyak foto untuk satu postingan? Gunakan <a href="/id/carousel-instagram-iphone.html">panduan foto carousel Instagram</a>. Untuk alur kerja yang terfokus, lihat <a href="/id/tambah-bingkai-hitam-foto.html">cara menambahkan bingkai hitam atau bilah hitam</a>. Memilih aplikasi? Bandingkan <a href="/id/aplikasi-bingkai-putih.html">enam aplikasi perbatasan putih dan ekspor terukurnya</a>.</p>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/id/">Simple Border</a> · Hak cipta dilindungi undang-undang.</div>
+<nav aria-label="Navigasi bagian bawah halaman"><a href="/id/#guides">Panduan</a> <a href="/id/pembaruan-ios.html">Pembaruan</a> <a href="mailto:support+simpleborder@sneawo.com">Bantuan</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Privasi</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Ketentuan Penggunaan</a> </nav>
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

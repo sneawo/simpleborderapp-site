@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Siapkan foto untuk carousel Instagram di iPhone – Simple Border</title>
+<meta content="Samakan format dan bingkai semua foto dalam carousel Instagram. Lihat contoh 1:1 dan 4:5 dari iPhone." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/id/carousel-instagram-iphone.html" rel="canonical"/>
+<meta content="Siapkan foto untuk carousel Instagram di iPhone" property="og:title"/>
+<meta content="Samakan format dan bingkai semua foto dalam carousel Instagram. Lihat contoh 1:1 dan 4:5 dari iPhone." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-03-29" property="article:published_time"/>
+<meta content="https://simpleborder.app/id/carousel-instagram-iphone.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .example-grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: 1fr;
+        }
+
+        .example-card {
+            margin: 0;
+        }
+
+        .example-card img {
+            width: 100%;
+            display: block;
+            border: 1px solid var(--border);
+            background: #111;
+        }
+
+        .example-card figcaption {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .step-image {
+            margin: 14px 0 4px;
+            text-align: center;
+        }
+
+        .step-image img {
+            width: 100%;
+            max-width: 320px;
+            display: inline-block;
+            border: 1px solid var(--border);
+            background: #111;
+        }
+
+        .related-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            margin-top: 10px;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "datePublished": "2026-03-29",
+  "name": "Cara menyiapkan foto carousel Instagram di iPhone dengan ukuran yang sama",
+  "description": "Petunjuk langkah demi langkah untuk membuat foto carousel Instagram berukuran sama di iPhone tanpa memotong menggunakan Simple Border .",
+  "image": "https://simpleborder.app/i/how-to/carousel-after-4-to-5.jpg",
+  "totalTime": "PT3M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Pilih foto carousel Anda",
+      "text": "Pilih foto yang ingin Anda posting bersama dan putuskan apakah Anda menginginkan carousel Instagram persegi atau 4:5 ."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Buka di Simple Border",
+      "text": "Pilih beberapa foto di Simple Border sehingga Anda dapat menyiapkan seluruh carousel dengan satu pengaturan yang konsisten."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Terapkan satu rasio aspek dan gaya batas",
+      "text": "Pilih satu rasio aspek, lalu gunakan ketebalan dan warna tepian yang sama di seluruh set lengkap."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Ekspor set lengkap",
+      "text": "Ekspor semua gambar yang sudah disiapkan dan unggah ke Instagram sesuai urutan yang Anda inginkan."
+    }
+  ],
+  "inLanguage": "id"
+}
+</script>
+<style>
+.store-badge .localized-store-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #6e6e72;
+    border-radius: 9px;
+    background: #080809;
+    color: #f5f5f7;
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 650;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<a class="promo-bar" href="/id/pembaruan-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Baru di 9.0.0</span> <span class="promo-copy">Tambahkan bingkai ganda pada foto dan video di iPhone dan iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Ke beranda" href="/id/"><img alt="Ikon aplikasi Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/id/">Simple Border</a></div>
+</div>
+<nav aria-label="Unduh Simple Border" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="carousel-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-carousel-guide&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Unduh di App Store</span>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="carousel-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Unduh di Google Play</span>
+</a>
+</nav>
+</header>
+<main>
+<h1 class="page-title">Siapkan foto untuk carousel Instagram di iPhone</h1>
+<p class="subtitle">Buat setiap gambar memiliki ukuran yang sama, pertahankan komposisi penuh, dan poskan carousel yang lebih bersih tanpa dipotong.</p>
+<p><small>Diterbitkan <time datetime="2026-03-29">29 Maret 2026</time>.</small></p>
+<p class="guide-language-note"><small>Panduan ini berbahasa Indonesia. Aplikasi iPhone dan iPad belum menyediakan antarmuka bahasa Indonesia; contoh di sini memakai label bahasa Inggris.</small></p><section class="intro">
+<p>Postingan carousel Instagram berfungsi paling baik jika setiap slide terasa selaras. Masalahnya adalah foto sering kali dimulai dengan bentuk yang berbeda, yang dapat membuat rangkaian gambar terasa tidak rata atau memaksa pemotongan yang tidak tepat.</p>
+<p>Simple Border menyelesaikannya dengan menambahkan ruang di sekitar setiap gambar alih-alih memotong apa pun. Anda dapat memilih satu rasio, menggunakan satu gaya batas, dan mengekspor kumpulan yang konsisten untuk Instagram.</p>
+<div class="store-links intro-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="carousel-hero" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-carousel-guide&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Unduh di App Store</span>
+</a>
+</div>
+</section>
+<section aria-labelledby="carousel-examples" class="section">
+<h2 id="carousel-examples">Contoh carousel sebelum dan sesudah</h2>
+<div class="example-grid">
+<figure class="example-card">
+<img alt="Tiga foto iPhone dengan ukuran berbeda sebelum menyiapkan carousel Instagram" loading="lazy" src="/i/how-to/carousel-before.jpg"/>
+<figcaption>Sebelumnya: ukuran yang tercampur membuat carousel terasa tidak rata.</figcaption>
+</figure>
+<figure class="example-card">
+<img alt="Foto carousel Instagram disiapkan dengan ukuran 4 kali 5 yang sama dengan Simple Border di iPhone" loading="lazy" src="/i/how-to/carousel-after-4-to-5.jpg"/>
+<figcaption>Setelah dalam 4:5 : satu rasio dan satu gaya garis tepi pada set lengkap.</figcaption>
+</figure>
+<figure class="example-card">
+<img alt="Foto carousel Instagram disiapkan dengan ukuran persegi yang sama dengan Simple Border di iPhone" loading="lazy" src="/i/how-to/carousel-after-square.jpg"/>
+<figcaption>Sesudah, dalam format persegi: ukuran seragam untuk kiriman di kisi profil.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="method-carousel" class="section">
+<h2 id="method-carousel">Siapkan carousel secara batch dengan satu tata letak yang konsisten</h2>
+<p>Untuk carousel Instagram, konsistensi lebih penting daripada gambar apa pun. Simple Border memungkinkan Anda menyiapkan banyak foto dengan rasio aspek dan perlakuan batas yang sama, yang berguna untuk postingan portofolio, foto produk, rekap perjalanan, dan set sebelum dan sesudah.</p>
+<h3>Tangga</h3>
+<ol>
+<li><strong>Pilih foto untuk carousel Anda</strong> <br/> Pilih gambar yang ingin Anda posting bersama dan putuskan apakah carousel akhir harus <strong>berbentuk persegi ( 1:1 )</strong> atau <strong>vertikal 4:5</strong>.</li>
+<li><strong>Buka di Simple Border</strong> <br/> Pilih beberapa foto sehingga Anda dapat mengerjakan kumpulan dengan satu arah visual alih-alih mengedit setiap gambar dari awal.</li>
+<li><strong>Pilih satu rasio aspek untuk keseluruhan rangkaian</strong> <br/> Gunakan format yang sama di setiap gambar sehingga Instagram menampilkan carousel dengan rapi dari slide ke slide.<div class="step-image">
+<img alt="Memilih rasio aspek dan pengaturan batas di Simple Border pada iPhone" loading="lazy" src="/i/how-to/step3-4.jpeg"/>
+</div>
+</li>
+<li><strong>Tetapkan satu gaya batas</strong> <br/> Gunakan ketebalan dan warna batas yang sama pada setiap foto. Putih terasa editorial, hitam terasa lebih kuat, dan warna khusus dapat disesuaikan dengan merek atau kampanye.</li>
+<li><strong>Ekspor set lengkap</strong> <br/> Simpan hasilnya, tinjau urutannya, dan unggah ke Instagram secara berurutan.</li>
+</ol>
+<h3>Mengapa ini berfungsi dengan baik untuk carousel</h3>
+<ul>
+<li><strong>Pembingkaian yang konsisten</strong> membuat postingan terlihat disengaja.</li>
+<li><strong>Tanpa pemangkasan</strong> berarti foto lebar, tinggi, dan orientasi campuran dapat ditempatkan di carousel yang sama.</li>
+<li><strong>Ekspor batch</strong> menghemat waktu saat Anda menyiapkan satu set lengkap, bukan satu gambar.</li>
+<li><strong>Presentasi yang lebih bersih</strong> membuat portofolio, merek, dan postingan bercerita terasa lebih halus.</li>
+</ul>
+</section>
+<section aria-labelledby="tips-carousel" class="section">
+<h2 id="tips-carousel">Pengaturan terbaik untuk foto carousel Instagram</h2>
+<ul>
+<li><strong>Gunakan 4:5 jika Anda ingin lebih banyak ruang layar.</strong> Biasanya terlihat lebih besar di feed Instagram daripada persegi.</li>
+<li><strong>Gunakan kotak untuk tampilan kotak klasik.</strong> Lebih mudah untuk menyeimbangkan kumpulan gambar yang sangat tercampur.</li>
+<li><strong>Jaga agar ketebalan tepi tetap seragam.</strong> Ini adalah salah satu cara tercepat untuk membuat carousel terasa kohesif.</li>
+<li><strong>Tinjau slide pertama dengan cermat.</strong> Gambar pertama sering kali menentukan ukuran yang terlihat untuk carousel lainnya.</li>
+<li><strong>Berpikirlah secara berkelompok, bukan gambar tunggal.</strong> Carousel biasanya terlihat lebih kuat ketika setiap slide mengikuti sistem visual yang sama.</li>
+</ul>
+<p><small>Simple Border sangat berguna ketika carousel Anda menyertakan foto potret, lanskap, dan persegi yang masih perlu terasa seperti satu postingan.</small></p>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Panduan terkait</h2>
+<p>Butuh ikhtisar ukuran yang lebih luas? Baca <a href="/id/foto-instagram-tanpa-potong.html">panduan format Instagram</a>. Mempersiapkan satu gambar terlebih dahulu? Gunakan <a href="/id/tambah-bingkai-foto-iphone.html">panduan bingkai foto iPhone</a>.</p>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/id/">Simple Border</a> · Hak cipta dilindungi undang-undang.</div>
+<nav aria-label="Navigasi bagian bawah halaman"><a href="/id/#guides">Panduan</a> <a href="/id/pembaruan-ios.html">Pembaruan</a> <a href="mailto:support+simpleborder@sneawo.com">Bantuan</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Privasi</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Ketentuan Penggunaan</a> </nav>
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

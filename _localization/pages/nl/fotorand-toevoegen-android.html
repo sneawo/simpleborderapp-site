@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+
+<html lang="nl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Zo voeg je een rand toe aan een foto op Android – Simple Border</title>
+<meta content="Voeg een enkele of dubbele rand toe op Android. Bekijk de schermafbeeldingen, stel kleur en breedte in en vind je opgeslagen bestanden terug." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/nl/fotorand-toevoegen-android.html" rel="canonical"/>
+<meta content="Zo voeg je een rand toe aan een foto op Android" property="og:title"/>
+<meta content="Voeg een enkele of dubbele rand toe op Android. Bekijk de schermafbeeldingen, stel kleur en breedte in en vind je opgeslagen bestanden terug." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-11-16" property="article:published_time"/>
+<meta content="2026-12-07" property="article:modified_time"/>
+<meta content="https://simpleborder.app/nl/fotorand-toevoegen-android.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .intro .quick-answer {
+            padding: 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(126, 231, 135, .07);
+            color: var(--fg);
+        }
+
+        .intro a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .faq {
+            margin-top: 24px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+
+        .platform-switch {
+            display: inline-flex;
+            gap: 4px;
+            margin: 16px 0 4px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #111;
+        }
+        .platform-switch a {
+            padding: 9px 14px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .platform-switch a[aria-current="page"] {
+            background: var(--accent);
+            color: #041a08;
+        }
+        .platform-switch a:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+        }
+
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        [id] { scroll-margin-top: 24px; }
+        .intro { max-width: 74ch; }
+        .updated { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+        .guide-nav { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 24px 0 32px; }
+        .guide-nav a { text-decoration: underline; text-underline-offset: 4px; }
+        .walkthrough { margin: 40px 0; }
+        .step-row { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: center; padding: 36px 0; border-top: 1px solid var(--border); }
+        .step-copy { max-width: 52ch; }
+        .step-copy h2 { font-size: 24px; line-height: 1.3; margin: 0 0 18px; }
+        .step-copy h3 { font-size: 19px; margin: 30px 0 8px; }
+        .step-copy p { margin: 0 0 16px; }
+        .step-copy a, .save-section a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .step-copy ol { padding-left: 22px; margin: 20px 0; }
+        .step-copy li { margin: 12px 0; }
+        .step-copy dl { margin: 24px 0; }
+        .step-copy dt { font-weight: 700; margin-top: 14px; }
+        .step-copy dd { color: var(--muted); margin: 2px 0 0; }
+        .screen-figure { margin: 0; width: 100%; }
+        .screen-link { display: block; width: min(100%, 360px); margin: 0 auto; padding: 5px; border: 1px solid #58585e; border-radius: 30px; background: #252528; }
+        .screen-link img { display: block; width: 100%; height: auto; border-radius: 24px; }
+        .screen-figure figcaption { max-width: 360px; margin: 14px auto 0; color: var(--muted); font-size: 14px; text-align: center; }
+        .screen-figure figcaption a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .save-section { max-width: 72ch; padding: 28px 0; border-top: 1px solid var(--border); }
+        .save-section h2 { font-size: 24px; margin: 0 0 12px; }
+        .faq-item + .faq-item { margin-top: 28px; }
+        .faq-item p { max-width: 78ch; }
+        .faq-item .release-link { margin-top: 10px; }
+        .section { padding: 24px; }
+        @media (max-width: 760px) {
+            .step-row { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
+            .step-copy { max-width: none; }
+            .screen-figure { max-width: 380px; margin: 0 auto; }
+        }
+        @media (max-width: 400px) {
+            .wrap { padding: 18px; }
+            .section { padding: 18px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .store-badge { transition: none; } }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Randen toevoegen aan foto's op Android zonder bij te snijden",
+    "description": "Kies een foto, stel de vorm, breedte en kleur van de rand in en sla deze vervolgens op of deel deze met Simple Border op Android.",
+    "url": "https://simpleborder.app/nl/fotorand-toevoegen-android.html",
+    "datePublished": "2026-11-16",
+    "dateModified": "2026-12-07",
+    "image": "https://simpleborder.app/i/how-to/android-border-editor.webp",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "Android-telefoon met Simple Border"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "1. Kies je foto",
+        "text": "Installeer Simple Border vanuit Google Play en open het. Tik op Choose Media en selecteer vervolgens uw foto in de Android-systeemkiezer.",
+        "url": "https://simpleborder.app/nl/fotorand-toevoegen-android.html#choose-photo"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "2. Kies de framevorm",
+        "text": "1:1 of 4:5 Een vierkant of portretdoek, respectievelijk. De schermafbeelding toont 4:5 . Original Behoud de beeldverhouding van de foto terwijl u het kader toevoegt. Even Gebruik aan elke kant dezelfde randdikte. De uiteindelijke beeldverhouding kan veranderen.",
+        "url": "https://simpleborder.app/nl/fotorand-toevoegen-android.html#choose-format"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "3. Pas de randbreedte aan",
+        "text": "Als de knop met geneste vierkanten zichtbaar is, selecteert u eerst Outer border ; het grotere vierkant wordt gemarkeerd wanneer het wordt geselecteerd. Verplaats de schuifregelaar onder de formaattegels om de buitenrand smaller of breder te maken. Bekijk het voorbeeld terwijl u het aanpast.",
+        "url": "https://simpleborder.app/nl/fotorand-toevoegen-android.html#border-width"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "4. Kies een randkleur",
+        "text": "Tik op de ronde kleurregelaar naast de schuifregelaar. Kies wit, zwart, een voorgestelde kleur of gebruik de kleurkiezer voor een aangepaste tint.",
+        "url": "https://simpleborder.app/nl/fotorand-toevoegen-android.html#border-color"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "5. Bewaar of deel uw foto",
+        "text": "Tik op Save , het pijltje naar beneden rechtsonder, en wacht tot Save Complete . Open het opgeslagen bestand in uw galerij en controleer het voordat u het plaatst.",
+        "url": "https://simpleborder.app/nl/fotorand-toevoegen-android.html#save-photo"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Waarom kan ik de tweede rand niet zien op Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "De binnenrand begint op breedte 0 en is dus onzichtbaar totdat u de breedte ervan vergroot. Selecteer Binnenrand met de knop voor geneste vierkanten, verhoog de breedte boven 0 en kies een andere kleur dan het buitenframe. Als de knop ontbreekt, open dan Instellingen met het tandwielpictogram en schakel Tweede rand in. Voor dubbele randen is Simple Border 3.0.0 of hoger op Android vereist."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hoe ga ik terug naar één enkele grens?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Selecteer Binnenrand en verplaats de breedte naar 0. U kunt de Tweede rand ook uitschakelen in Instellingen om alleen het buitenkader te gebruiken. Pas de buitenbreedte en kleur aan zoals gewoonlijk."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Waar zijn mijn opgeslagen foto's en video's op Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In Simple Border 2.1.0 worden nieuwe foto's en video's samen opgeslagen in Pictures/Simple Border op Android 11 en hoger. Kijk op Android 10 in DCIM/Simple Border . Zoek de map in uw galerij of bestandsbeheerder. Eerdere exporten blijven op hun vorige locaties."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wat is het verschil tussen Opslaan en Delen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Opslaan maakt een kopie in de mediabibliotheek van uw apparaat. Share bereidt een tijdelijke kopie met rand voor voor een andere app; Als u het deelmenu opent, wordt er niet ook een galerijkopie opgeslagen. Kies Opslaan als u het geëxporteerde bestand op uw apparaat wilt bewaren."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Waarom zie ik de knop Opslaan of Delen niet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open Instellingen met het tandwielpictogram en vink Show Save Button en Show Share Button aan. Je kunt beide acties verbergen, maar er blijft er tenminste één zichtbaar."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Simple Border",
+        "item": "https://simpleborder.app/nl/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Gids voor Android-fotoranden",
+        "item": "https://simpleborder.app/nl/fotorand-toevoegen-android.html"
+      }
+    ]
+  }
+]
+</script>
+<style>
+.store-badge .localized-store-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #6e6e72;
+    border-radius: 9px;
+    background: #080809;
+    color: #f5f5f7;
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 650;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Naar de startpagina" href="/nl/"><img alt="Apppictogram van Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/nl/">Simple Border</a></div>
+</div>
+<nav aria-label="Download Simple Border voor Android" class="store-links header-store">
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Download op Google Play</span>
+</a>
+</nav>
+</header>
+<main>
+<nav aria-label="Fotohandleiding per platform" class="platform-switch"><a href="/nl/fotorand-toevoegen-iphone.html">iPhone en iPad</a> <a aria-current="page" href="/nl/fotorand-toevoegen-android.html">Android</a></nav>
+<h1 class="page-title">Zo voeg je een rand toe aan een foto op Android</h1>
+<p class="subtitle">Een wit kader, een zwarte rand of een kleur uit je foto. Bewaar de hele compositie.</p>
+<p class="updated">Bijgewerkt <time datetime="2026-12-07">op 7 december 2026</time></p>
+<p class="guide-language-note"><small>Deze handleiding is in het Nederlands. De Android-app heeft geen Nederlandse interface. In de voorbeelden staan daarom de Engelse knopnamen.</small></p><section aria-label="Kort antwoord" class="intro">
+<p class="quick-answer">Open een foto in Simple Border, kies de vorm van het kader en pas vervolgens de randbreedte en -kleur aan. Tik op <strong>Save</strong> om een kopie op uw Android-apparaat te bewaren of <strong>Share</strong> om deze naar een andere app te sturen. De rand voegt ruimte rond uw foto toe zonder deze bij te snijden.</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-intro" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Download op Google Play</span>
+</a></div>
+</section>
+<nav aria-label="Op deze pagina" class="guide-nav"><a href="#choose-photo">Kies een foto en formaat</a> <a href="#border-width">Stel breedte en kleur in</a> <a href="#double-borders">Voeg een dubbele rand toe</a> <a href="#save-photo">Bewaar of deel</a> <a href="#android-saved-exports">Vind opgeslagen bestanden</a> </nav>
+<div class="walkthrough">
+<section aria-labelledby="choose-photo" class="step-row">
+<div class="step-copy">
+<h2 id="choose-photo">1. Kies je foto</h2>
+<p>Installeer <a data-umami-event="google-play-download" data-umami-event-location="android-guide-steps" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">Simple Border vanuit Google Play</a> en open het. Tik op <strong>Choose Media</strong> en selecteer vervolgens uw foto in de Android-systeemkiezer.</p>
+<h3 id="choose-format">2. Kies de framevorm</h3>
+<p>Gebruik de formaattegels onder het voorbeeld. De foto past in het nieuwe canvas; de extra ruimte wordt de rand.</p>
+<dl>
+<dt>1:1 of 4:5</dt><dd>Een vierkant of portretdoek, respectievelijk. De schermafbeelding toont 4:5.</dd>
+<dt>Original</dt><dd>Behoud de beeldverhouding van de foto terwijl u het kader toevoegt.</dd>
+<dt>Even</dt><dd>Gebruik aan elke kant dezelfde randdikte. De uiteindelijke beeldverhouding kan veranderen.</dd>
+</dl>
+<p>U kunt door de opmaakrij scrollen om meer keuzes te zien. Gebruik het voorbeeld om de volledige compositie te controleren voordat u verder gaat.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="Grotere schermafbeelding openen: Simple Border Android-editor met een kustfoto, een witte rand, 4:5 geselecteerd en de breedteschuifregelaar ingesteld op 8" class="screen-link" href="/i/how-to/android-border-editor.webp" rel="noopener" target="_blank">
+<img alt="Simple Border Android-editor met een kustfoto, een witte rand, 4:5 geselecteerd en de breedteschuifregelaar ingesteld op 8" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-border-editor.webp" width="720"/>
+</a>
+<figcaption>Android-editor met 4:5 geselecteerd en een witte rand. <a href="/i/how-to/android-border-editor.webp" rel="noopener" target="_blank">Bekijk grotere schermafdruk</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="border-width" class="step-row">
+<div class="step-copy">
+<h2 id="border-width">3. Pas de randbreedte aan</h2>
+<p>Als de knop met geneste vierkanten zichtbaar is, selecteert u eerst <strong>Outer border</strong>; het grotere vierkant wordt gemarkeerd wanneer het wordt geselecteerd. Verplaats de schuifregelaar onder de formaattegels om de buitenrand smaller of breder te maken. Bekijk het voorbeeld terwijl u het aanpast.</p>
+<p>Een vaste vorm zoals 1:1 of 4:5 kan aan twee kanten meer ruimte laten als je foto een andere vorm heeft. Kies <strong>Even</strong> als gelijke dikte aan alle vier de zijden belangrijker is dan de uiteindelijke verhouding.</p>
+<h3 id="border-color">4. Kies een randkleur</h3>
+<p>Tik op de ronde kleurregelaar naast de schuifregelaar. Kies wit, zwart, een voorgestelde kleur of gebruik de kleurkiezer voor een aangepaste tint.</p>
+<p>Sluit het paneel als u tevreden bent met het resultaat. Als u twee kleuren wilt gebruiken, volgt u het <a href="#double-borders">onderstaande voorbeeld met dubbele rand</a>. Voor een donker kader of donkere balken raadpleegt u de <a href="/nl/zwarte-rand-om-foto.html">gids met zwarte randen</a>.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="Grotere schermafbeelding openen: Android-randkleurenpaneel met een kattenfoto, een warmgrijs kader, opgeslagen kleuren en voorgestelde stalen" class="screen-link" href="/i/how-to/android-border-color-picker.webp" rel="noopener" target="_blank">
+<img alt="Android-randkleurenpaneel met een kattenfoto, een warmgrijs kader, opgeslagen kleuren en voorgestelde stalen" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-border-color-picker.webp" width="720"/>
+</a>
+<figcaption>Kies een voorgestelde kleur of maak uw eigen kleur in het Android-kleurenpaneel. <a href="/i/how-to/android-border-color-picker.webp" rel="noopener" target="_blank">Bekijk grotere schermafdruk</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="save-photo" class="save-section">
+<h2 id="save-photo">5. Bewaar of deel uw foto</h2>
+<p>Tik op <strong>Save</strong>, het pijltje naar beneden rechtsonder, en wacht tot <strong>Save Complete</strong>. Open het opgeslagen bestand in uw galerij en controleer het voordat u het plaatst.</p>
+<p>Gebruik <strong>Share</strong>, het pictogram met verbonden stippen naast Opslaan, om een kopie met rand naar een andere app te sturen. Als u ook een galerijkopie wilt, gebruikt u Opslaan. <a href="#android-saved-exports">Zoek de exportmap hieronder</a>.</p>
+<p>Het behouden van de volledige compositie betekent niet dat het bestand verliesvrij is. Android-foto-exports zijn JPEG's; inspecteer de opgeslagen afbeelding op volledige grootte als fijne details belangrijk zijn.</p>
+</section>
+</div>
+<section aria-labelledby="double-border-title" class="step-row" id="double-borders">
+<div class="step-copy">
+<h2 id="double-border-title">Dubbele randen voor foto’s en video’s</h2>
+<p>In Simple Border 3.0.0 en hoger op Android hebben de binnen- en buitenranden aparte breedte- en kleurinstellingen. Een dunne, donkere binnenlijn kan een bleke foto scheiden van een breder wit kader.</p>
+<p>De knop met geneste vierkanten naast de kleurregelaar schakelt tussen <strong>Inner border</strong> en <strong>Outer border</strong>. Het gemarkeerde vierkant laat zien welke de schuifregelaar en kleurcontrole zullen veranderen.</p>
+<p>Om het hier weergegeven houtskool-witte frame te maken:</p>
+<ol>
+<li>Kies <strong>Even</strong> in de opmaakrij.</li>
+<li>Tik op de knop met geneste vierkanten om <strong>Inner border</strong> te selecteren. Stel de breedte in op <strong>2</strong> en gebruik de ronde kleurregelaar om donkergrijs te kiezen.</li>
+<li>Tik nogmaals op de knop om <strong>Outer border</strong> te selecteren. Stel de breedte in op <strong>9</strong> en kies wit.</li>
+<li>Controleer het voorbeeld en tik vervolgens op <strong>Save</strong> om de foto met rand te behouden.</li>
+</ol>
+<p>U kunt de randen afzonderlijk aanpassen of <strong>Blur</strong> kiezen in het stijlpaneel. Dezelfde bedieningselementen met twee randen zijn beschikbaar voor video's. Zie de <a href="/nl/updates-android.html#release-3-0-0">release-opmerkingen voor Android 3.0.0</a>.</p>
+<p>Zie je maar één frame? <a href="#missing-inner-border">Controleer de instelling voor de binnenbreedte en de tweede rand</a>.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="Grotere schermafbeelding openen: Android-editor met een slapende witte kat, een dunne houtskoolbinnenrand en een brede witte buitenrand" class="screen-link" href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">
+<img alt="Android-editor met een slapende witte kat met een houtskoolbinnenrand en een witte buitenrand, zelfs geselecteerd en de buitenbreedte ingesteld op 9" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-double-border-editor.webp" width="720"/>
+</a>
+<figcaption>Android 3.0.0: Gelijkmatig, binnenbreedte 2 in houtskool, buitenbreedte 9 in wit. De buitenrand is geselecteerd. <a href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">Bekijk grotere schermafdruk</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="export-help" class="section faq">
+<h2 id="export-help">Randinstellingen en opgeslagen exports</h2>
+<div class="faq-item">
+<h3 id="missing-inner-border">Waarom kan ik de tweede rand niet zien op Android?</h3>
+<p>De binnenrand begint op breedte 0 en is dus onzichtbaar totdat u de breedte ervan vergroot. Selecteer Binnenrand met de knop voor geneste vierkanten, verhoog de breedte boven 0 en kies een andere kleur dan het buitenframe. Als de knop ontbreekt, open dan Instellingen met het tandwielpictogram en schakel Tweede rand in. Voor dubbele randen is Simple Border 3.0.0 of hoger op Android vereist.</p>
+</div>
+<div class="faq-item">
+<h3 id="single-border">Hoe ga ik terug naar één enkele grens?</h3>
+<p>Selecteer Binnenrand en verplaats de breedte naar 0. U kunt de Tweede rand ook uitschakelen in Instellingen om alleen het buitenkader te gebruiken. Pas de buitenbreedte en kleur aan zoals gewoonlijk.</p>
+</div>
+<div class="faq-item">
+<h3 id="android-saved-exports">Waar zijn mijn opgeslagen foto's en video's op Android?</h3>
+<p>In Simple Border 2.1.0 worden nieuwe foto's en video's samen opgeslagen in Pictures/Simple Border op Android 11 en hoger. Kijk op Android 10 in DCIM/Simple Border. Zoek de map in uw galerij of bestandsbeheerder. Eerdere exporten blijven op hun vorige locaties.</p>
+<p class="release-link"><a href="/nl/updates-android.html#release-2-1-0">Wat is er veranderd in Android 2.1.0</a>.</p>
+</div>
+<div class="faq-item">
+<h3 id="save-or-share">Wat is het verschil tussen Opslaan en Delen?</h3>
+<p>Opslaan maakt een kopie in de mediabibliotheek van uw apparaat. Share bereidt een tijdelijke kopie met rand voor voor een andere app; Als u het deelmenu opent, wordt er niet ook een galerijkopie opgeslagen. Kies Opslaan als u het geëxporteerde bestand op uw apparaat wilt bewaren.</p>
+</div>
+<div class="faq-item">
+<h3 id="missing-save">Waarom zie ik de knop Opslaan of Delen niet?</h3>
+<p>Open Instellingen met het tandwielpictogram en vink Show Save Button en Show Share Button aan. Je kunt beide acties verbergen, maar er blijft er tenminste één zichtbaar.</p>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Kies een stijl voor je volgende foto</h2>
+<p>Voor een gerichte workflow met donkere frames leest u <a href="/nl/zwarte-rand-om-foto.html">hoe u zwarte randen of zwarte balken toevoegt</a>. Om een canvas voor een bericht te kiezen, zie de <a href="/nl/instagram-fotos-zonder-bijsnijden.html">Instagram -formaatgids</a>.</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-bottom" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Download op Google Play</span>
+</a></div>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/nl/">Simple Border</a> · Alle rechten voorbehouden.</div>
+<nav aria-label="Navigatie onderaan de pagina"><a href="/nl/#guides">Handleidingen</a> <a href="/nl/updates-android.html">Updates</a> <a href="mailto:support+simpleborder@sneawo.com">Ondersteuning</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Privacy</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Gebruiksvoorwaarden</a> </nav>
+</footer>
+</div>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -7,42 +7,122 @@
     "en": {
       "label": "English",
       "switchLabel": "Language",
-      "state": "released"
+      "state": "released",
+      "appUi": [
+        "ios",
+        "android"
+      ]
     },
     "de": {
       "label": "Deutsch",
       "switchLabel": "Sprache",
-      "state": "draft"
+      "state": "draft",
+      "appUi": [
+        "ios",
+        "android"
+      ]
     },
     "es": {
       "label": "Español",
       "switchLabel": "Idioma",
-      "state": "draft"
+      "state": "draft",
+      "appUi": [
+        "ios",
+        "android"
+      ]
     },
     "fr": {
       "label": "Français",
       "switchLabel": "Langue",
-      "state": "draft"
+      "state": "draft",
+      "appUi": [
+        "ios",
+        "android"
+      ]
     },
     "hi": {
       "label": "हिन्दी",
       "switchLabel": "भाषा",
-      "state": "draft"
+      "state": "draft",
+      "appUi": [
+        "ios",
+        "android"
+      ]
     },
     "ja": {
       "label": "日本語",
       "switchLabel": "言語",
-      "state": "draft"
+      "state": "draft",
+      "appUi": [
+        "ios",
+        "android"
+      ]
     },
     "ko": {
       "label": "한국어",
       "switchLabel": "언어",
-      "state": "draft"
+      "state": "draft",
+      "appUi": [
+        "ios",
+        "android"
+      ]
     },
     "pt-BR": {
       "label": "Português (Brasil)",
       "switchLabel": "Idioma",
-      "state": "draft"
+      "state": "draft",
+      "appUi": [
+        "ios",
+        "android"
+      ]
+    },
+    "da": {
+      "label": "Dansk",
+      "switchLabel": "Sprog",
+      "state": "draft",
+      "appUi": [
+        "ios"
+      ]
+    },
+    "id": {
+      "label": "Bahasa Indonesia",
+      "switchLabel": "Bahasa",
+      "state": "draft",
+      "appUi": [
+        "android"
+      ]
+    },
+    "it": {
+      "label": "Italiano",
+      "switchLabel": "Lingua",
+      "state": "draft",
+      "appUi": [
+        "ios"
+      ]
+    },
+    "nl": {
+      "label": "Nederlands",
+      "switchLabel": "Taal",
+      "state": "draft",
+      "appUi": [
+        "ios"
+      ]
+    },
+    "pl": {
+      "label": "Polski",
+      "switchLabel": "Język",
+      "state": "draft",
+      "appUi": [
+        "ios"
+      ]
+    },
+    "sv": {
+      "label": "Svenska",
+      "switchLabel": "Språk",
+      "state": "draft",
+      "appUi": [
+        "ios"
+      ]
     }
   },
   "pages": {
@@ -56,7 +136,13 @@
         "hi": "/hi/",
         "ja": "/ja/",
         "ko": "/ko/",
-        "pt-BR": "/pt-br/"
+        "pt-BR": "/pt-br/",
+        "da": "/da/",
+        "id": "/id/",
+        "it": "/it/",
+        "nl": "/nl/",
+        "pl": "/pl/",
+        "sv": "/sv/"
       }
     },
     "how-to-add-borders-to-photos-on-iphone.html": {
@@ -69,7 +155,13 @@
         "hi": "/hi/iphone-par-photo-border.html",
         "ja": "/ja/iphone-photo-frame.html",
         "ko": "/ko/iphone-photo-border.html",
-        "pt-BR": "/pt-br/adicionar-bordas-fotos-iphone.html"
+        "pt-BR": "/pt-br/adicionar-bordas-fotos-iphone.html",
+        "da": "/da/tilfoej-kant-til-foto-iphone.html",
+        "id": "/id/tambah-bingkai-foto-iphone.html",
+        "it": "/it/aggiungere-bordi-foto-iphone.html",
+        "nl": "/nl/fotorand-toevoegen-iphone.html",
+        "pl": "/pl/dodaj-ramke-do-zdjecia-iphone.html",
+        "sv": "/sv/lagg-till-ram-pa-foto-iphone.html"
       }
     },
     "how-to-add-borders-to-photos-on-android.html": {
@@ -82,7 +174,13 @@
         "hi": "/hi/android-par-photo-border.html",
         "ja": "/ja/android-photo-frame.html",
         "ko": "/ko/android-photo-border.html",
-        "pt-BR": "/pt-br/adicionar-bordas-fotos-android.html"
+        "pt-BR": "/pt-br/adicionar-bordas-fotos-android.html",
+        "da": "/da/tilfoej-kant-til-foto-android.html",
+        "id": "/id/tambah-bingkai-foto-android.html",
+        "it": "/it/aggiungere-bordi-foto-android.html",
+        "nl": "/nl/fotorand-toevoegen-android.html",
+        "pl": "/pl/dodaj-ramke-do-zdjecia-android.html",
+        "sv": "/sv/lagg-till-ram-pa-foto-android.html"
       }
     },
     "how-to-add-black-borders-to-photos.html": {
@@ -95,7 +193,13 @@
         "hi": "/hi/photo-par-kala-border.html",
         "ja": "/ja/black-photo-border.html",
         "ko": "/ko/black-photo-border.html",
-        "pt-BR": "/pt-br/adicionar-bordas-pretas-fotos.html"
+        "pt-BR": "/pt-br/adicionar-bordas-pretas-fotos.html",
+        "da": "/da/sort-kant-om-foto.html",
+        "id": "/id/tambah-bingkai-hitam-foto.html",
+        "it": "/it/aggiungere-bordi-neri-foto.html",
+        "nl": "/nl/zwarte-rand-om-foto.html",
+        "pl": "/pl/dodaj-czarna-ramke-do-zdjecia.html",
+        "sv": "/sv/lagg-till-svart-ram-pa-foto.html"
       }
     },
     "how-to-add-borders-to-photos-without-losing-hdr-or-exif.html": {
@@ -108,7 +212,13 @@
         "hi": "/hi/hdr-exif-ke-saath-photo-border.html",
         "ja": "/ja/photo-border-hdr-exif.html",
         "ko": "/ko/hdr-exif-photo-border.html",
-        "pt-BR": "/pt-br/bordas-fotos-sem-perder-hdr-exif.html"
+        "pt-BR": "/pt-br/bordas-fotos-sem-perder-hdr-exif.html",
+        "da": "/da/fotokanter-uden-tab-af-hdr-exif.html",
+        "id": "/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html",
+        "it": "/it/bordi-foto-senza-perdere-hdr-exif.html",
+        "nl": "/nl/fotoranden-zonder-verlies-hdr-exif.html",
+        "pl": "/pl/ramki-do-zdjec-bez-utraty-hdr-exif.html",
+        "sv": "/sv/fotoramar-utan-att-forlora-hdr-exif.html"
       }
     },
     "how-to-format-images-for-instagram-without-cropping.html": {
@@ -121,7 +231,13 @@
         "hi": "/hi/bina-crop-instagram-photo.html",
         "ja": "/ja/instagram-no-crop.html",
         "ko": "/ko/instagram-photo-no-crop.html",
-        "pt-BR": "/pt-br/fotos-instagram-sem-corte.html"
+        "pt-BR": "/pt-br/fotos-instagram-sem-corte.html",
+        "da": "/da/instagram-fotos-uden-beskaering.html",
+        "id": "/id/foto-instagram-tanpa-potong.html",
+        "it": "/it/foto-instagram-senza-ritaglio.html",
+        "nl": "/nl/instagram-fotos-zonder-bijsnijden.html",
+        "pl": "/pl/zdjecia-na-instagram-bez-kadrowania.html",
+        "sv": "/sv/instagram-bilder-utan-beskarning.html"
       }
     },
     "how-to-prepare-instagram-carousel-photos-on-iphone.html": {
@@ -134,7 +250,13 @@
         "hi": "/hi/iphone-instagram-carousel.html",
         "ja": "/ja/instagram-carousel-iphone.html",
         "ko": "/ko/instagram-carousel-iphone.html",
-        "pt-BR": "/pt-br/carrossel-instagram-iphone.html"
+        "pt-BR": "/pt-br/carrossel-instagram-iphone.html",
+        "da": "/da/instagram-karrusel-iphone.html",
+        "id": "/id/carousel-instagram-iphone.html",
+        "it": "/it/carosello-instagram-iphone.html",
+        "nl": "/nl/instagram-carrousel-iphone.html",
+        "pl": "/pl/karuzela-instagram-iphone.html",
+        "sv": "/sv/instagram-karusell-iphone.html"
       }
     },
     "best-white-border-app.html": {
@@ -147,7 +269,13 @@
         "hi": "/hi/safed-photo-border-app.html",
         "ja": "/ja/white-border-apps.html",
         "ko": "/ko/white-border-apps.html",
-        "pt-BR": "/pt-br/melhores-apps-bordas-brancas.html"
+        "pt-BR": "/pt-br/melhores-apps-bordas-brancas.html",
+        "da": "/da/bedste-app-hvide-fotokanter.html",
+        "id": "/id/aplikasi-bingkai-putih.html",
+        "it": "/it/migliori-app-bordi-bianchi.html",
+        "nl": "/nl/beste-apps-witte-fotoranden.html",
+        "pl": "/pl/najlepsze-aplikacje-do-bialych-ramek.html",
+        "sv": "/sv/basta-appar-for-vita-fotoramar.html"
       }
     },
     "changelog.html": {
@@ -160,7 +288,13 @@
         "hi": "/hi/ios-updates.html",
         "ja": "/ja/ios-update.html",
         "ko": "/ko/ios-updates.html",
-        "pt-BR": "/pt-br/novidades-ios.html"
+        "pt-BR": "/pt-br/novidades-ios.html",
+        "da": "/da/opdateringer-ios.html",
+        "id": "/id/pembaruan-ios.html",
+        "it": "/it/novita-ios.html",
+        "nl": "/nl/updates-ios.html",
+        "pl": "/pl/aktualizacje-ios.html",
+        "sv": "/sv/nyheter-ios.html"
       }
     },
     "changelog-android.html": {
@@ -173,7 +307,13 @@
         "hi": "/hi/android-updates.html",
         "ja": "/ja/android-update.html",
         "ko": "/ko/android-updates.html",
-        "pt-BR": "/pt-br/novidades-android.html"
+        "pt-BR": "/pt-br/novidades-android.html",
+        "da": "/da/opdateringer-android.html",
+        "id": "/id/pembaruan-android.html",
+        "it": "/it/novita-android.html",
+        "nl": "/nl/updates-android.html",
+        "pl": "/pl/aktualizacje-android.html",
+        "sv": "/sv/nyheter-android.html"
       }
     }
   }

@@ -54,8 +54,10 @@ def filename(route):
 def validate_manifest():
     codes = set(LOCALES)
     release = MANIFEST['release']
-    if not release or release[0] != 'en' or len(release) != len(set(release)) or not set(release) <= codes:
-        raise ValueError('The release allowlist must start with English and contain known, unique locales.')
+    if release not in (['en'], list(LOCALES)):
+        raise ValueError('Release English alone or the complete reviewed set of languages.')
+    if any(not info['appUi'] or not set(info['appUi']) <= {'ios', 'android'} for info in LOCALES.values()):
+        raise ValueError('Each website locale must list its supported app interfaces.')
     for lang in release:
         if LOCALES[lang]['state'] != 'released':
             raise ValueError(f'{lang}: release requires a reviewed bundle with state=released.')
