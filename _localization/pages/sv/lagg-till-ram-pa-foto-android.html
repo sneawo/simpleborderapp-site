@@ -374,7 +374,7 @@
       {
         "@type": "HowToStep",
         "name": "5. Spara eller dela ditt foto",
-        "text": "Tryck på Save , ikonen med nedåtpilen längst ner till höger och vänta på att Save Complete . Öppna den sparade filen i ditt galleri och kontrollera den innan du postar.",
+        "text": "Tryck på Save, ikonen med nedåtpilen längst ner till höger och vänta på att Save Complete. Öppna den sparade filen i ditt galleri och kontrollera den innan du postar. Använd Share, ikonen med sammanlänkade punkter bredvid Save, för att skicka en kopia till en annan app. Om du vill spara en kopia i galleriet trycker du också på Save.",
         "url": "https://simpleborder.app/sv/lagg-till-ram-pa-foto-android.html#save-photo"
       }
     ]
@@ -385,18 +385,18 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Varför kan jag inte se den andra gränsen på Android?",
+        "name": "Varför ser jag inte den andra kanten på Android?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Den inre gränsen börjar vid bredden 0, så den är osynlig tills du ökar dess bredd. Välj Inre kant med knappen för kapslade kvadrater, höj bredden över 0 och välj en annan färg från den yttre ramen. Om knappen saknas, öppna Inställningar med kugghjulsikonen och aktivera Andra kantlinjen. Dubbla ramar kräver Simple Border 3.0.0 eller senare på Android."
+          "text": "Den inre kanten syns inte när bredden är 0. Välj Inner border med knappen med två fyrkanter, öka bredden och välj en annan färg än den yttre kantens. Om knappen saknas, öppna Settings via kugghjulet och slå på Second border. Funktionen kräver Simple Border 3.0.0 eller senare på Android."
         }
       },
       {
         "@type": "Question",
-        "name": "Hur går jag tillbaka till en enda gräns?",
+        "name": "Hur går jag tillbaka till en enda kant?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Välj Inre ram och flytta dess bredd till 0. Du kan också stänga av Andra ram i Inställningar för att endast använda den yttre ramen. Justera den yttre bredden och färgen som vanligt."
+          "text": "Välj Inner border och ställ in bredden på 0. Du kan också stänga av Second border i Settings och justera den yttre kantens bredd och färg som vanligt."
         }
       },
       {
@@ -404,23 +404,23 @@
         "name": "Var är mina sparade foton och videor på Android?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "I Simple Border 2.1.0 sparas nya foton och videor tillsammans i Pictures/Simple Border på Android 11 och senare. På Android 10, titta i DCIM/Simple Border . Hitta mappen i ditt galleri eller filhanteraren. Tidigare exporter stannar på sina tidigare platser."
+          "text": "I Simple Border 2.1.0 sparas nya foton och videor tillsammans i Pictures/Simple Border på Android 11 och senare. På Android 10, titta i DCIM/Simple Border. Hitta mappen i ditt galleri eller filhanteraren. Tidigare exporter stannar på sina tidigare platser."
         }
       },
       {
         "@type": "Question",
-        "name": "Vad är skillnaden mellan Spara och Dela?",
+        "name": "Vad är skillnaden mellan Save och Share?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Spara skapar en kopia i enhetens mediabibliotek. Share förbereder en tillfällig kantad kopia för en annan app; att öppna delningsmenyn sparar inte också en gallerikopia. Välj Spara om du vill behålla den exporterade filen på din enhet."
+          "text": "Save sparar en kopia i enhetens galleri. Share förbereder en tillfällig kopia som du kan skicka till en annan app. När du öppnar delningsmenyn sparas ingen kopia i galleriet."
         }
       },
       {
         "@type": "Question",
-        "name": "Varför kan jag inte se knappen Spara eller dela?",
+        "name": "Varför syns inte knappen Save eller Share?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Öppna Inställningar med hjälp av kugghjulsikonen och markera Visa Spara-knapp och Visa Delningsknapp. Du kan dölja båda åtgärderna, men minst en förblir synlig."
+          "text": "Öppna Settings via kugghjulet och kontrollera Show Save Button och Show Share Button. Du kan dölja en av knapparna. Den andra förblir synlig."
         }
       }
     ]
@@ -493,7 +493,7 @@
 <h2 id="choose-photo">1. Välj ditt foto</h2>
 <p>Installera <a data-umami-event="google-play-download" data-umami-event-location="android-guide-steps" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">Simple Border från Google Play</a> och öppna den. Tryck på <strong>Choose Media</strong> och välj sedan ditt foto i Android-systemväljaren.</p>
 <h3 id="choose-format">2. Välj ramform</h3>
-<p>Använd formatbrickorna under förhandsgranskningen. Fotot får plats inuti den nya duken; det extra utrymmet blir gränsen.</p>
+<p>Använd formatbrickorna under förhandsgranskningen. Fotot får plats inuti den nya duken; utrymmet runt fotot bildar kanten.</p>
 <dl>
 <dt>1:1 eller 4:5</dt><dd>En fyrkantig eller porträttduk, respektive. Skärmdumpen visar 4:5.</dd>
 <dt>Original</dt><dd>Behåll bildens bildförhållande när du lägger till ramen.</dd>
@@ -527,14 +527,14 @@
 <section aria-labelledby="save-photo" class="save-section">
 <h2 id="save-photo">5. Spara eller dela ditt foto</h2>
 <p>Tryck på <strong>Save</strong>, ikonen med nedåtpilen längst ner till höger och vänta på att <strong>Save Complete</strong>. Öppna den sparade filen i ditt galleri och kontrollera den innan du postar.</p>
-<p>Använd <strong>Share</strong>, ikonen med anslutna punkter bredvid Spara, för att skicka en kantad kopia till en annan app. Om du också vill ha en gallerikopia, använd Spara. <a href="#android-saved-exports">Hitta exportmappen nedan</a>.</p>
+<p>Använd <strong>Share</strong>, ikonen med sammanlänkade punkter bredvid <strong>Save</strong>, för att skicka en kopia till en annan app. Om du vill spara en kopia i galleriet trycker du också på <strong>Save</strong>. <a href="#android-saved-exports">Hitta exportmappen nedan</a>.</p>
 <p>Att behålla hela kompositionen betyder inte att filen är förlustfri. Android-fotoexporter är JPEG-filer; inspektera den sparade bilden i full storlek om fina detaljer är viktiga.</p>
 </section>
 </div>
 <section aria-labelledby="double-border-title" class="step-row" id="double-borders">
 <div class="step-copy">
 <h2 id="double-border-title">Dubbla ramar för foton och videor</h2>
-<p>I Simple Border 3.0.0 och senare på Android har de inre och yttre gränserna separata bredd- och färginställningar. En tunn mörk inre linje kan skilja ett blekt foto från en bredare vit ram.</p>
+<p>I Simple Border 3.0.0 och senare på Android har den inre och den yttre kanten separata bredd- och färginställningar. En tunn mörk inre linje kan skilja ett blekt foto från en bredare vit ram.</p>
 <p>Knappen för kapslade kvadrater bredvid färgkontrollen växlar mellan <strong>Inner border</strong> och <strong>Outer border</strong>. Den markerade fyrkanten visar vilken skjutreglaget och färgkontrollen kommer att ändras.</p>
 <p>Så här gör du den kol-vita ramen som visas här:</p>
 <ol>
@@ -548,20 +548,20 @@
 </div>
 <figure class="screen-figure">
 <a aria-label="Öppna större skärmdump: Android-redigerare med en sovande vit katt, en tunn inre kant av trä och en bred vit yttre kant" class="screen-link" href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">
-<img alt="Android-redigerare som visar en sovande vit katt med en inre kant av kol och en vit yttre kant, jämnt vald och yttre bredd inställd på 9" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-double-border-editor.webp" width="720"/>
+<img alt="Android-redigerare med en sovande vit katt, en tunn inre kant av trä och en bred vit yttre kant. Even är valt och den yttre kanten har bredd 9." decoding="async" height="1600" loading="lazy" src="/i/how-to/android-double-border-editor.webp" width="720"/>
 </a>
-<figcaption>Android 3.0.0: Jämn, inre bredd 2 i kol, yttre bredd 9 i vitt. Den yttre kanten är vald. <a href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">Visa större skärmdump</a>.</figcaption>
+<figcaption>Android 3.0.0: <strong>Even</strong> · inre antracitgrå kant med bredd 2 och yttre vit kant med bredd 9. Den yttre kanten är vald. <a href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">Visa större skärmdump</a>.</figcaption>
 </figure>
 </section>
 <section aria-labelledby="export-help" class="section faq">
 <h2 id="export-help">Kantinställningar och sparade exporter</h2>
 <div class="faq-item">
-<h3 id="missing-inner-border">Varför kan jag inte se den andra gränsen på Android?</h3>
-<p>Den inre gränsen börjar vid bredden 0, så den är osynlig tills du ökar dess bredd. Välj Inre kant med knappen för kapslade kvadrater, höj bredden över 0 och välj en annan färg från den yttre ramen. Om knappen saknas, öppna Inställningar med kugghjulsikonen och aktivera Andra kantlinjen. Dubbla ramar kräver Simple Border 3.0.0 eller senare på Android.</p>
+<h3 id="missing-inner-border">Varför ser jag inte den andra kanten på Android?</h3>
+<p>Den inre kanten syns inte när bredden är 0. Välj <strong>Inner border</strong> med knappen med två fyrkanter, öka bredden och välj en annan färg än den yttre kantens. Om knappen saknas, öppna <strong>Settings</strong> via kugghjulet och slå på <strong>Second border</strong>. Funktionen kräver Simple Border 3.0.0 eller senare på Android.</p>
 </div>
 <div class="faq-item">
-<h3 id="single-border">Hur går jag tillbaka till en enda gräns?</h3>
-<p>Välj Inre ram och flytta dess bredd till 0. Du kan också stänga av Andra ram i Inställningar för att endast använda den yttre ramen. Justera den yttre bredden och färgen som vanligt.</p>
+<h3 id="single-border">Hur går jag tillbaka till en enda kant?</h3>
+<p>Välj <strong>Inner border</strong> och ställ in bredden på 0. Du kan också stänga av <strong>Second border</strong> i <strong>Settings</strong> och justera den yttre kantens bredd och färg som vanligt.</p>
 </div>
 <div class="faq-item">
 <h3 id="android-saved-exports">Var är mina sparade foton och videor på Android?</h3>
@@ -569,12 +569,12 @@
 <p class="release-link"><a href="/sv/nyheter-android.html#release-2-1-0">Vad förändrades i Android 2.1.0</a>.</p>
 </div>
 <div class="faq-item">
-<h3 id="save-or-share">Vad är skillnaden mellan Spara och Dela?</h3>
-<p>Spara skapar en kopia i enhetens mediabibliotek. Share förbereder en tillfällig kantad kopia för en annan app; att öppna delningsmenyn sparar inte också en gallerikopia. Välj Spara om du vill behålla den exporterade filen på din enhet.</p>
+<h3 id="save-or-share">Vad är skillnaden mellan <strong>Save</strong> och <strong>Share</strong>?</h3>
+<p><strong>Save</strong> sparar en kopia i enhetens galleri. <strong>Share</strong> förbereder en tillfällig kopia som du kan skicka till en annan app. När du öppnar delningsmenyn sparas ingen kopia i galleriet.</p>
 </div>
 <div class="faq-item">
-<h3 id="missing-save">Varför kan jag inte se knappen Spara eller dela?</h3>
-<p>Öppna Inställningar med hjälp av kugghjulsikonen och markera Visa Spara-knapp och Visa Delningsknapp. Du kan dölja båda åtgärderna, men minst en förblir synlig.</p>
+<h3 id="missing-save">Varför syns inte knappen <strong>Save</strong> eller <strong>Share</strong>?</h3>
+<p>Öppna <strong>Settings</strong> via kugghjulet och kontrollera <strong>Show Save Button</strong> och <strong>Show Share Button</strong>. Du kan dölja en av knapparna. Den andra förblir synlig.</p>
 </div>
 </section>
 <section aria-labelledby="related-guides" class="section">

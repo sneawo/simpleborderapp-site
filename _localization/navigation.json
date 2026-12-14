@@ -41,7 +41,32 @@
       "Gleichmäßig"
     ],
     "androidBlur": "Weichzeichnen",
-    "appleTutorial": "Einstellungen → Support → Rahmen-Tutorial"
+    "appleTutorial": "Einstellungen → Support → Rahmen-Tutorial",
+    "appleBorderSettings": [
+      "Einstellungen",
+      "Zweiter Rand"
+    ],
+    "appleGuideControls": [
+      "Medien auswählen",
+      "Original",
+      "Gleichmäßig",
+      "Innenrand",
+      "Außenrand",
+      "Sichern",
+      "Teilen"
+    ],
+    "androidGuideControls": {
+      "choose_media": "Medien wählen",
+      "inner_border": "Innenrand",
+      "outer_border": "Außenrand",
+      "save": "Speichern",
+      "share": "Teilen",
+      "settings": "Einstellungen",
+      "second_border": "Zweiter Rand",
+      "save_complete_title": "Gespeichert",
+      "show_save_button": "Speichern-Button anzeigen",
+      "show_share_button": "Teilen-Button anzeigen"
+    }
   },
   "es": {
     "footer": "Navegación del pie de página",
@@ -85,7 +110,32 @@
       "Uniforme"
     ],
     "androidBlur": "Desenfoque",
-    "appleTutorial": "Ajustes → Soporte → Tutorial de marcos"
+    "appleTutorial": "Ajustes → Soporte → Tutorial de marcos",
+    "appleBorderSettings": [
+      "Ajustes",
+      "Segundo borde"
+    ],
+    "appleGuideControls": [
+      "Elegir contenido",
+      "Original",
+      "Igual",
+      "Borde interior",
+      "Borde exterior",
+      "Guardar",
+      "Compartir"
+    ],
+    "androidGuideControls": {
+      "choose_media": "Elegir contenido",
+      "inner_border": "Borde interior",
+      "outer_border": "Borde exterior",
+      "save": "Guardar",
+      "share": "Compartir",
+      "settings": "Ajustes",
+      "second_border": "Segundo borde",
+      "save_complete_title": "Guardado completo",
+      "show_save_button": "Mostrar botón Guardar",
+      "show_share_button": "Mostrar botón Compartir"
+    }
   },
   "fr": {
     "footer": "Navigation de pied de page",
@@ -129,7 +179,32 @@
       "Uniforme"
     ],
     "androidBlur": "Flou",
-    "appleTutorial": "Paramètres → Support → Tutoriel sur les cadres"
+    "appleTutorial": "Paramètres → Support → Tutoriel sur les cadres",
+    "appleBorderSettings": [
+      "Paramètres",
+      "Deuxième bordure"
+    ],
+    "appleGuideControls": [
+      "Choisir un média",
+      "Original",
+      "Égal",
+      "Bordure intérieure",
+      "Bordure extérieure",
+      "Enregistrer",
+      "Partager"
+    ],
+    "androidGuideControls": {
+      "choose_media": "Choisir un média",
+      "inner_border": "Bordure intérieure",
+      "outer_border": "Bordure extérieure",
+      "save": "Enregistrer",
+      "share": "Partager",
+      "settings": "Paramètres",
+      "second_border": "Deuxième bordure",
+      "save_complete_title": "Enregistrement terminé",
+      "show_save_button": "Afficher le bouton Enregistrer",
+      "show_share_button": "Afficher le bouton Partager"
+    }
   },
   "hi": {
     "footer": "पेज के नीचे के लिंक",
@@ -173,7 +248,32 @@
       "समान"
     ],
     "androidBlur": "धुंधलापन",
-    "appleTutorial": "सेटिंग्स → सहायता → फ़्रेम ट्यूटोरियल"
+    "appleTutorial": "सेटिंग्स → सहायता → फ़्रेम ट्यूटोरियल",
+    "appleBorderSettings": [
+      "सेटिंग्स",
+      "दूसरा बॉर्डर"
+    ],
+    "appleGuideControls": [
+      "मीडिया चुनें",
+      "मूल",
+      "समान",
+      "अंदरूनी बॉर्डर",
+      "बाहरी बॉर्डर",
+      "सहेजें",
+      "साझा करें"
+    ],
+    "androidGuideControls": {
+      "choose_media": "मीडिया चुनें",
+      "inner_border": "अंदरूनी बॉर्डर",
+      "outer_border": "बाहरी बॉर्डर",
+      "save": "सहेजें",
+      "share": "शेयर करें",
+      "settings": "सेटिंग्स",
+      "second_border": "दूसरा बॉर्डर",
+      "save_complete_title": "सहेज लिया गया",
+      "show_save_button": "सहेजें बटन दिखाएँ",
+      "show_share_button": "शेयर बटन दिखाएँ"
+    }
   },
   "ja": {
     "footer": "フッターナビゲーション",
@@ -217,7 +317,32 @@
       "均等幅"
     ],
     "androidBlur": "ぼかし",
-    "appleTutorial": "設定 → サポート → フレームのチュートリアル"
+    "appleTutorial": "設定 → サポート → フレームのチュートリアル",
+    "appleBorderSettings": [
+      "設定",
+      "2つ目の枠"
+    ],
+    "appleGuideControls": [
+      "メディアを選択",
+      "オリジナル",
+      "均等幅",
+      "内枠",
+      "外枠",
+      "保存",
+      "共有"
+    ],
+    "androidGuideControls": {
+      "choose_media": "メディアを選択",
+      "inner_border": "内枠",
+      "outer_border": "外枠",
+      "save": "保存",
+      "share": "共有",
+      "settings": "設定",
+      "second_border": "2つ目の枠",
+      "save_complete_title": "保存完了",
+      "show_save_button": "保存ボタンを表示",
+      "show_share_button": "共有ボタンを表示"
+    }
   },
   "ko": {
     "footer": "하단 메뉴",
@@ -261,7 +386,32 @@
       "균일한 여백"
     ],
     "androidBlur": "흐림 효과",
-    "appleTutorial": "설정 → 지원 → 프레임 튜토리얼"
+    "appleTutorial": "설정 → 지원 → 프레임 튜토리얼",
+    "appleBorderSettings": [
+      "설정",
+      "두 번째 테두리"
+    ],
+    "appleGuideControls": [
+      "미디어 선택",
+      "원본",
+      "균일한 여백",
+      "안쪽 테두리",
+      "바깥쪽 테두리",
+      "저장",
+      "공유"
+    ],
+    "androidGuideControls": {
+      "choose_media": "미디어 선택",
+      "inner_border": "안쪽 테두리",
+      "outer_border": "바깥쪽 테두리",
+      "save": "저장",
+      "share": "공유",
+      "settings": "설정",
+      "second_border": "두 번째 테두리",
+      "save_complete_title": "저장 완료",
+      "show_save_button": "저장 버튼 표시",
+      "show_share_button": "공유 버튼 표시"
+    }
   },
   "pt-BR": {
     "footer": "Navegação do rodapé",
@@ -305,7 +455,32 @@
       "Uniforme"
     ],
     "androidBlur": "Desfoque",
-    "appleTutorial": "Ajustes → Suporte → Tutorial de molduras"
+    "appleTutorial": "Ajustes → Suporte → Tutorial de molduras",
+    "appleBorderSettings": [
+      "Ajustes",
+      "Segunda borda"
+    ],
+    "appleGuideControls": [
+      "Escolher mídia",
+      "Original",
+      "Uniforme",
+      "Borda interna",
+      "Borda externa",
+      "Salvar",
+      "Compartilhar"
+    ],
+    "androidGuideControls": {
+      "choose_media": "Escolher mídia",
+      "inner_border": "Borda interna",
+      "outer_border": "Borda externa",
+      "save": "Salvar",
+      "share": "Compartilhar",
+      "settings": "Configurações",
+      "second_border": "Segunda borda",
+      "save_complete_title": "Salvo",
+      "show_save_button": "Mostrar botão Salvar",
+      "show_share_button": "Mostrar botão Compartilhar"
+    }
   },
   "da": {
     "footer": "Navigation i sidefoden",
@@ -350,7 +525,32 @@
       "Even"
     ],
     "androidBlur": "Blur",
-    "guideLanguageNote": "Vejledningen er på dansk. Android-appen har ikke dansk brugerflade, så knapperne i eksemplet vises på engelsk."
+    "guideLanguageNote": "Vejledningen er på dansk. Android-appen har ikke dansk brugerflade, så knapperne i eksemplet vises på engelsk.",
+    "appleBorderSettings": [
+      "Indstillinger",
+      "Anden kant"
+    ],
+    "appleGuideControls": [
+      "Vælg medier",
+      "Original",
+      "Ens",
+      "Indre kant",
+      "Ydre kant",
+      "Gem",
+      "Del"
+    ],
+    "androidGuideControls": {
+      "choose_media": "Choose Media",
+      "inner_border": "Inner border",
+      "outer_border": "Outer border",
+      "save": "Save",
+      "share": "Share",
+      "settings": "Settings",
+      "second_border": "Second border",
+      "save_complete_title": "Save Complete",
+      "show_save_button": "Show Save Button",
+      "show_share_button": "Show Share Button"
+    }
   },
   "id": {
     "footer": "Navigasi bagian bawah halaman",
@@ -395,7 +595,32 @@
       "Rata"
     ],
     "androidBlur": "Buram",
-    "guideLanguageNote": "Panduan ini berbahasa Indonesia. Aplikasi iPhone dan iPad belum menyediakan antarmuka bahasa Indonesia; contoh di sini memakai label bahasa Inggris."
+    "guideLanguageNote": "Panduan ini berbahasa Indonesia. Aplikasi iPhone dan iPad belum menyediakan antarmuka bahasa Indonesia; contoh di sini memakai label bahasa Inggris.",
+    "appleBorderSettings": [
+      "Settings",
+      "Second border"
+    ],
+    "appleGuideControls": [
+      "Choose Media",
+      "Original",
+      "Even",
+      "Inner border",
+      "Outer border",
+      "Save",
+      "Share"
+    ],
+    "androidGuideControls": {
+      "choose_media": "Pilih media",
+      "inner_border": "Bingkai dalam",
+      "outer_border": "Bingkai luar",
+      "save": "Simpan",
+      "share": "Bagikan",
+      "settings": "Pengaturan",
+      "second_border": "Bingkai kedua",
+      "save_complete_title": "Berhasil disimpan",
+      "show_save_button": "Tampilkan tombol Simpan",
+      "show_share_button": "Tampilkan tombol Bagikan"
+    }
   },
   "it": {
     "footer": "Navigazione a piè di pagina",
@@ -440,7 +665,32 @@
       "Even"
     ],
     "androidBlur": "Blur",
-    "guideLanguageNote": "La guida è in italiano. L’app Android non offre l’interfaccia in italiano, quindi gli esempi usano i nomi dei comandi in inglese."
+    "guideLanguageNote": "La guida è in italiano. L’app Android non offre l’interfaccia in italiano, quindi gli esempi usano i nomi dei comandi in inglese.",
+    "appleBorderSettings": [
+      "Impostazioni",
+      "Secondo bordo"
+    ],
+    "appleGuideControls": [
+      "Scegli contenuti",
+      "Originale",
+      "Uniforme",
+      "Bordo interno",
+      "Bordo esterno",
+      "Salva",
+      "Condividi"
+    ],
+    "androidGuideControls": {
+      "choose_media": "Choose Media",
+      "inner_border": "Inner border",
+      "outer_border": "Outer border",
+      "save": "Save",
+      "share": "Share",
+      "settings": "Settings",
+      "second_border": "Second border",
+      "save_complete_title": "Save Complete",
+      "show_save_button": "Show Save Button",
+      "show_share_button": "Show Share Button"
+    }
   },
   "nl": {
     "footer": "Navigatie onderaan de pagina",
@@ -485,7 +735,32 @@
       "Even"
     ],
     "androidBlur": "Blur",
-    "guideLanguageNote": "Deze handleiding is in het Nederlands. De Android-app heeft geen Nederlandse interface. In de voorbeelden staan daarom de Engelse knopnamen."
+    "guideLanguageNote": "Deze handleiding is in het Nederlands. De Android-app heeft geen Nederlandse interface. In de voorbeelden staan daarom de Engelse knopnamen.",
+    "appleBorderSettings": [
+      "Instellingen",
+      "Tweede kader"
+    ],
+    "appleGuideControls": [
+      "Media kiezen",
+      "Origineel",
+      "Gelijk",
+      "Binnenkader",
+      "Buitenkader",
+      "Bewaar",
+      "Deel"
+    ],
+    "androidGuideControls": {
+      "choose_media": "Choose Media",
+      "inner_border": "Inner border",
+      "outer_border": "Outer border",
+      "save": "Save",
+      "share": "Share",
+      "settings": "Settings",
+      "second_border": "Second border",
+      "save_complete_title": "Save Complete",
+      "show_save_button": "Show Save Button",
+      "show_share_button": "Show Share Button"
+    }
   },
   "pl": {
     "footer": "Nawigacja w stopce",
@@ -530,7 +805,32 @@
       "Even"
     ],
     "androidBlur": "Blur",
-    "guideLanguageNote": "Poradnik jest po polsku. Aplikacja na Androida nie ma polskiego interfejsu, dlatego w przykładach używamy angielskich nazw przycisków."
+    "guideLanguageNote": "Poradnik jest po polsku. Aplikacja na Androida nie ma polskiego interfejsu, dlatego w przykładach używamy angielskich nazw przycisków.",
+    "appleBorderSettings": [
+      "Ustawienia",
+      "Druga ramka"
+    ],
+    "appleGuideControls": [
+      "Wybierz multimedia",
+      "Oryginał",
+      "Równe",
+      "Wewnętrzna ramka",
+      "Zewnętrzna ramka",
+      "Zapisz",
+      "Udostępnij"
+    ],
+    "androidGuideControls": {
+      "choose_media": "Choose Media",
+      "inner_border": "Inner border",
+      "outer_border": "Outer border",
+      "save": "Save",
+      "share": "Share",
+      "settings": "Settings",
+      "second_border": "Second border",
+      "save_complete_title": "Save Complete",
+      "show_save_button": "Show Save Button",
+      "show_share_button": "Show Share Button"
+    }
   },
   "sv": {
     "footer": "Navigering i sidfoten",
@@ -575,6 +875,31 @@
       "Even"
     ],
     "androidBlur": "Blur",
-    "guideLanguageNote": "Guiden är på svenska. Android-appen har inget svenskt gränssnitt, så exemplen använder engelska knappnamn."
+    "guideLanguageNote": "Guiden är på svenska. Android-appen har inget svenskt gränssnitt, så exemplen använder engelska knappnamn.",
+    "appleBorderSettings": [
+      "Inställningar",
+      "Andra kant"
+    ],
+    "appleGuideControls": [
+      "Välj medier",
+      "Original",
+      "Jämnt",
+      "Inre kant",
+      "Yttre kant",
+      "Spara",
+      "Dela"
+    ],
+    "androidGuideControls": {
+      "choose_media": "Choose Media",
+      "inner_border": "Inner border",
+      "outer_border": "Outer border",
+      "save": "Save",
+      "share": "Share",
+      "settings": "Settings",
+      "second_border": "Second border",
+      "save_complete_title": "Save Complete",
+      "show_save_button": "Show Save Button",
+      "show_share_button": "Show Share Button"
+    }
   }
 }

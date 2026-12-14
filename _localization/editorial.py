@@ -1,4 +1,5 @@
 """Regression checks for localized reader-facing labels and editorial claims."""
+from datetime import date
 from html import unescape
 from html.parser import HTMLParser
 import json
@@ -12,10 +13,98 @@ LABELS = json.loads((Path(__file__).parent / 'navigation.json').read_text())
 COPY_BLOCKS = {'p', 'h1', 'h2', 'h3', 'h4', 'li', 'dt', 'figcaption'}
 ENGLISH_WORDS = re.compile(r"[A-Za-z]+(?:['’-][A-Za-z]+)?")
 COMMON_NAMES = re.compile(r'\b(?:White Border|No Crop(?: [–-] Square quick sized)?|Square Fit|InstaSize|Whitagram)\b')
+RELEASE_TIMES = re.compile(r'<time datetime="([^"]+)">([^<]+)</time>')
+ANDROID_FAQ = {
+    'missing-inner-border': ('inner_border', 'settings', 'second_border'),
+    'single-border': ('inner_border', 'settings', 'second_border'),
+    'android-saved-exports': (),
+    'save-or-share': ('save', 'share'),
+    'missing-save': ('settings', 'show_save_button', 'show_share_button'),
+}
+PHOTO_BORDER_WORDS = {
+    'da': r'\bgrænser?\b|\bgrænsen\b',
+    'de': r'\bGrenzen\b',
+    'es': r'\bfronteras?\b',
+    'id': r'\bperbatasan\b',
+    'it': r'\bconfin[ei]\b',
+    'nl': r'\bgrenzen\b',
+    'pl': r'\bgranic(?:a|e|y|ę|ą|ach|ami)\b',
+    'pt-BR': r'\bfronteiras?\b',
+    'sv': r'\b(?:video)?gräns(?:en|er|erna)?\b',
+}
+PHOTO_BORDER_PAGES = {
+    'index.html', 'best-white-border-app.html', 'how-to-add-black-borders-to-photos.html',
+    'how-to-add-borders-to-photos-on-android.html', 'how-to-add-borders-to-photos-on-iphone.html',
+    'how-to-format-images-for-instagram-without-cropping.html',
+}
 
 
 def cleaned(parts):
     return ' '.join(' '.join(parts).split())
+
+
+def release_date(iso, lang):
+    value = date.fromisoformat(iso)
+    if lang == 'ko':
+        return f'{value.year}년 {value.month}월 {value.day}일'
+    if lang == 'ja':
+        return value.strftime('%Y.%m.%d')
+    return value.strftime('%d.%m.%Y')
+
+
+def text_content(markup):
+    return cleaned([unescape(re.sub(r'<[^>]+>', '', markup))])
+
+
+def bold_labels(markup):
+    return [text_content(part) for part in re.findall(r'<strong>(.*?)</strong>', markup, re.S)]
+
+
+def section(markup, heading):
+    return re.search(rf'<section\b[^>]*aria-labelledby="{heading}"[^>]*>(.*?)</section>', markup, re.S)[1]
+
+
+def schema(markup):
+    return json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', markup, re.S)[1])
+
+
+def check_android_controls(route, actual, labels):
+    controls = labels['androidGuideControls']
+    save_block = section(actual, 'save-photo')
+    saved = bold_labels(save_block)
+    assert saved[:2] == [controls['save'], controls['save_complete_title']], (route, 'Android Save and confirmation labels')
+    assert controls['share'] in saved[2:], (route, 'Android Share label')
+    assert bold_labels(section(actual, 'choose-photo')) == [controls['choose_media']], (route, 'Android picker label')
+    assert bold_labels(section(actual, 'border-width'))[0] == controls['outer_border'], (route, 'Android outer border label')
+    double_border = section(actual, 'double-border-title')
+    assert bold_labels(double_border)[:2] == [controls['inner_border'], controls['outer_border']], (route, 'Android border-layer labels')
+    caption = re.search(r'<figcaption>(.*?)</figcaption>', double_border, re.S)[1]
+    assert bold_labels(caption) == [labels['androidFormats'][1]], (route, 'Android Even caption')
+
+    howto, faq, *_ = schema(actual)
+    for key in ('save', 'save_complete_title', 'share'):
+        assert controls[key] in howto['step'][-1]['text'], (route, 'Android save step schema', key)
+    for (anchor, keys), item in zip(ANDROID_FAQ.items(), faq['mainEntity'], strict=True):
+        heading, answer = re.search(rf'<h3 id="{anchor}">(.*?)</h3>\s*<p>(.*?)</p>', actual, re.S).groups()
+        assert item['name'] == text_content(heading), (route, anchor, 'FAQ question schema')
+        assert item['acceptedAnswer']['text'] == text_content(answer), (route, anchor, 'FAQ answer schema')
+        assert all(controls[key] in bold_labels(answer) for key in keys), (route, anchor, 'Android FAQ controls')
+
+
+def check_iphone_controls(route, actual, labels):
+    guide = section(actual, 'method-simple-border')
+    photo, original, even, inner, outer, save, share = labels['appleGuideControls']
+    steps = schema(actual)['step']
+    for index, terms in ((1, (photo,)), (2, (original,)), (4, (inner,)), (5, (save, share))):
+        assert all(term in bold_labels(guide) and term in steps[index]['text'] for term in terms), (route, 'iOS step control', index)
+
+    double_border = section(actual, 'double-borders')
+    assert all(term in bold_labels(double_border) for term in (even, inner, outer)), (route, 'iOS border-layer controls')
+    details = re.search(r'<details>(.*?)</details>', double_border, re.S)[1]
+    settings, second = labels['appleBorderSettings']
+    values = bold_labels(details)
+    assert values[0] == f'{settings} → {second}', (route, 'iOS Second border setting')
+    assert labels['appleTutorial'] in values, (route, 'iOS tutorial label')
 
 
 class EditorialPage(HTMLParser):
@@ -172,11 +261,12 @@ def check(source, route, actual, base, lang, enabled):
         formats = [cleaned(parts) for tag, parts in parsed.blocks if tag == 'dt']
         assert formats[1:] == labels['androidFormats'], (route, 'Android format labels')
         assert f'<strong>{labels["androidBlur"]}</strong>' in actual, (route, 'Android blur label')
-        if english_android:
-            for name in ('Choose Media', 'Outer border', 'Inner border', 'Save Complete'):
-                assert f'<strong>{name}</strong>' in actual, (route, 'English app control', name)
+        check_android_controls(route, actual, labels)
     if source == 'how-to-add-borders-to-photos-on-iphone.html':
-        assert f'<strong>{labels["appleTutorial"]}</strong>' in actual, (route, 'iOS tutorial label')
+        check_iphone_controls(route, actual, labels)
+    if source.startswith('changelog'):
+        expected = [(iso, release_date(iso, lang)) for iso, _ in RELEASE_TIMES.findall(base)]
+        assert RELEASE_TIMES.findall(actual) == expected, (route, 'visible release dates must match original ISO dates')
     if source == 'index.html':
         changelog = PAGES['changelog.html']['routes'][lang]
         expected = EditorialPage((SOURCE / filename(changelog)).read_text()).promo_links
@@ -192,6 +282,10 @@ def check(source, route, actual, base, lang, enabled):
         assert '<strong>Blur</strong>' not in actual, (route, 'untranslated blur label')
     if lang == 'fr':
         assert not re.search(r'une culture|frontière|poteaux de grille|L.IA dérogne|faits saillants|Tutoriel Frame|Toujours enregistrer en tant que SDR', actual, re.I), (route, 'known word-choice regression')
+    if source in PHOTO_BORDER_PAGES and lang in PHOTO_BORDER_WORDS:
+        # These phrases refer to Instagram's official size limits.
+        copy = actual.replace('officielle grænser', '').replace('officiella gränserna', '')
+        assert not re.search(PHOTO_BORDER_WORDS[lang], copy, re.I), (route, 'photo framing terminology')
 
     if source == 'best-white-border-app.html':
         source_copy = [cleaned(parts) for tag, parts in baseline.blocks if tag in ('p','h2')]
