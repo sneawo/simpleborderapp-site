@@ -25,17 +25,15 @@ PHOTO_BORDER_WORDS = {
     'da': r'\bgrænser?\b|\bgrænsen\b',
     'de': r'\bGrenzen\b',
     'es': r'\bfronteras?\b',
+    'fr': r'\bfrontières?\b',
     'id': r'\bperbatasan\b',
-    'it': r'\bconfin[ei]\b',
+    'it': r"\bconfin[ei]\b|\bIA non ritagliata\b",
+    'ja': r'国境',
+    'ko': r'국경',
     'nl': r'\bgrenzen\b',
-    'pl': r'\bgranic(?:a|e|y|ę|ą|ach|ami)\b',
+    'pl': r'\bgranic(?:a|e|y|ę|ą|ach|ami|zn\w+)?\b|\bnieuprawa\b',
     'pt-BR': r'\bfronteiras?\b',
     'sv': r'\b(?:video)?gräns(?:en|er|erna)?\b',
-}
-PHOTO_BORDER_PAGES = {
-    'index.html', 'best-white-border-app.html', 'how-to-add-black-borders-to-photos.html',
-    'how-to-add-borders-to-photos-on-android.html', 'how-to-add-borders-to-photos-on-iphone.html',
-    'how-to-format-images-for-instagram-without-cropping.html',
 }
 
 
@@ -281,10 +279,12 @@ def check(source, route, actual, base, lang, enabled):
     if not english_android:
         assert '<strong>Blur</strong>' not in actual, (route, 'untranslated blur label')
     if lang == 'fr':
-        assert not re.search(r'une culture|frontière|poteaux de grille|L.IA dérogne|faits saillants|Tutoriel Frame|Toujours enregistrer en tant que SDR', actual, re.I), (route, 'known word-choice regression')
-    if source in PHOTO_BORDER_PAGES and lang in PHOTO_BORDER_WORDS:
+        assert not re.search(r'une culture|poteaux de grille|L.IA dérogne|faits saillants|Tutoriel Frame|Toujours enregistrer en tant que SDR', actual, re.I), (route, 'known word-choice regression')
+    if lang in PHOTO_BORDER_WORDS:
         # These phrases refer to Instagram's official size limits.
-        copy = actual.replace('officielle grænser', '').replace('officiella gränserna', '')
+        copy = actual
+        if source == 'how-to-format-images-for-instagram-without-cropping.html':
+            copy = copy.replace('officielle grænser', '').replace('officiella gränserna', '')
         assert not re.search(PHOTO_BORDER_WORDS[lang], copy, re.I), (route, 'photo framing terminology')
 
     if source == 'best-white-border-app.html':
