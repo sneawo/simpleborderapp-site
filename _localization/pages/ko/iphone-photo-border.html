@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>iPhone에서 사진에 테두리를 추가하는 방법 – Simple Border</title>
+<meta content="iPhone 사진에서 바로 사진에 테두리를 추가할 수 있습니다. 공유 시트에서 Simple Border 찾아 전체 사진을 4:5 프레임에 맞추고 사본을 저장하세요." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/ko/iphone-photo-border.html" rel="canonical"/>
+<meta content="iPhone에서 사진에 테두리를 추가하는 방법" property="og:title"/>
+<meta content="iPhone Photos에서 시작하고 공유 시트를 사용하여 Simple Border 열고 전체 사진을 4:5 프레임으로 유지합니다. 계단과 완성된 거리 사진을 확인하세요." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-12-14" property="article:modified_time"/>
+<meta content="https://simpleborder.app/ko/iphone-photo-border.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .intro .quick-answer {
+            padding: 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(126, 231, 135, .07);
+            color: var(--fg);
+        }
+
+        .intro a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .comparison-grid figure {
+            margin: 0;
+        }
+
+        .comparison-grid img {
+            display: block;
+            width: min(100%, 250px);
+            height: auto;
+            margin: 0 auto;
+            border-radius: 12px;
+        }
+
+        .comparison-grid figcaption {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .share-examples img {
+            width: min(100%, 340px);
+            border-radius: 0;
+        }
+
+        .share-examples figcaption {
+            max-width: 340px;
+            margin-inline: auto;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .faq {
+            margin-top: 24px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .platform-switch {
+            display: inline-flex;
+            gap: 4px;
+            margin: 16px 0 4px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #111;
+        }
+        .platform-switch a {
+            padding: 9px 14px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .platform-switch a[aria-current="page"] {
+            background: var(--accent);
+            color: #041a08;
+        }
+        .platform-switch a:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+        }
+
+        #double-borders,
+        #method-simple-border {
+            scroll-margin-top: 40px;
+        }
+
+        .frame-guide {
+            padding: clamp(20px, 3.5vw, 32px);
+        }
+
+        .frame-guide h2 {
+            font-size: 22px;
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+
+        .frame-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 36%;
+            gap: clamp(24px, 5vw, 48px);
+            align-items: center;
+        }
+
+        .frame-layout ol {
+            display: grid;
+            gap: 18px;
+            margin: 0 0 0 1.3em;
+        }
+
+        .frame-layout li {
+            margin: 0;
+            padding-left: 4px;
+        }
+
+        .frame-layout li::marker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .frame-layout img {
+            display: block;
+            width: min(100%, 290px);
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .frame-layout .editor-screen {
+            border-radius: 12px;
+        }
+
+        .frame-guide .border-recipe {
+            margin-top: 24px;
+        }
+
+        .border-recipe ol {
+            gap: 28px;
+        }
+
+        .border-recipe p {
+            margin: 4px 0 12px;
+        }
+
+        .frame-guide details {
+            border-top: 1px solid var(--border);
+            margin-top: 24px;
+            padding-top: 16px;
+        }
+
+        .frame-guide summary {
+            cursor: pointer;
+            color: var(--accent);
+            font-weight: 600;
+            padding: 4px 0;
+        }
+
+        .frame-guide details p {
+            margin: 12px 0 0;
+        }
+
+        /* Static illustrations of the iPhone toolbar. Both sliders run from 0 to 30. */
+        .border-toolbar {
+            --blue: #109bff;
+            --swatch: #4a4a4a;
+            --width: 1;
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 2vw, 18px);
+            padding: 16px;
+            border-radius: 12px;
+            background: #222225;
+            color: #b7b7bd;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .border-toolbar.outer {
+            --swatch: white;
+            --width: 9;
+        }
+
+        .layer-icon,
+        .layer-icon::before {
+            box-sizing: border-box;
+            width: 28px;
+            height: 28px;
+            border: 1.5px solid #a2a2a7;
+            border-radius: 4px;
+            display: grid;
+            place-items: center;
+        }
+
+        .layer-icon::before {
+            content: "";
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+        }
+
+        .inner .layer-icon::before,
+        .outer .layer-icon {
+            border: 3px solid var(--blue);
+        }
+
+        .border-toolbar .type-icon {
+            color: var(--blue);
+            font-size: 19px;
+            line-height: 1;
+        }
+
+        .color-ring {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: radial-gradient(circle closest-side, var(--swatch) 68%, #151517 71% 76%, transparent 79%),
+                conic-gradient(#4ea7ff, #ec43cd, #ff5750, #ffd24d, #4cdb68, #37deed, #4ea7ff);
+        }
+
+        .width-track {
+            flex: 1;
+            height: 6px;
+            border-radius: 4px;
+            background: linear-gradient(to right, var(--blue) calc(var(--width) / 30 * 100%), #48484c 0);
+        }
+
+        .width-track::before {
+            content: "";
+            display: block;
+            width: min(34px, 30%);
+            height: 22px;
+            border-radius: 12px;
+            background: white;
+            position: relative;
+            top: -8px;
+            left: calc(var(--width) / 30 * 100%);
+            transform: translateX(calc(var(--width) / 30 * -100%));
+        }
+
+        @media (max-width: 660px) {
+            .frame-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .border-toolbar {
+                margin-left: calc(-1.3em - 4px);
+            }
+
+            .border-recipe img {
+                max-width: 230px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "iPhone 에서 자르지 않고 사진에 테두리를 추가하는 방법",
+  "description": "Simple Border 앱을 사용하여 iPhone 의 사진에 깔끔한 테두리를 추가하는 단계별 지침입니다.",
+  "dateModified": "2026-12-14",
+  "image": "https://simpleborder.app/i/screenshots/1.jpeg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone 이나 iPad"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Simple Border 설치",
+      "text": "App Store 에서 Simple Border 받으세요."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "사진을 선택하세요",
+      "text": "미디어 선택을 탭하거나 사진 공유 시트에서 시작합니다.",
+      "url": "https://simpleborder.app/ko/iphone-photo-border.html#from-photos"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "가로세로 비율 선택",
+      "text": "사진 모양을 유지하려면 원본을 선택하고, 정사각형의 경우 1:1, 인물 사진의 경우 4:5를 선택하세요."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "테두리 너비 및 색상 조정",
+      "text": "색상환을 탭하여 색상을 선택하세요. 슬라이더를 끌어 너비를 설정합니다."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "선택사항: 두 번째 테두리 추가",
+      "text": "내부 테두리로 전환하고 너비를 0보다 높게 설정합니다.",
+      "url": "https://simpleborder.app/ko/iphone-photo-border.html#double-borders"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "테두리가 있는 사진 내보내기",
+      "text": "저장을 눌러 액자 사본을 사진에 추가하거나 공유를 눌러 결과를 다른 앱으로 보냅니다."
+    }
+  ],
+  "inLanguage": "ko"
+}
+</script>
+<style>
+.store-badge .localized-store-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #6e6e72;
+    border-radius: 9px;
+    background: #080809;
+    color: #f5f5f7;
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 650;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<a class="promo-bar" href="/ko/ios-updates.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">9.0.0의 새로운 기능</span> <span class="promo-copy">iPhone 및 iPad 에서 이중 테두리가 있는 사진 및 비디오 프레임을 만듭니다.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="홈으로" href="/ko/"><img alt="Simple Border 앱 아이콘" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/ko/">Simple Border</a></div>
+</div>
+<nav aria-label="Simple Border 다운로드" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="howto-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">App Store에서 다운로드</span>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="howto-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Google Play에서 다운로드</span>
+</a>
+</nav>
+</header>
+<main>
+<nav aria-label="iPhone 또는 Android용 가이드" class="platform-switch"><a aria-current="page" href="/ko/iphone-photo-border.html">iPhone 및 iPad</a> <a href="/ko/android-photo-border.html">안드로이드</a></nav>
+<h1 class="page-title">iPhone에서 사진에 테두리를 추가하는 방법</h1>
+<p class="subtitle">전체 사진이 보이도록 유지하면서 흰색, 검정색 또는 컬러 프레임을 추가합니다.</p>
+<p><small><time datetime="2026-12-14">2026년 12월 14일</time> 에 업데이트되었습니다.</small></p>
+<section class="intro">
+<p class="quick-answer"><strong>빠른 답변:</strong> Simple Border 에서 사진을 열고 프레임에 대해 <strong>원본</strong> 선택하거나 <strong>1:1</strong> 또는 <strong>4:5</strong> 등의 대상 비율을 선택한 다음 테두리 색상과 너비를 선택합니다. 결과를 저장하거나 공유하세요. 테두리가 사진 주변의 추가 공간을 채워 전체 구성을 유지할 수 있습니다.</p>
+<p>자르기나 회전만 필요합니까? <a href="https://support.apple.com/guide/iphone/iph0f3ebb1dd/ios" rel="noopener" target="_blank">내장된 사진 편집 도구로</a> 도 충분할 수 있습니다. 이미지의 가장자리를 유지하면서 다른 모양에 맞추려면 테두리를 사용하세요.</p>
+<div class="store-links intro-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="howto-hero" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">App Store에서 다운로드</span>
+</a>
+</div>
+</section>
+<p>이미 사진을 보고 계시나요? <a href="#from-photos">사진 공유 시트에서 시작합니다</a>. 같은 사진에 두 가지 색상을 원하시나요? <a href="#double-borders">이중 테두리를 추가합니다</a>. iPad 또는 iPhone Duo 사용하시나요? <a href="#larger-editor">더 큰 편집기가 어떻게 작동하는지 확인하세요</a>.</p>
+<section aria-labelledby="from-photos" class="section">
+<h2 id="from-photos">iPhone 사진에서 직접 테두리 추가</h2>
+<p>아래 거리 사진에서는 햇빛이 비치는 나무 꼭대기가 위쪽 가장자리 근처에 있고 스쿠터 라이더가 프레임 아래쪽을 가로지르고 있습니다. 이 긴 사진을 4:5 게시물에 맞추려면 두 세부 사항이 모두 사진에 유지되도록 측면에 공백을 추가하세요.</p>
+<ol>
+<li>Simple Border 설치된 경우 <strong>사진</strong> 에서 사진을 열고 위쪽 화살표가 있는 사각형인 <strong>공유</strong> 탭합니다.</li>
+<li>앱 행에서 <strong>Simple Border</strong> 탭하세요. 다음 화면에서 <strong>Simple Border에서 열기</strong> 탭하세요.</li>
+<li><strong>4:5</strong> 와 흰색 외부 테두리를 선택합니다. 이 사진에 필요한 측면 공간만 추가하려면 테두리 너비를 <strong>0</strong> 으로 설정하세요. 두 번째 테두리를 활성화한 경우 너비도 <strong>0</strong> 으로 유지합니다.</li>
+<li>사진에서 액자 사본을 저장하려면 <strong>저장</strong> 탭하고, 다른 앱으로 직접 보내려면 <strong>공유</strong> 탭하세요.</li>
+</ol>
+<p>행에서 Simple Border 누락된 경우 앱을 왼쪽으로 스와이프하고 <strong>더보기 를</strong> 탭합니다. 가까이에 보관하려면 <strong>편집</strong> 아래의 즐겨찾기에 추가하세요. <a href="https://support.apple.com/guide/iphone/iphc572ca489/ios">Apple의 공유 메뉴 가이드</a></p>
+<div class="comparison-grid share-examples">
+<figure>
+<img alt="메일 바로 오른쪽에 Simple Border 아이콘이 있는 사진 공유 시트" decoding="async" height="748" loading="lazy" src="/i/how-to/photos-share-sheet-simple-border.jpg" width="800"/>
+<figcaption>앱 행에서 빨간색 Simple Border 아이콘을 찾으세요. 이 스크린샷은 베를린 사진 세트에서 가져온 것입니다.</figcaption>
+</figure>
+<figure>
+<img alt="양쪽에 흰색 스트립이 있고 위에 햇빛이 비치는 나무가 있고 아래에 스쿠터 라이더가 있는 거리 사진" decoding="async" height="1200" loading="lazy" src="/i/how-to/street-photo-white-border-4x5.jpg" width="960"/>
+<figcaption>완성된 4:5 거리 사진입니다. 왼쪽과 오른쪽의 흰색 스트립은 원본의 전체 높이를 위한 공간을 남겨둡니다.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="crop-vs-border" class="section">
+<h2 id="crop-vs-border">자르기와 테두리 추가</h2>
+<p>자르기는 사진의 일부를 제거하여 새로운 모양을 채웁니다. 대신 테두리는 전체 이미지를 위한 공간을 만듭니다. 이 Instagram 예시에서는 테두리가 천장의 디테일과 장면의 아래쪽 부분을 모두 보이게 유지합니다.</p>
+<div class="comparison-grid">
+<figure>
+<img alt="아래 부분을 잘라내면서 장면의 상단을 보여주는 Instagram 타그램 자르기 미리보기" height="1496" loading="lazy" src="/i/how-to/ig-no-border-top.jpg" width="800"/>
+<figcaption><strong>테두리 없음:</strong> 잘라내어 사진을 맞추면 장면의 일부가 제거됩니다.</figcaption>
+</figure>
+<figure>
+<img alt="흰색 테두리가 있는 동일한 장면, 천장과 아래쪽 부분이 보이도록 유지" height="1496" loading="lazy" src="/i/how-to/ig-white-border.jpg" width="800"/>
+<figcaption><strong>테두리 포함:</strong> 전체 구성이 새 캔버스 안에 맞습니다.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="method-simple-border" class="section frame-guide">
+<h2 id="method-simple-border">Simple Border 로 테두리 추가</h2><p><small>실제 앱 화면입니다. 화면 속 버튼 이름은 영어로 표시될 수 있습니다.</small></p>
+<div class="frame-layout">
+<ol>
+<li><strong>Simple Border 설치</strong> <br/> App Store 에서 <a data-umami-event="app-store-download" data-umami-event-location="howto-steps" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">Simple Border</a> 받으세요.</li>
+<li><strong>사진을 선택하세요</strong> <br/> <strong>미디어 선택</strong> 누르거나 <a href="#from-photos">사진 공유 시트에서 시작하세요</a>.</li>
+<li><strong>가로 세로 비율 선택</strong> <br/> 사진 모양을 유지하려면 <strong>원본</strong> 선택하고, 정사각형의 경우 <strong>1:1</strong>, 세로 게시물의 경우 <strong>4:5를</strong> 선택하세요.</li>
+<li><strong>테두리 너비 및 색상 조정</strong> <br/> 색상환을 탭하여 색상을 선택합니다. 슬라이더를 끌어 너비를 설정합니다.</li>
+<li><strong>선택 사항: 두 번째 테두리 추가</strong> <br/> <strong>안쪽 테두리</strong> 로 전환하고 너비를 <strong>0</strong> 이상으로 설정합니다. <a href="#double-borders">2색 예시를 참조하세요</a>.</li>
+<li><strong>테두리가 있는 사진 내보내기</strong> <br/> <strong>저장</strong> 눌러 액자 사본을 사진에 추가하거나 <strong>공유</strong> 눌러 결과를 다른 앱으로 보냅니다.</li>
+</ol>
+<img alt="4:5가 선택된 Simple Border, 흰색 테두리 및 프레임 너비 슬라이더" class="editor-screen" decoding="async" height="1259" loading="lazy" src="/i/how-to/step3-4.jpeg" width="716"/>
+</div>
+</section>
+<section aria-labelledby="double-borders" class="section frame-guide">
+<h2 id="double-borders">이중 테두리 추가</h2>
+<p>Simple Border 사용하면 iPhone 또는 iPad 의 사진에 각각 고유한 색상과 너비를 갖는 두 개의 테두리를 추가할 수 있습니다.</p>
+<p>Simple Border 9.1.1에서는 <strong>균일한 여백</strong> 선택합니다. 테두리를 전환하려면 <strong>Aa</strong> 왼쪽에 있는 아이콘을 탭하세요.</p>
+<div class="frame-layout border-recipe">
+<ol>
+<li><strong>안쪽 테두리</strong><p>작은 사각형이 파란색으로 표시되면 짙은 회색을 선택하고 너비를 <strong>1</strong>로 설정하세요.</p>
+<div aria-label="내부 테두리 선택, 차콜 색상, 슬라이더 1" class="border-toolbar inner" role="img"><span class="layer-icon"></span> <span class="type-icon">Aa</span> <span class="color-ring"></span> <span class="width-track"></span> <span>1</span></div>
+</li>
+<li><strong>바깥쪽 테두리</strong><p>다시 탭해 큰 사각형을 선택하고 흰색으로 바꾼 뒤 너비를 <strong>9</strong>로 설정하세요.</p>
+<div aria-label="외부 테두리 선택, 흰색, 슬라이더 9" class="border-toolbar outer" role="img"><span class="layer-icon"></span> <span class="type-icon">Aa</span> <span class="color-ring"></span> <span class="width-track"></span> <span>9</span></div>
+</li>
+</ol>
+<img alt="얇은 목탄색 안쪽 테두리와 넓은 흰색 바깥쪽 테두리가 있는 잠자는 흰 고양이" decoding="async" height="1134" loading="lazy" src="/i/changelog/v9.0.0/charcoal-and-white.webp" width="800"/>
+</div>
+<details>
+<summary>테두리 버튼을 찾을 수 없나요?</summary>
+<p><strong>설정 → 두 번째 테두리를</strong> 켭니다. 한 테두리로 돌아가려면 내부 너비를 <strong>0</strong> 으로 설정하세요.</p>
+<p><a href="/ko/ios-updates.html#release-9-0-0">Simple Border 9.0</a> 의 메뉴에서 테두리를 선택합니다. 9.1 이상에서는 탭 한 번으로 테두리가 전환됩니다.</p>
+<p><strong>설정 → 지원 → 프레임 튜토리얼</strong> (9.1.1)에서 데모를 시청하세요.</p>
+</details>
+</section>
+<section aria-labelledby="larger-editor" class="section">
+<h2 id="larger-editor">iPad 또는 iPhone Duo 에서 더 큰 편집기 사용</h2>
+<p>사진, 형식, 테두리 색상 및 너비를 선택하려면 위와 동일한 단계를 따르세요. Simple Border 8.8.0에서는 iPad 와 iPhone Duo 에서 사진 및 편집 컨트롤을 가로 방향으로 나란히 표시할 수 있습니다. 기기를 회전하거나 Duo를 펼치거나 창 크기를 조정하면 레이아웃이 조정됩니다. 사용 가능한 공간이 변경되면 컨트롤이 이동할 수 있습니다. 저장하기 전에 사진 미리보기를 확인하세요.</p>
+<p><small><a data-umami-event="app-store-download" data-umami-event-location="howto-layout-release" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">App Store</a> 의 8.8.0 릴리스 노트에 설명된 레이아웃입니다.</small></p>
+</section>
+<section aria-labelledby="check-export" class="section">
+<h2 id="check-export">공유하기 전에 해상도, 메타데이터, HDR 확인하세요.</h2>
+<p>전체 구성을 유지하고 픽셀 크기를 유지하는 것은 무손실 파일을 생성하는 것과 다릅니다. 내보내기 형식과 품질 설정은 여전히 중요합니다. 동일한 스타일을 배치에 적용하기 전에 먼저 하나의 이미지를 저장하고 전체 크기로 검사하십시오.</p>
+<p>측정된 출력 크기 및 카메라 메타데이터 결과를 보려면 <a href="/ko/white-border-apps.html#methodology">6개 앱 사진 내보내기 테스트를</a> 참조하세요. 비교에서는 Sony ZV-E10 사진 한 장을 사용합니다. 모든 입력 또는 앱 버전에 대해 동일한 결과를 설정하지는 않습니다.</p>
+<p>iOS 및 macOS에서 Simple Border 호환되는 사진 및 비디오에서 HDR 보존을 지원합니다. HDR 내보내기를 위해 HDR 활성화한 상태로 유지하거나, HDR 알약을 탭하거나 SDR 설정에서 <strong>항상 SDR로 저장</strong> 활성화하세요. 디스플레이 및 보기 앱은 하이라이트가 나타나는 방식에 영향을 미칩니다. 하이라이트 및 카메라 세부 정보를 단계별로 확인하려면 <a href="/ko/hdr-exif-photo-border.html">HDR 및 EXIF 내보내기 가이드를</a> 따르세요.</p>
+</section>
+<section aria-labelledby="tips-borders" class="section">
+<h2 id="tips-borders">iPhone 에서 테두리를 더 보기 좋게 만드는 팁</h2>
+<ul>
+<li><strong>두께를 일정하게 유지하세요.</strong> 피드가 의도적으로 보이도록 시리즈 전반에 걸쳐 동일한 테두리 너비를 사용하십시오.</li>
+<li><strong>주제를 일치시키세요.</strong> 흰색 테두리는 클래식한 느낌을 줍니다. <a href="/ko/black-photo-border.html">검정색 또는 어두운 테두리는</a> 밤 이미지나 분위기 있는 이미지에 더 적합합니다. 색상 테두리는 브랜드 일관성에 좋습니다.</li>
+<li><strong>올바른 종횡비를 사용하세요.</strong> Instagram 피드의 경우 세로 4:5는 일반적으로 정사각형보다 화면 공간이 더 많습니다. 스토리와 릴은 9:16입니다.</li>
+<li><strong>화질을 보세요.</strong> 사진을 과도하게 압축하는 앱은 피하세요. 게시하기 전에 전체 크기로 결과를 확인하세요.</li>
+</ul>
+<p><small>Simple Border 는 높은 해상도를 유지하고 테두리를 픽셀로 추가하도록 제작되었으므로 사진작가, 마케팅 자산 및 인쇄에 특히 좋습니다.</small></p>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">관련 가이드</h2>
+<p>먼저 올바른 Instagram 크기를 선택하고 싶으십니까? <a href="/ko/instagram-photo-no-crop.html">Instagram 형식 가이드를</a> 읽어보세요. 하나의 게시물에 여러 장의 사진을 준비하시나요? <a href="/ko/instagram-carousel-iphone.html">Instagram 캐러셀 사진 가이드를</a> 사용하세요. 집중적인 작업 흐름을 위해서는 <a href="/ko/black-photo-border.html">검은색 테두리나 검은색 막대를 추가하는 방법을</a> 참조하세요. 앱을 선택하시나요? <a href="/ko/white-border-apps.html">6개의 흰색 테두리 앱과 측정된 내보내기를</a> 비교합니다.</p>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/ko/">Simple Border</a> · 모든 권리 보유.</div>
+<nav aria-label="보행인"><a href="/ko/#guides">가이드</a> <a href="/ko/ios-updates.html">변경 내역</a> <a href="mailto:support+simpleborder@sneawo.com">지원</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">개인정보 보호</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">약관</a></nav>
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

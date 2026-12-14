@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>iPhone और iPad के अपडेट – Simple Border</title>
+<meta content="Simple Border 9.1.1 में छोटे सुधार और बग फिक्स शामिल हैं। iPhone और iPad के लिए रिलीज़ नोट ब्राउज़ करें।" name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/hi/ios-updates.html" rel="canonical"/>
+<meta content="iPhone और iPad के अपडेट" property="og:title"/>
+<meta content="Simple Border 9.1.1 में छोटे सुधार और बग फिक्स शामिल हैं। iPhone और iPad के लिए रिलीज़ नोट ब्राउज़ करें।" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://simpleborder.app/hi/ios-updates.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .platform-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin: 0 0 8px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #111;
+        }
+
+        .platform-switch a {
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 9px 12px;
+        }
+
+        .platform-switch a[aria-current="page"] {
+            background: var(--accent);
+            color: #041a08;
+        }
+
+        .platform-switch a:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 2px;
+        }
+
+        .changelog {
+            list-style: none;
+            padding: 0;
+            margin: 24px 0 60px;
+            display: grid;
+            gap: 14px;
+        }
+
+        .entry {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .entry .container {
+            padding: 16px 18px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .entry p {
+            margin: 0;
+            color: var(--fg);
+        }
+
+        .entry ul {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--fg);
+        }
+
+        .entry li {
+            margin: 4px 0;
+        }
+
+        .changelog-video {
+            border-radius: 14px;
+            background: #000;
+            width: 300px;
+        }
+
+        .container.with-media {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .container.with-media .changelog-video {
+            grid-column: 1;
+            grid-row: auto;
+            justify-self: center;
+            margin-top: 8px;
+        }
+
+        @media (min-width: 720px) {
+            .container.with-media {
+                grid-template-columns: minmax(0, 1fr) auto;
+                align-items: start;
+            }
+
+            .container.with-media> :not(.changelog-video) {
+                grid-column: 1;
+            }
+
+            .container.with-media .changelog-video {
+                grid-column: 2;
+                grid-row: 1 / span 10;
+                align-self: start;
+                margin-left: 16px;
+                margin-top: 0;
+                justify-self: end;
+            }
+        }
+
+        .release-title {
+            margin: 0;
+            font-size: clamp(22px, 4vw, 28px);
+            line-height: 1.25;
+            letter-spacing: -.4px;
+        }
+
+        .double-border-story {
+            display: grid;
+            gap: 20px 28px;
+            align-items: start;
+        }
+
+        .double-border-story p + p,
+        .double-border-story ul {
+            margin-top: 12px;
+        }
+
+        .double-border-story figure {
+            width: min(100%, 280px);
+            margin: 0 auto;
+        }
+
+        .double-border-story img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .double-border-story figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        @media (min-width: 660px) {
+            .double-border-story {
+                grid-template-columns: minmax(0, 1fr) minmax(200px, 34%);
+            }
+        }
+
+        .release-screens {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+            align-items: end;
+            gap: 24px;
+            margin: 8px 0 0;
+        }
+
+        .release-screens figure {
+            min-width: 0;
+            margin: 0;
+        }
+
+        .release-screens .ipad-screen {
+            grid-column: 1 / -1;
+        }
+
+        .release-screens figcaption {
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .release-screens figcaption strong {
+            display: block;
+            color: var(--fg);
+        }
+
+        .screenshot-link {
+            display: block;
+            border-radius: 26px;
+        }
+
+        .screenshot-link:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 5px;
+        }
+
+        .device-shell {
+            position: relative;
+            display: block;
+            overflow: hidden;
+            padding: 7px;
+            border: 1px solid #656a72;
+            border-radius: 26px;
+            background: #111315;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, .2);
+        }
+
+        .device-shell img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 19px;
+        }
+
+        .device-duo-closed {
+            border-radius: 7px 29px 29px 7px;
+        }
+
+        .device-duo-closed img {
+            border-radius: 3px 22px 22px 3px;
+        }
+
+        .device-duo-closed::after {
+            content: "";
+            position: absolute;
+            top: 6.7%;
+            left: 90%;
+            width: 7.6%;
+            aspect-ratio: 1;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: #030404;
+        }
+
+        .device-duo-open::before,
+        .device-duo-open::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            width: 15px;
+            height: 3px;
+            transform: translateX(-50%);
+            border-radius: 2px;
+            background: #92969b;
+        }
+
+        .device-duo-open::before { top: 2px; }
+        .device-duo-open::after { bottom: 2px; }
+
+        .device-ipad {
+            padding: 10px;
+        }
+
+        .device-ipad img {
+            border-radius: 16px;
+        }
+
+        .device-ipad::before {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 50%;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #020304;
+        }
+
+        @media (max-width: 640px) {
+            .release-screens {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .release-screens .closed-screen {
+                width: min(100%, 260px);
+                margin-inline: auto;
+            }
+        }
+
+        .metadata {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+            color: var(--muted);
+        }
+
+        .metadata h4 {
+            margin: 0;
+            font-size: 16px;
+            color: var(--fg);
+        }
+
+        .metadata time {
+            font-size: 14px;
+        }
+
+        .versionline {
+            margin-top: 4px;
+            font-size: 14px;
+            color: var(--muted);
+            align-self: start;
+        }
+
+        .versionline .app {
+            color: var(--muted);
+        }
+
+        .versionline .version {
+            background: linear-gradient(90deg, #7ee787, #a8f0b2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 600;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<style>
+.store-badge .localized-store-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #6e6e72;
+    border-radius: 9px;
+    background: #080809;
+    color: #f5f5f7;
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 650;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<a class="promo-bar" href="/hi/ios-updates.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">9.0.0 में नए</span> <span class="promo-copy">iPhone और iPad पर डबल बॉर्डर के साथ फ़ोटो और वीडियो फ़्रेम करें।</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="होम पर जाएँ" href="/hi/"><img alt="Simple Border ऐप आइकन" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/hi/">Simple Border</a></div>
+</div>
+<nav aria-label="Simple Border डाउनलोड करें" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="changelog-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-changelog&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">App Store से डाउनलोड करें</span>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="changelog-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Google Play से डाउनलोड करें</span>
+</a>
+</nav>
+</header>
+<h1 class="page-title">iPhone और iPad के अपडेट</h1>
+<p class="subtitle">App Store पर Simple Border के लिए अपडेट।</p>
+<nav aria-label="iPhone या Android के लिए गाइड" class="platform-switch"><a aria-current="page" href="/hi/ios-updates.html">आईओएस</a> <a href="/hi/android-updates.html">एंड्रॉइड</a></nav>
+<ul aria-label="बदलाव का" class="changelog">
+<li class="entry">
+<article class="detail" id="release-9-1-1">
+<div class="container">
+<div class="versionline"><time datetime="2026-12-07">07.12.2026</time> • <span class="app">Simple Border</span> <span class="version">9.1.1</span></div>
+<p>Simple Border - No Crop का यह अपडेट छोटे सुधार और बग फिक्स लाता है।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article aria-labelledby="release-9-0-0-title" class="detail" id="release-9-0-0">
+<div class="container">
+<div class="versionline"><span class="app">Simple Border</span> <span class="version">9.0.0</span></div>
+<h2 class="release-title" id="release-9-0-0-title">फ़ोटो और वीडियो के लिए डबल बॉर्डर</h2>
+<div class="double-border-story">
+<div>
+<p>एक पतली आंतरिक रेखा एक पीली तस्वीर को सफेद फ्रेम में मिश्रित होने से रोक सकती है। संपादक में <strong>अंदरूनी बॉर्डर</strong> चुनें और इसे अपनी तस्वीर से रंग दें। फिर <strong>बाहरी बॉर्डर</strong> चुनें और इसे चौड़ा करें।</p>
+<p>प्रत्येक बॉर्डर की अपनी चौड़ाई और रंग होता है। नरम किनारे के लिए, आप किसी एक को धुंधला कर सकते हैं।</p>
+<ul>
+<li>मीडिया आयात और वीडियो निर्यात अधिक विश्वसनीय हैं।</li>
+<li>उस समस्या को ठीक किया गया जिसके कारण सहेजने के बाद कुछ HDR तस्वीरें काली दिखाई दे सकती थीं।</li>
+</ul>
+</div>
+<figure id="double-border-example">
+<img alt="एक पतली चारकोल लाइन और एक चौड़ी सफेद बाहरी सीमा से घिरी हुई एक सोती हुई सफेद बिल्ली" decoding="async" height="1134" src="/i/changelog/v9.0.0/charcoal-and-white.webp" width="800"/>
+<figcaption>चारकोल की आंतरिक सीमा सफेद फर को सफेद फ्रेम से अलग रखती है।</figcaption>
+</figure>
+</div>
+</div>
+</article>
+</li>
+<li class="entry">
+<article aria-labelledby="release-8-8-0-title" class="detail" id="release-8-8-0">
+<div class="container">
+<div class="versionline"><time datetime="2026-11-02">02.11.2026</time> • <span class="app">Simple Border</span> <span class="version">8.8.0</span></div>
+<h2 class="release-title" id="release-8-8-0-title">iPhone Duo और iPad पर संपादन के लिए अधिक जगह</h2>
+<p>संपादक आपके द्वारा उपयोग किए जा रहे स्थान के अनुरूप ढल जाता है, जिससे आपका फोटो पूर्वावलोकन बड़ा रहता है और नियंत्रण आसान पहुंच में रहता है।</p>
+<ul>
+<li><strong>iPhone Duo :</strong> बाहरी डिस्प्ले पर कॉम्पैक्ट एडिटर का उपयोग करें, फिर बड़े पूर्वावलोकन और अलग संपादन नियंत्रण के लिए डुओ खोलें।</li>
+<li><strong>iPad :</strong> लैंडस्केप में अपने पूर्वावलोकन और नियंत्रणों के साथ-साथ काम करें, या एक कॉम्पैक्ट पैनल के ऊपर पूर्ण-चौड़ाई वाले पूर्वावलोकन के लिए पोर्ट्रेट पर घुमाएँ।</li>
+<li>फ़ॉर्मेट, बॉर्डर और कैप्शन बदलते समय आसान फोटो पूर्वावलोकन।</li>
+<li>सीमित फ़ोटो एक्सेस के साथ अधिक विश्वसनीय बचत। यदि HDR निर्यात विफल हो जाता है, तो ऐप SDR में पुनः प्रयास करता है और आपको बताता है।</li>
+</ul>
+<div aria-label="iPhone Duo और iPad स्क्रीनशॉट" class="release-screens">
+<figure class="closed-screen">
+<a aria-label="बंद iPhone Duo संपादक का पूर्ण आकार का स्क्रीनशॉट देखें" class="screenshot-link" href="/i/changelog/v8.8.0/iphone-duo-closed.webp" rel="noopener" target="_blank">
+<span class="device-shell device-duo-closed">
+<img alt="बंद iPhone Duo पर Simple Border, एक सफेद बॉर्डर और कॉम्पैक्ट प्रारूप नियंत्रण के साथ एक तस्वीर दिखा रहा है" decoding="async" height="1048" loading="lazy" src="/i/changelog/v8.8.0/iphone-duo-closed.webp" width="720"/>
+</span>
+</a>
+<figcaption><strong>iPhone Duo · बाहरी डिस्प्ले पर बंद</strong> कॉम्पैक्ट नियंत्रण।</figcaption>
+</figure>
+<figure>
+<a aria-label="खुले iPhone Duo संपादक का पूर्ण आकार का स्क्रीनशॉट देखें" class="screenshot-link" href="/i/changelog/v8.8.0/iphone-duo-open.webp" rel="noopener" target="_blank">
+<span class="device-shell device-duo-open">
+<img alt="खुले iPhone Duo पर Simple Border, सुझाए गए बॉर्डर रंगों के बगल में एक बिल्ली की तस्वीर के साथ" decoding="async" height="1125" loading="lazy" src="/i/changelog/v8.8.0/iphone-duo-open.webp" width="1600"/>
+</span>
+</a>
+<figcaption><strong>iPhone Duo · रंग नियंत्रण के बगल में एक बड़ा पूर्वावलोकन खोलें</strong> ।</figcaption>
+</figure>
+<figure class="ipad-screen">
+<a aria-label="लैंडस्केप iPad संपादक का पूर्ण आकार का स्क्रीनशॉट देखें" class="screenshot-link" href="/i/changelog/v8.8.0/ipad-landscape.webp" rel="noopener" target="_blank">
+<span class="device-shell device-ipad">
+<img alt="लैंडस्केप में iPad पर Simple Border, बॉर्डर वाली बिल्ली की तस्वीर और उसके कैप्शन नियंत्रण को एक साथ दिखाया गया है" decoding="async" height="1199" loading="lazy" src="/i/changelog/v8.8.0/ipad-landscape.webp" width="1600"/>
+</span>
+</a>
+<figcaption><strong>iPad · लैंडस्केप</strong> संपादन नियंत्रणों के साथ अपने बॉर्डर और कैप्शन का पूर्वावलोकन करें।</figcaption>
+</figure>
+</div>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2026-10-08">08.10.2026</time> • <span class="app">Simple Border</span> <span class="version">8.7.2</span></div>
+<p>SDR और HDR में फोटो पूर्वावलोकन तेज होते हैं। HDR फ़ोटो का आकार बदलना तेज़ है और छवि और बॉर्डर की चमक को स्थिर रखता है। जब आप आकार बदलते हैं तो वीडियो पूर्वावलोकन चलाना अब रुक जाता है और जब तक आप Play पर टैप नहीं करते तब तक रुका रहता है।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2026-10-07">07.10.2026</time> • <span class="app">Simple Border</span> <span class="version">8.7.1</span></div>
+<p>Simple Border - No Crop का यह अपडेट SDR वीडियो एक्सपोर्ट और HDR फोटो पूर्वावलोकन को ठीक करता है। इसमें प्रदर्शन सुधार और बग फिक्स भी शामिल हैं।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail" id="release-8-7-0">
+<div class="container">
+<div class="versionline"><time datetime="2026-10-06">06.10.2026</time> • <span class="app">Simple Border</span> <span class="version">8.7.0</span></div>
+<p>iOS और macOS पर समर्थित फ़ोटो और वीडियो में बॉर्डर जोड़ते समय HDR में चमकदार आसमान और हाइलाइट्स रखें। Simple Border HDR हाइलाइट्स और पूर्ण रिज़ॉल्यूशन को सुरक्षित रखता है।</p>
+<p>SDR प्राथमिकता दें? संपादक में HDR गोली टैप करें या सक्षम करें<q>हमेशा SDR में सहेजें</q>सेटिंग्स में. HDR उपस्थिति डिस्प्ले और निर्यात को देखने के लिए उपयोग किए जाने वाले ऐप पर निर्भर करती है।</p>
+<p>निर्यात मोड चुनने और सहेजे गए फ़ोटो की जांच करने के लिए <a href="/hi/hdr-exif-ke-saath-photo-border.html">HDR और मेटाडेटा बॉर्डर गाइड का</a> पालन करें।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2026-08-29">29.08.2026</time> • <span class="app">Simple Border</span> <span class="version">8.5.0</span></div>
+<p>संपादक को खोले बिना फ़ोटो फ़्रेम करें। उदाहरण के लिए, कहें<q>Simple Border से मेरी नवीनतम फ़ोटो में फ़्रेम लगाओ</q>सिरी आपकी अंतिम बॉर्डर शैली लागू करता है और शेयर शीट खोलता है। आप अपनी नवीनतम या चयनित तस्वीरों को फ्रेम करने के लिए शॉर्टकट, ऑटोमेशन और एक्शन बटन का भी उपयोग कर सकते हैं।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2026-07-11">11.07.2026</time> • <span class="app">Simple Border</span> <span class="version">8.3.0</span></div>
+<p>अपने निर्यात पर अधिक नियंत्रण: एक निर्यात गुणवत्ता चुनें, हल्के या गहरे ऐप थीम के बीच स्विच करें, और अपने वॉटरमार्क की अस्पष्टता को समायोजित करें। अब जर्मन में भी उपलब्ध है, साथ ही छोटे सुधार और सुधार भी।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2026-07-02">02.07.2026</time> • <span class="app">Simple Border</span> <span class="version">8.2.0</span></div>
+<p>एक नया प्रायोगिक वॉटरमार्क जोड़ा गया - निर्यात करने से पहले फ़ोटो पर अपना स्वयं का वॉटरमार्क लगाएं। Simple Border अब पुर्तगाली (ब्राजील) में भी उपलब्ध है।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2026-06-06">06.06.2026</time> • <span class="app">Simple Border</span> <span class="version">8.1.0</span></div>
+<p>तेज़ और हल्का. पूर्वावलोकन तेज़ी से लोड होते हैं, मेमोरी का उपयोग कम होता है, और बड़े हिंडोले और फ़ोटो के बैच अधिक आसानी से संभालते हैं - साथ ही सदस्यता लेने के बाद एक साफ़ पुष्टिकरण स्क्रीन भी मिलती है।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container with-media">
+<div class="versionline"><time datetime="2026-05-27">27.05.2026</time> • <span class="app">Simple Border</span> <span class="version">8.0.0</span></div>
+<p>एक नरम धुंधला बॉर्डर जोड़ा गया - सिनेमाई लुक के लिए, अपने फोटो या वीडियो के चारों ओर के बॉर्डर को ठोस रंग के बजाय छवि के हल्के धुंधलेपन से भरें।</p>
+<video aria-label="Simple Border 8.0.0 क्रियान्वित" autoplay="" class="changelog-video" loop="" muted="" playsinline="" preload="metadata" src="/i/changelog/v8.0.0.mp4"></video>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2026-04-27">27.04.2026</time> • <span class="app">Simple Border</span> <span class="version">7.2.0</span></div>
+<p>यह संस्करण सदस्यता पृष्ठ को बदल देता है - अब आप अपनी योजना को बदल सकते हैं या अधिक आसानी से रद्द कर सकते हैं।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2026-04-16">16.04.2026</time> • <span class="app">Simple Border</span> <span class="version">7.1.0</span></div>
+<p>यह अद्यतन कुछ उपयोगी सुधार लाता है:</p>
+<ul>
+<li>आपको सही बॉर्डर चुनने में मदद करने के लिए पूरक रंग सुझाव।</li>
+<li>एक नया "एक और प्रयास करें" बटन ताकि आप सहेजने के बाद तुरंत और अधिक बना सकें।</li>
+</ul>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container with-media">
+<div class="versionline"><time datetime="2026-04-02">02.04.2026</time> • <span class="app">Simple Border</span> <span class="version">7.0.0</span></div>
+<p>यह संस्करण एक नया रंग पैनल प्रस्तुत करता है:</p>
+<ul>
+<li>आपकी छवि के आधार पर स्मार्ट सुझाए गए रंग।</li>
+<li>बेहतर कस्टम रंग नियंत्रण।</li>
+<li>एक बैच में प्रत्येक छवि के लिए एक अलग बॉर्डर रंग चुनें।</li>
+</ul>
+<video aria-label="Simple Border 7.0.0 क्रियान्वित" autoplay="" class="changelog-video" loop="" muted="" playsinline="" preload="metadata" src="/i/changelog/v7.0.0.mp4"></video>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2026-03-15">15.03.2026</time> • <span class="app">Simple Border</span> <span class="version">6.0.2</span></div>
+<p>स्पैनिश भाषा के लिए समर्थन जोड़ा गया।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2026-02-09">09.02.2026</time> • <span class="app">Simple Border</span> <span class="version">6.0.1</span></div>
+<p>कई छवियों का चयन करते समय कुछ मामलों में त्रुटि को ठीक किया गया।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2026-01-16">16.01.2026</time> • <span class="app">Simple Border</span> <span class="version">6.0.0</span></div>
+<p>यह अपडेट फोटो बॉर्डर पर कैप्शन और कैमरा विवरण के लिए समर्थन जोड़ता है।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2025-12-09">09.12.2025</time> • <span class="app">Simple Border</span> <span class="version">5.3.2</span></div>
+<p>इस अपडेट में छोटे सुधार शामिल हैं और यह बॉर्डर पर टेक्स्ट और स्मार्ट कलर पिकर जैसी नई सुविधाओं के लिए आधार तैयार करता है।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2025-11-25">25.11.2025</time> • <span class="app">Simple Border</span> <span class="version">5.3.1</span></div>
+<ul>
+<li>बग समाधान और सुधार.</li>
+<li>फीडबैक अनुरोधों में अब स्वचालित रूप से अधिक संदर्भ शामिल हैं, इसलिए हम तेजी से मदद कर सकते हैं।</li>
+</ul>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container with-media">
+<div class="versionline"><time datetime="2025-11-11">11.11.2025</time> • <span class="app">Simple Border</span> <span class="version">5.3.0</span></div>
+<p>यह संस्करण बग समाधान और सुधार लाता है:</p>
+<ul>
+<li>असंपादित रॉ छवियों की निश्चित लोडिंग।</li>
+<li>नया ऐप आइकन iOS 26 के लिए अनुकूलित है।</li>
+<li>तेज़ बचत के लिए शेयर बटन के बगल में एक सेव बटन जोड़ा गया।</li>
+</ul>
+<p>आप सेटिंग में किसी भी समय बटन दृश्यता प्रबंधित कर सकते हैं.</p>
+<video aria-label="Simple Border 5.3.0 क्रियान्वित" autoplay="" class="changelog-video" loop="" muted="" playsinline="" preload="metadata" src="/i/changelog/v5.3.0.mp4"></video>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2025-09-09">09.09.2025</time> • <span class="app">Simple Border</span> <span class="version">5.2.0</span></div>
+<p>यह संस्करण कई अनुरोधित सुधार लाता है:</p>
+<ul>
+<li>नए पक्षानुपात जोड़े गए: 5:7, 7:5, और "सम"।</li>
+<li>बग समाधान और प्रदर्शन में सुधार.</li>
+</ul>
+<p>यहां तक कि सभी तरफ बॉर्डर की मोटाई समान रहती है, जबकि अंतिम आकार/पहलू अनुपात स्वचालित रूप से समायोजित हो जाता है।</p>
+<p>अनुस्मारक: आप सेटिंग्स में किसी भी समय पहलू अनुपात को सक्षम/अक्षम और पुन: व्यवस्थित कर सकते हैं।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2025-08-05">05.08.2025</time> • <span class="app">Simple Border</span> <span class="version">5.1.5</span></div>
+<p>इस संस्करण में शामिल हैं:</p>
+<ul>
+<li>Instagram पर एकाधिक छवियाँ साझा करने का समाधान।</li>
+<li>शेयर एक्सटेंशन में मामूली अपडेट।</li>
+</ul>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2025-07-07">07.07.2025</time> • <span class="app">Simple Border</span> <span class="version">5.1.4</span></div>
+<p>इस संस्करण में शामिल हैं:</p>
+<ul>
+<li>नया ऐप आइकन.</li>
+<li>बग समाधान और सुधार.</li>
+</ul>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2025-06-02">02.06.2025</time> • <span class="app">Simple Border</span> <span class="version">5.1.3</span></div>
+<p>इस संस्करण में बग फिक्स और सुधार शामिल हैं।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2025-05-02">02.05.2025</time> • <span class="app">Simple Border</span> <span class="version">5.1.2</span></div>
+<p>बग समाधान और सुधार.</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2025-03-24">24.03.2025</time> • <span class="app">Simple Border</span> <span class="version">5.1.0</span></div>
+<ul>
+<li>बग समाधान और सुधार.</li>
+<li>हिन्दी स्थानीयकरण जोड़ा गया।</li>
+</ul>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2025-03-09">09.03.2025</time> • <span class="app">Simple Border</span> <span class="version">5.0.1</span></div>
+<p>छोटे बग फिक्स.</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2025-02-09">09.02.2025</time> • <span class="app">Simple Border</span> <span class="version">5.0.0</span></div>
+<p>नई सुविधा: वीडियो समर्थन! अब आप अपनी तस्वीरों की तरह ही अपने वीडियो में फ़्रेम जोड़ सकते हैं।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2025-01-23">23.01.2025</time> • <span class="app">Simple Border</span> <span class="version">4.0.3</span></div>
+<p>कंप्यूटर प्रोग्राम या प्रणाली में बग को दूर करना।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2024-12-17">17.12.2024</time> • <span class="app">Simple Border</span> <span class="version">4.0.2</span></div>
+<p>छोटे बग फिक्स.</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2024-12-03">03.12.2024</time> • <span class="app">Simple Border</span> <span class="version">4.0.1</span></div>
+<p>छवि के नीचे कभी-कभार पड़ने वाली ग्रे लाइन को ठीक किया गया।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2024-11-26">26.11.2024</time> • <span class="app">Simple Border</span> <span class="version">4.0.0</span></div>
+<p>शेयर एक्सटेंशन का परिचय - अब, आप आसानी से Simple Border में फ्रेम करने के लिए अपनी गैलरी या पसंदीदा ऐप्स से फ़ोटो साझा कर सकते हैं!</p>
+<ul>
+<li>छोटी छवियों के लिए बग समाधान.</li>
+</ul>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2024-11-18">18.11.2024</time> • <span class="app">Simple Border</span> <span class="version">3.2.2</span></div>
+<p>छोटे बग फिक्स.</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2024-11-08">08.11.2024</time> • <span class="app">Simple Border</span> <span class="version">3.2.1</span></div>
+<p>छोटे बग फिक्स.</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2024-09-16">16.09.2024</time> • <span class="app">Simple Border</span> <span class="version">3.2.0</span></div>
+<p>छवि के पहलू अनुपात को संरक्षित करने के लिए मूल प्रारूप जोड़ा गया।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2024-08-20">20.08.2024</time> • <span class="app">Simple Border</span> <span class="version">3.1.0</span></div>
+<ul>
+<li>फ़्रेंच अनुवाद.</li>
+<li>छोटे बग फिक्स.</li>
+</ul>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2024-07-21">21.07.2024</time> • <span class="app">Simple Border</span> <span class="version">3.0.1</span></div>
+<p>मामूली बग फिक्स.</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2024-07-21">21.07.2024</time> • <span class="app">Simple Border</span> <span class="version">3.0.0</span></div>
+<ul>
+<li>विभिन्न सामाजिक नेटवर्क और पेपर के लिए सबसे अधिक उपयोग किए जाने वाले प्रारूप जोड़े गए।</li>
+<li>छोटे बग फिक्स.</li>
+</ul>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2024-07-03">03.07.2024</time> • <span class="app">Simple Border</span> <span class="version">2.11.0</span></div>
+<p>छोटे सुधार और बग फिक्स।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2024-06-27">27.06.2024</time> • <span class="app">Simple Border</span> <span class="version">2.10.0</span></div>
+<p>छोटे सुधार और बग फिक्स।</p>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2024-06-12">12.06.2024</time> • <span class="app">Simple Border</span> <span class="version">2.9.0</span></div>
+<ul>
+<li>छोटे सुधार और बग फिक्स।</li>
+<li>बिल्लियों के साथ सब कुछ बेहतर है.</li>
+</ul>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2024-05-31">31.05.2024</time> • <span class="app">Simple Border</span> <span class="version">2.8.0</span></div>
+<ul>
+<li>हैप्टिक राय।</li>
+<li>छोटे सुधार और बग फिक्स।</li>
+</ul>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2024-05-19">19.05.2024</time> • <span class="app">Simple Border</span> <span class="version">2.7.0</span></div>
+<ul>
+<li>निर्यात पर बेहतर छवि गुणवत्ता।</li>
+<li>चयनित सीमा चौड़ाई को एक संख्या के रूप में दिखाता है।</li>
+</ul>
+</div>
+</article>
+</li>
+<li class="entry">
+<article class="detail">
+<div class="container">
+<div class="versionline"><time datetime="2024-05-15">15.05.2024</time> • <span class="app">Simple Border</span> <span class="version">2.6.0</span></div>
+<p>इंटरफ़ेस सुधार और बग फिक्स।</p>
+</div>
+</article>
+</li>
+</ul>
+<footer>
+<div>© <span id="year"></span> <a href="/hi/">Simple Border</a> · सर्वाधिकार सुरक्षित.</div>
+<nav aria-label="फ़ुटबाल"><a href="/hi/#guides">मार्गदर्शिकाएँ</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">गोपनीयता</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">शर्तों का</a> <a href="mailto:support+simpleborder@sneawo.com">समर्थन करती हैं</a></nav>
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

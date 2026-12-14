@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Cómo añadir bordes a las fotos en Android – Simple Border</title>
+<meta content="Agregue bordes simples o dobles a fotos de Android sin recortar. Siga capturas de pantalla reales, establezca el ancho y el color de cada borde y guarde o comparta su foto." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/es/anadir-bordes-fotos-android.html" rel="canonical"/>
+<meta content="Cómo añadir bordes a las fotos en Android" property="og:title"/>
+<meta content="Sigue paso a paso el editor de Android, incluyendo bordes dobles con anchos y colores separados. Incluye capturas de pantalla reales y ayuda para encontrar exportaciones guardadas." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-11-16" property="article:published_time"/>
+<meta content="2026-12-07" property="article:modified_time"/>
+<meta content="https://simpleborder.app/es/anadir-bordes-fotos-android.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .intro .quick-answer {
+            padding: 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(126, 231, 135, .07);
+            color: var(--fg);
+        }
+
+        .intro a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .faq {
+            margin-top: 24px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+
+        .platform-switch {
+            display: inline-flex;
+            gap: 4px;
+            margin: 16px 0 4px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #111;
+        }
+        .platform-switch a {
+            padding: 9px 14px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .platform-switch a[aria-current="page"] {
+            background: var(--accent);
+            color: #041a08;
+        }
+        .platform-switch a:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+        }
+
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        [id] { scroll-margin-top: 24px; }
+        .intro { max-width: 74ch; }
+        .updated { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+        .guide-nav { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 24px 0 32px; }
+        .guide-nav a { text-decoration: underline; text-underline-offset: 4px; }
+        .walkthrough { margin: 40px 0; }
+        .step-row { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: center; padding: 36px 0; border-top: 1px solid var(--border); }
+        .step-copy { max-width: 52ch; }
+        .step-copy h2 { font-size: 24px; line-height: 1.3; margin: 0 0 18px; }
+        .step-copy h3 { font-size: 19px; margin: 30px 0 8px; }
+        .step-copy p { margin: 0 0 16px; }
+        .step-copy a, .save-section a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .step-copy ol { padding-left: 22px; margin: 20px 0; }
+        .step-copy li { margin: 12px 0; }
+        .step-copy dl { margin: 24px 0; }
+        .step-copy dt { font-weight: 700; margin-top: 14px; }
+        .step-copy dd { color: var(--muted); margin: 2px 0 0; }
+        .screen-figure { margin: 0; width: 100%; }
+        .screen-link { display: block; width: min(100%, 360px); margin: 0 auto; padding: 5px; border: 1px solid #58585e; border-radius: 30px; background: #252528; }
+        .screen-link img { display: block; width: 100%; height: auto; border-radius: 24px; }
+        .screen-figure figcaption { max-width: 360px; margin: 14px auto 0; color: var(--muted); font-size: 14px; text-align: center; }
+        .screen-figure figcaption a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .save-section { max-width: 72ch; padding: 28px 0; border-top: 1px solid var(--border); }
+        .save-section h2 { font-size: 24px; margin: 0 0 12px; }
+        .faq-item + .faq-item { margin-top: 28px; }
+        .faq-item p { max-width: 78ch; }
+        .faq-item .release-link { margin-top: 10px; }
+        .section { padding: 24px; }
+        @media (max-width: 760px) {
+            .step-row { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
+            .step-copy { max-width: none; }
+            .screen-figure { max-width: 380px; margin: 0 auto; }
+        }
+        @media (max-width: 400px) {
+            .wrap { padding: 18px; }
+            .section { padding: 18px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .store-badge { transition: none; } }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Cómo agregar bordes a fotos en Android sin recortar",
+    "description": "Elija una foto, establezca la forma, el ancho y el color del borde, luego guárdela o compártala con Simple Border en Android.",
+    "url": "https://simpleborder.app/es/anadir-bordes-fotos-android.html",
+    "datePublished": "2026-11-16",
+    "dateModified": "2026-12-07",
+    "image": "https://simpleborder.app/i/how-to/android-border-editor.webp",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "Teléfono Android con Simple Border"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "Elige tu foto",
+        "text": "Instale Simple Border desde Google Play y ábralo. Toca Elegir medio y luego selecciona tu foto en el selector del sistema Android.",
+        "url": "https://simpleborder.app/es/anadir-bordes-fotos-android.html#choose-photo"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Elige la forma del marco",
+        "text": "Seleccione 1:1 para un cuadrado, 4:5 para un lienzo de retrato u Original para mantener la relación de aspecto de la foto. Elija Incluso cuando desee el mismo grosor de borde en todos los lados.",
+        "url": "https://simpleborder.app/es/anadir-bordes-fotos-android.html#choose-format"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Ajustar el ancho del borde",
+        "text": "Si el botón de cuadrados anidados está visible, seleccione primero Borde exterior; el cuadrado más grande se resalta cuando se selecciona. Mueva el control deslizante debajo de los mosaicos de formato para estrechar o ampliar el borde exterior. Mire la vista previa mientras la ajusta.",
+        "url": "https://simpleborder.app/es/anadir-bordes-fotos-android.html#border-width"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Elige un color de borde",
+        "text": "Toque el control de color redondo al lado del control deslizante. Elija blanco, negro, un color sugerido o un color personalizado y luego cierre el panel.",
+        "url": "https://simpleborder.app/es/anadir-bordes-fotos-android.html#border-color"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Guarda o comparte tu foto",
+        "text": "Toque Guardar, el ícono de flecha hacia abajo en la parte inferior derecha, y espere a que se complete el guardado. Utilice Compartir para enviar una copia con bordes a otra aplicación.",
+        "url": "https://simpleborder.app/es/anadir-bordes-fotos-android.html#save-photo"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Por qué no puedo ver el segundo borde en Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "El borde interior comienza en el ancho 0, por lo que es invisible hasta que aumenta su ancho. Seleccione Borde interior con el botón de cuadrados anidados, aumente el ancho por encima de 0 y elija un color diferente del marco exterior. Si falta el botón, abra Configuración con el ícono de ajustes y active Segundo borde. Los bordes dobles requieren Simple Border 3.0.0 o posterior en Android."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo vuelvo a una frontera única?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Seleccione Borde interior y mueva su ancho a 0. También puede desactivar Segundo borde en Configuración para usar solo el marco exterior. Ajuste el ancho exterior y el color como de costumbre."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Dónde están mis fotos y vídeos guardados en Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En Simple Border 2.1.0, las nuevas fotos y videos se guardan juntos en Pictures/Simple Border en Android 11 y versiones posteriores. En Android 10, busque en DCIM/Simple Border. Busque la carpeta en su galería o administrador de archivos. Las exportaciones anteriores permanecen en sus ubicaciones anteriores."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuál es la diferencia entre Guardar y Compartir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Guardar crea una copia en la biblioteca multimedia de su dispositivo. Share prepara una copia temporal con bordes para otra aplicación; Abrir el menú para compartir tampoco guarda una copia de la galería. Elija Guardar si desea conservar el archivo exportado en su dispositivo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Por qué no puedo ver el botón Guardar o Compartir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Abra Configuración usando el ícono de ajustes y marque Mostrar botón Guardar y Mostrar botón Compartir. Puedes ocultar cualquiera de las acciones, pero al menos una permanece visible."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Simple Border",
+        "item": "https://simpleborder.app/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guía de bordes de fotos de Android",
+        "item": "https://simpleborder.app/es/anadir-bordes-fotos-android.html"
+      }
+    ]
+  }
+]
+</script>
+<style>
+.store-badge .localized-store-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #6e6e72;
+    border-radius: 9px;
+    background: #080809;
+    color: #f5f5f7;
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 650;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Ir al inicio" href="/es/"><img alt="Icono de la aplicación Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/es/">Simple Border</a></div>
+</div>
+<nav aria-label="Descargar Simple Border para Android" class="store-links header-store">
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Descargar en Google Play</span>
+</a>
+</nav>
+</header>
+<main>
+<nav aria-label="Guía para iPhone o Android" class="platform-switch"><a href="/es/anadir-bordes-fotos-iphone.html">iPhone iPad</a> <a aria-current="page" href="/es/anadir-bordes-fotos-android.html">iPadAndroid</a></nav>
+<h1 class="page-title">Cómo añadir bordes a las fotos en Android</h1>
+<p class="subtitle">Un marco blanco, un borde negro o un color de tu foto. Conserva toda la composición.</p>
+<p class="updated">Actualizado <time datetime="2026-12-07">el 7 de diciembre de 2026</time></p>
+<section aria-label="respuesta rapida" class="intro">
+<p class="quick-answer">Abra una foto en Simple Border, elija la forma del marco y luego ajuste el ancho y el color del borde. Toque <strong>Guardar</strong> para guardar una copia en su dispositivo Android o <strong>Compartir</strong> para enviarla a otra aplicación. El borde agrega espacio alrededor de tu foto sin recortarla.</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-intro" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Descargar en Google Play</span>
+</a></div>
+</section>
+<nav aria-label="En esta página" class="guide-nav"><a href="#choose-photo">Elija una foto y formato</a> <a href="#border-width">Establezca ancho y color</a> <a href="#double-borders">Agregue un borde doble</a> <a href="#save-photo">Guarde o comparta</a> <a href="#android-saved-exports">Encuentre archivos guardados</a></nav>
+<div class="walkthrough">
+<section aria-labelledby="choose-photo" class="step-row">
+<div class="step-copy">
+<h2 id="choose-photo">1. Elige tu foto</h2><p><small>Capturas reales de la app. Algunos rótulos aparecen en inglés.</small></p>
+<p>Instale <a data-umami-event="google-play-download" data-umami-event-location="android-guide-steps" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">Simple Border desde Google Play</a> y ábralo. Toca <strong>Elegir contenido</strong> y luego selecciona tu foto en el selector del sistema Android.</p>
+<h3 id="choose-format">2. Elige la forma del marco.</h3>
+<p>Utilice los mosaicos de formato debajo de la vista previa. La foto cabe dentro del nuevo lienzo; el espacio extra se convierte en el borde.</p>
+<dl>
+<dt>1:1 o 4:5</dt><dd>Un lienzo cuadrado o retrato, respectivamente. La captura de pantalla muestra 4:5.</dd>
+<dt>Original</dt><dd>Mantenga la relación de aspecto de la foto mientras agrega el marco.</dd>
+<dt>Incluso</dt><dd>Utilice el mismo grosor de borde en todos los lados. La relación de aspecto final puede cambiar.</dd>
+</dl>
+<p>Puede desplazarse por la fila de formato para ver más opciones. Utilice la vista previa para comprobar la composición completa antes de continuar.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="Abra una captura de pantalla más grande: Editor de Android Simple Border con una foto costera, un borde blanco, 4:5 seleccionado y el control deslizante de ancho establecido en 8" class="screen-link" href="/i/how-to/android-border-editor.webp" rel="noopener" target="_blank">
+<img alt="Editor de Android Simple Border con una foto costera, un borde blanco, 4:5 seleccionado y el control deslizante de ancho establecido en 8" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-border-editor.webp" width="720"/>
+</a>
+<figcaption>Editor de Android con formato 4:5 seleccionado y borde blanco. <a href="/i/how-to/android-border-editor.webp" rel="noopener" target="_blank">Ver captura de pantalla más grande</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="border-width" class="step-row">
+<div class="step-copy">
+<h2 id="border-width">3. Ajusta el ancho del borde.</h2>
+<p>Si el botón de cuadrados anidados está visible, seleccione primero <strong>Borde exterior</strong>; el cuadrado más grande se resalta cuando se selecciona. Mueva el control deslizante debajo de los mosaicos de formato para estrechar o ampliar el borde exterior. Mire la vista previa mientras la ajusta.</p>
+<p>Una forma fija, como 1:1 o 4:5, puede dejar más espacio en dos lados cuando la foto tiene una forma diferente. Elija <strong>Uniforme</strong> si el mismo espesor en los cuatro lados importa más que la proporción final.</p>
+<h3 id="border-color">4. Elige un color de borde</h3>
+<p>Toque el control de color redondo al lado del control deslizante. Elija blanco, negro, un color sugerido o use el selector de color para obtener un tono personalizado.</p>
+<p>Cierra el panel cuando estés satisfecho con el resultado. Para utilizar dos colores, siga el <a href="#double-borders">siguiente ejemplo de doble borde</a>. Para marcos o barras oscuros, consulte la <a href="/es/anadir-bordes-negros-fotos.html">guía de bordes negros</a>.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="Abra una captura de pantalla más grande: panel de color del borde de Android con una foto de un gato, un marco gris cálido, colores guardados y muestras sugeridas" class="screen-link" href="/i/how-to/android-border-color-picker.webp" rel="noopener" target="_blank">
+<img alt="Panel de color de borde de Android con una foto de un gato, un marco gris cálido, colores guardados y muestras sugeridas" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-border-color-picker.webp" width="720"/>
+</a>
+<figcaption>Elija un color sugerido o cree el suyo propio en el panel de colores de Android. <a href="/i/how-to/android-border-color-picker.webp" rel="noopener" target="_blank">Ver captura de pantalla más grande</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="save-photo" class="save-section">
+<h2 id="save-photo">5. Guarda o comparte tu foto</h2>
+<p>Toque <strong>Guardar</strong>, el ícono de flecha hacia abajo en la parte inferior derecha, y espere a que <strong>se complete Guardar</strong>. Abra el archivo guardado en su galería y verifíquelo antes de publicarlo.</p>
+<p>Utilice <strong>Compartir</strong>, el ícono de puntos conectados al lado de Guardar, para enviar una copia con bordes a otra aplicación. Si también desea una copia de la galería, use Guardar. <a href="#android-saved-exports">Busque la carpeta de exportación a continuación</a>.</p>
+<p>Mantener la composición completa no significa que el archivo no tenga pérdidas. Las exportaciones de fotografías de Android son JPEG; Inspeccione la imagen guardada en tamaño completo si los detalles son importantes.</p>
+</section>
+</div>
+<section aria-labelledby="double-border-title" class="step-row" id="double-borders">
+<div class="step-copy">
+<h2 id="double-border-title">Añade un borde doble con dos colores.</h2>
+<p>En Simple Border 3.0.0 y versiones posteriores en Android, los bordes interior y exterior tienen configuraciones de ancho y color independientes. Una delgada línea interior oscura puede separar una foto pálida de un marco blanco más ancho.</p>
+<p>El botón de cuadrados anidados al lado del control de color cambia entre <strong>Borde interior</strong> y <strong>Borde exterior</strong>. El cuadrado resaltado muestra cuál cambiará el control deslizante y el control de color.</p>
+<p>Para hacer el marco blanco y carbón que se muestra aquí:</p>
+<ol>
+<li>Elija <strong>Uniforme</strong> en la fila de formato.</li>
+<li>Toque el botón de cuadrados anidados para seleccionar <strong>Borde interior</strong>. Establece su ancho en <strong>2</strong> y usa el control de color redondo para elegir un gris oscuro.</li>
+<li>Toque el botón nuevamente para seleccionar <strong>Borde exterior</strong>. Establece su ancho en <strong>9</strong> y elige blanco.</li>
+<li>Verifique la vista previa, luego toque <strong>Guardar</strong> para conservar la foto con borde.</li>
+</ol>
+<p>Puedes ajustar cualquiera de los bordes de forma independiente o elegir <strong>Blur</strong> en su panel de estilo. Los mismos controles de dos bordes están disponibles para los vídeos. Consulte las <a href="/es/novedades-android.html#release-3-0-0">notas de la versión de Android 3.0.0</a>.</p>
+<p>¿Solo ves un fotograma? <a href="#missing-inner-border">Verifique el ancho interior y la configuración del segundo borde</a>.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="Abra una captura de pantalla más grande: editor de Android con un gato blanco dormido, un borde interior fino color carbón y un borde exterior blanco ancho" class="screen-link" href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">
+<img alt="Editor de Android que muestra un gato blanco dormido con un borde interior color carbón y un borde exterior blanco, incluso seleccionado y el ancho exterior establecido en 9" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-double-border-editor.webp" width="720"/>
+</a>
+<figcaption>Android 3.0.0: uniforme, ancho interior 2 en color carbón, ancho exterior 9 en blanco. Se selecciona el borde exterior. <a href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">Ver captura de pantalla más grande</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="export-help" class="section faq">
+<h2 id="export-help">Configuración de bordes y exportaciones guardadas</h2>
+<div class="faq-item">
+<h3 id="missing-inner-border">¿Por qué no puedo ver el segundo borde en Android?</h3>
+<p>El borde interior comienza en el ancho 0, por lo que es invisible hasta que aumenta su ancho. Seleccione Borde interior con el botón de cuadrados anidados, aumente el ancho por encima de 0 y elija un color diferente del marco exterior. Si falta el botón, abra Configuración con el ícono de ajustes y active Segundo borde. Los bordes dobles requieren Simple Border 3.0.0 o posterior en Android.</p>
+</div>
+<div class="faq-item">
+<h3 id="single-border">¿Cómo vuelvo a una frontera única?</h3>
+<p>Seleccione Borde interior y mueva su ancho a 0. También puede desactivar Segundo borde en Configuración para usar solo el marco exterior. Ajuste el ancho exterior y el color como de costumbre.</p>
+</div>
+<div class="faq-item">
+<h3 id="android-saved-exports">¿Dónde están mis fotos y vídeos guardados en Android?</h3>
+<p>En Simple Border 2.1.0, las nuevas fotos y videos se guardan juntos en Pictures/Simple Border en Android 11 y versiones posteriores. En Android 10, busque en DCIM/Simple Border. Busque la carpeta en su galería o administrador de archivos. Las exportaciones anteriores permanecen en sus ubicaciones anteriores.</p>
+<p class="release-link"><a href="/es/novedades-android.html#release-2-1-0">Qué cambió en Android 2.1.0</a>.</p>
+</div>
+<div class="faq-item">
+<h3 id="save-or-share">¿Cuál es la diferencia entre Guardar y Compartir?</h3>
+<p>Guardar crea una copia en la biblioteca multimedia de su dispositivo. Share prepara una copia temporal con bordes para otra aplicación; Abrir el menú para compartir tampoco guarda una copia de la galería. Elija Guardar si desea conservar el archivo exportado en su dispositivo.</p>
+</div>
+<div class="faq-item">
+<h3 id="missing-save">¿Por qué no puedo ver el botón Guardar o Compartir?</h3>
+<p>Abra Configuración usando el ícono de ajustes y marque Mostrar botón Guardar y Mostrar botón Compartir. Puedes ocultar cualquiera de las acciones, pero al menos una permanece visible.</p>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Elige un estilo para tu próxima foto</h2>
+<p>Para un flujo de trabajo enfocado en marcos oscuros, lea <a href="/es/anadir-bordes-negros-fotos.html">cómo agregar bordes negros o barras negras</a>. Para elegir un lienzo para una publicación, consulta la <a href="/es/imagenes-para-instagram-sin-recortar.html">guía de formato Instagram</a>.</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-bottom" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Descargar en Google Play</span>
+</a></div>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/es/">Simple Border</a> · Todos los derechos reservados.</div>
+<nav aria-label="Pie de página"><a href="/es/#guides">Guías</a> <a href="/es/novedades-android.html">Registro de cambios</a> <a href="mailto:support+simpleborder@sneawo.com">Soporte</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Privacidad</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Términos</a></nav>
+</footer>
+</div>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

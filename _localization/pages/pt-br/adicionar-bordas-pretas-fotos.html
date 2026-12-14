@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Como adicionar uma borda preta ou faixas pretas a uma foto – Simple Border</title>
+<meta content="Adicione uma moldura preta nos quatro lados ou barras pretas acima e abaixo da foto. Veja as exportações e as configurações exatas para iPhone e Android." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/pt-br/adicionar-bordas-pretas-fotos.html" rel="canonical"/>
+<meta content="Como adicionar uma borda preta ou faixas pretas a uma foto" property="og:title"/>
+<meta content="Adicione uma moldura preta em todos os lados ou barras pretas acima, abaixo ou ao lado de uma foto. Veja exemplos e siga as etapas de não corte no iPhone ou Android." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://simpleborder.app/pt-br/adicionar-bordas-pretas-fotos.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/how-to/black-bars-example.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            background: linear-gradient(90deg, rgba(126, 231, 135, .12), rgba(11, 11, 12, .75));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, .2), rgba(11, 11, 12, .7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy,
+        .subtitle {
+            color: var(--muted);
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store {
+            margin-top: 18px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(30px, 6vw, 48px);
+            line-height: 1.12;
+            letter-spacing: -.5px;
+        }
+
+        .subtitle {
+            margin: 0 0 22px;
+            font-size: 17px;
+        }
+
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 22px;
+        }
+
+        .section h3 {
+            margin: 20px 0 8px;
+            font-size: 18px;
+        }
+
+        .section p {
+            margin: 0 0 12px;
+        }
+
+        .section ol,
+        .section ul {
+            margin: 0 0 12px 20px;
+            padding: 0;
+        }
+
+        .section li {
+            margin: 8px 0;
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .guide-image {
+            display: block;
+            width: min(100%, 340px);
+            height: auto;
+            max-height: 620px;
+            margin: 18px auto;
+            object-fit: cover;
+            object-position: top;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .comparison-grid figure {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .comparison-grid img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .comparison-grid figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+        }
+
+        .comparison-grid strong {
+            display: block;
+            color: var(--fg);
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-item h3,
+        .faq-item p {
+            margin: 0 0 6px;
+        }
+
+        .bottom-cta {
+            text-align: center;
+        }
+
+        .bottom-cta .store-links {
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 40px 0 16px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .wrap {
+                padding: 20px;
+            }
+
+            .comparison-grid {
+                gap: 10px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Como adicionar uma borda preta ou barras pretas a uma foto",
+  "description": "Instruções passo a passo para adicionar uma borda preta, moldura preta ou barras pretas a uma foto sem cortar.",
+  "dateModified": "2026-11-29",
+  "image": "https://simpleborder.app/i/how-to/black-border-color-picker.jpg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "Telefone iPhone ou Android"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Abra uma foto",
+      "text": "Abra Simple Border e escolha a foto que deseja enquadrar."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Escolha uma proporção",
+      "text": "Selecione Original para uma moldura em todos os lados ou escolha quadrada, 4:5 ou 9:16 para criar barras pretas que se ajustem a um formato específico."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Selecione preto",
+      "text": "Abra o seletor de cores e selecione preto como cor da borda."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Ajustar a borda",
+      "text": "Aumente o tamanho do quadro para criar uma borda em todos os lados. Defina o tamanho do quadro como 0 quando desejar apenas barras pretas no espaço não utilizado criado pela proporção selecionada."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Exportar a foto",
+      "text": "Salve ou compartilhe a imagem completa. Simple Border adiciona a borda como pixels sem cortar a composição original."
+    }
+  ],
+  "inLanguage": "pt-BR"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Como adiciono uma borda preta a uma foto no iPhone ou Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Abra a foto em Simple Border, escolha uma proporção, selecione preto no seletor de cores, ajuste a largura da borda e exporte a imagem."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como adiciono barras pretas sem cortar a foto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Escolha a proporção de aspecto de saída necessária, defina a cor da borda como preto e defina o tamanho do quadro como 0. Simple Border preenche apenas o espaço não utilizado com barras pretas em vez de ampliar ou cortar a foto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Adicionar uma moldura preta reduz a qualidade da imagem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border adiciona pixels ao redor da foto em vez de cortar sua composição. Manter as dimensões em pixels não garante um arquivo sem perdas: o formato de exportação e as configurações de qualidade ainda afetam a imagem salva. Compare as dimensões medidas e os metadados em nosso teste de exportação de fotos e, em seguida, inspecione uma imagem salva em tamanho real antes de exportar um lote."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso adicionar bordas pretas aos vídeos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. A mesma cor de borda, proporção e fluxo de trabalho de exportação funcionam com vídeos suportados."
+      }
+    }
+  ],
+  "inLanguage": "pt-BR"
+}
+</script>
+<style>
+.store-badge .localized-store-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #6e6e72;
+    border-radius: 9px;
+    background: #080809;
+    color: #f5f5f7;
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 650;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<a class="promo-bar" href="/pt-br/novidades-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Novidade na versão 9.0.0</span> <span class="promo-copy">Enquadre fotos e vídeos com borda dupla no iPhone e iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Ir para o início" href="/pt-br/"><img alt="Ícone do aplicativo Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/pt-br/">Simple Border</a></div>
+</div>
+<nav aria-label="Baixar Simple Border" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Baixar na App Store</span>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Baixar no Google Play</span>
+</a>
+</nav>
+</header>
+<main>
+<h1 class="page-title">Como adicionar uma borda preta ou faixas pretas a uma foto</h1>
+<p class="subtitle" id="quick-answer-title">No iPhone ou Android, abra sua foto no Simple Border e escolha preto no seletor de cores. Aumente o tamanho da moldura para adicionar preto nos quatro lados. Para adicionar barras acima e abaixo de uma foto de paisagem, escolha uma tela quadrada e defina o tamanho da moldura como 0.</p>
+<section aria-label="Duas configurações de borda preta na mesma foto" id="border-vs-bars">
+<div class="comparison-grid">
+<figure>
+<img alt="Uma foto costeira em uma tela quadrada com espaço preto nos quatro lados" height="1280" src="/i/how-to/black-frame-example.jpg" width="1280"/>
+<figcaption><strong>Moldura preta nos quatro lados</strong> Escolha Quadrado e aumente o tamanho da moldura até que o preto apareça também à esquerda e à direita.</figcaption>
+</figure>
+<figure>
+<img alt="A mesma costa se estende pelas bordas esquerda e direita, com barras pretas acima e abaixo" height="1280" src="/i/how-to/black-bars-example.jpg" width="1280"/>
+<figcaption><strong>Barras pretas acima e abaixo</strong> Escolha Quadrado e deixe o tamanho do quadro em 0. A largura total da foto preenche a tela.</figcaption>
+</figure>
+</div>
+<p id="choose-black-border">Para manter o formato original da foto, escolha <strong>Original</strong> e aumente o tamanho da moldura. Para barras ao lado de um retrato, escolha uma tela mais larga e deixe o tamanho em <strong>0</strong>. Se a tela e a foto tiverem o mesmo formato, não há espaço para barras.</p>
+<div aria-label="Obtenha Simple Border" class="store-links intro-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-intro" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Baixar na App Store</span>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-intro" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Baixar no Google Play</span>
+</a>
+</div>
+</section>
+<section aria-labelledby="black-border-steps" class="section">
+<h2 id="black-border-steps">Adicione uma borda preta com Simple Border</h2>
+<ol>
+<li><strong>Abra uma foto.</strong> Inicie Simple Border e escolha a foto ou vídeo que deseja enquadrar.</li>
+<li><strong>Escolha uma proporção.</strong> Use Original para uma moldura em todos os lados ou selecione quadrado, 4:5 ou 9:16 quando a foto precisar caber em um formato específico.</li>
+<li><strong>Selecione preto.</strong> Abra o seletor de cores e escolha preto para a borda sólida.</li>
+<li><strong>Defina o tamanho do quadro.</strong> Aumente para obter uma borda preta em todos os lados. Defina-o como <strong>0</strong> quando desejar apenas barras pretas no espaço não utilizado criado pela proporção selecionada.</li>
+<li><strong>Exportar.</strong> Salve a imagem finalizada ou compartilhe-a diretamente. O aplicativo adiciona a borda como pixels em vez de cortar a foto original.</li>
+</ol>
+<p>Usando Android? Siga o <a href="/pt-br/adicionar-bordas-fotos-android.html">guia de bordas de fotos do Android</a>, incluindo <a href="/pt-br/adicionar-bordas-fotos-android.html#android-saved-exports">onde encontrar fotos e vídeos salvos</a>.</p>
+<img alt="Selecionar preto na Simple Border ao visualizar barras pretas ao redor de uma foto de paisagem" class="guide-image" height="1280" loading="lazy" src="/i/how-to/black-border-color-picker.jpg" width="591"/>
+</section>
+<section aria-labelledby="aspect-ratio" class="section">
+<h2 id="aspect-ratio">Escolha o formato certo</h2>
+<ul>
+<li><strong>Original:</strong> adiciona uma moldura preta uniforme sem alterar o formato da foto.</li>
+<li><strong>Quadrado (1:1):</strong> útil para postagens sociais quadradas e dimensões consistentes de carrossel.</li>
+<li><strong>Retrato (4:5):</strong> preenche mais espaço vertical no feed Instagram.</li>
+<li><strong>Vertical (9:16):</strong> prepara mídia horizontal ou quadrada para Stories, Reels e outros posicionamentos em tela cheia.</li>
+</ul>
+<p>Para barras pretas, escolha a proporção alvo e defina o tamanho do quadro como <strong>0</strong>. Simple Border preenche a tela não utilizada com preto em vez de ampliar a imagem, para que detalhes importantes permaneçam no quadro.</p>
+</section>
+<section aria-labelledby="other-styles" class="section">
+<h2 id="other-styles">Cores sugeridas e bordas desfocadas</h2>
+<p>Preto não é a única opção. O seletor de cores pode sugerir cores que já aparecem na sua foto, o que ajuda a conectar a borda à imagem. Você também pode mudar de uma cor sólida para uma borda suave e desfocada quando quiser que o espaço vazio pareça uma extensão da foto.</p>
+<p>Para uma galeria ou portfólio consistente, use a mesma borda preta sólida em todo o conjunto. Para histórias ou vídeos, o desfoque pode parecer mais envolvente, evitando cortes.</p>
+</section>
+<section aria-labelledby="black-border-faq" class="section">
+<h2 id="black-border-faq">Perguntas frequentes</h2>
+<div class="faq-item">
+<h3>Como adiciono uma borda preta a uma foto no iPhone ou Android?</h3>
+<p>Abra a foto em Simple Border, escolha uma proporção, selecione preto no seletor de cores, ajuste a largura da borda e exporte a imagem.</p>
+</div>
+<div class="faq-item">
+<h3>Como adiciono barras pretas sem cortar a foto?</h3>
+<p>Escolha a proporção de aspecto de saída necessária, defina a cor da borda como preto e defina o tamanho do quadro como 0. Simple Border preenche apenas o espaço não utilizado com barras pretas em vez de ampliar ou cortar a foto.</p>
+</div>
+<div class="faq-item">
+<h3>Adicionar uma moldura preta reduz a qualidade da imagem?</h3>
+<p>Simple Border adiciona pixels ao redor da foto em vez de cortar sua composição. Manter as dimensões em pixels não garante um arquivo sem perdas: o formato de exportação e as configurações de qualidade ainda afetam a imagem salva. Compare as dimensões medidas e os metadados em nosso <a href="/pt-br/melhores-apps-bordas-brancas.html#methodology">teste de exportação de fotos</a> e, em seguida, inspecione uma imagem salva em tamanho real antes de exportar um lote.</p>
+</div>
+<div class="faq-item">
+<h3>Posso adicionar bordas pretas aos vídeos?</h3>
+<p>Sim. A mesma cor de borda, proporção e fluxo de trabalho de exportação funcionam com vídeos suportados.</p>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Guias relacionados</h2>
+<p>Para um fluxo de trabalho geral iPhone, leia <a href="/pt-br/adicionar-bordas-fotos-iphone.html">como adicionar bordas às fotos no iPhone</a>. Se você estiver preparando um post, compare tamanhos no <a href="/pt-br/fotos-instagram-sem-corte.html">guia de formatos Instagram</a> ou prepare múltiplas imagens com o <a href="/pt-br/carrossel-instagram-iphone.html">guia carrossel</a>. Para molduras brancas e comparações de exportação, veja <a href="/pt-br/melhores-apps-bordas-brancas.html">seis aplicativos de borda branca comparados</a>.</p>
+</section>
+<section aria-labelledby="try-simple-border" class="section bottom-cta">
+<h2 id="try-simple-border">Adicione uma borda preta sem cortar</h2>
+<p>Baixe Simple Border, escolha preto e exporte uma foto com moldura limpa com apenas alguns toques.</p>
+<div aria-label="Baixar Simple Border" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-bottom" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Baixar na App Store</span>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-bottom" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Baixar no Google Play</span>
+</a>
+</div>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/pt-br/">Simple Border</a> · Todos os direitos reservados.</div>
+<nav aria-label="Rodapé"><a href="/pt-br/#guides">Guias</a> <a href="/pt-br/novidades-ios.html">Changelog</a> <a href="mailto:support+simpleborder@sneawo.com">Suporte</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Termos</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">de privacidade</a></nav>
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

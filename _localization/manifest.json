@@ -1,0 +1,180 @@
+{
+  "origin": "https://simpleborder.app",
+  "release": [
+    "en"
+  ],
+  "locales": {
+    "en": {
+      "label": "English",
+      "switchLabel": "Language",
+      "state": "released"
+    },
+    "de": {
+      "label": "Deutsch",
+      "switchLabel": "Sprache",
+      "state": "draft"
+    },
+    "es": {
+      "label": "Español",
+      "switchLabel": "Idioma",
+      "state": "draft"
+    },
+    "fr": {
+      "label": "Français",
+      "switchLabel": "Langue",
+      "state": "draft"
+    },
+    "hi": {
+      "label": "हिन्दी",
+      "switchLabel": "भाषा",
+      "state": "draft"
+    },
+    "ja": {
+      "label": "日本語",
+      "switchLabel": "言語",
+      "state": "draft"
+    },
+    "ko": {
+      "label": "한국어",
+      "switchLabel": "언어",
+      "state": "draft"
+    },
+    "pt-BR": {
+      "label": "Português (Brasil)",
+      "switchLabel": "Idioma",
+      "state": "draft"
+    }
+  },
+  "pages": {
+    "index.html": {
+      "sourceSha256": "d59914d776ac24412c1b3f89ffcbd1e9a39004ba8acec4b9979a18cbab6ab0fb",
+      "routes": {
+        "en": "/",
+        "de": "/de/",
+        "es": "/es/",
+        "fr": "/fr/",
+        "hi": "/hi/",
+        "ja": "/ja/",
+        "ko": "/ko/",
+        "pt-BR": "/pt-br/"
+      }
+    },
+    "how-to-add-borders-to-photos-on-iphone.html": {
+      "sourceSha256": "bd5c1c01055836be1f9f6aa0c5549e330307aec3d3ad3d9acebfffd3fb05c225",
+      "routes": {
+        "en": "/how-to-add-borders-to-photos-on-iphone.html",
+        "de": "/de/foto-rahmen-iphone.html",
+        "es": "/es/anadir-bordes-fotos-iphone.html",
+        "fr": "/fr/ajouter-bordure-photo-iphone.html",
+        "hi": "/hi/iphone-par-photo-border.html",
+        "ja": "/ja/iphone-photo-frame.html",
+        "ko": "/ko/iphone-photo-border.html",
+        "pt-BR": "/pt-br/adicionar-bordas-fotos-iphone.html"
+      }
+    },
+    "how-to-add-borders-to-photos-on-android.html": {
+      "sourceSha256": "794d35bee178c1e292be6c0cb4cb2b8651f4e5604c5f7083d2e0a26146ceb72b",
+      "routes": {
+        "en": "/how-to-add-borders-to-photos-on-android.html",
+        "de": "/de/foto-rahmen-android.html",
+        "es": "/es/anadir-bordes-fotos-android.html",
+        "fr": "/fr/ajouter-bordure-photo-android.html",
+        "hi": "/hi/android-par-photo-border.html",
+        "ja": "/ja/android-photo-frame.html",
+        "ko": "/ko/android-photo-border.html",
+        "pt-BR": "/pt-br/adicionar-bordas-fotos-android.html"
+      }
+    },
+    "how-to-add-black-borders-to-photos.html": {
+      "sourceSha256": "98c768c760008ec11e1b6ad57f768474a73c97765e13adf00c35e424057b7edf",
+      "routes": {
+        "en": "/how-to-add-black-borders-to-photos.html",
+        "de": "/de/schwarze-fotoraender.html",
+        "es": "/es/anadir-bordes-negros-fotos.html",
+        "fr": "/fr/ajouter-bordures-noires-photo.html",
+        "hi": "/hi/photo-par-kala-border.html",
+        "ja": "/ja/black-photo-border.html",
+        "ko": "/ko/black-photo-border.html",
+        "pt-BR": "/pt-br/adicionar-bordas-pretas-fotos.html"
+      }
+    },
+    "how-to-add-borders-to-photos-without-losing-hdr-or-exif.html": {
+      "sourceSha256": "90a63df17dc18329f6116c4a51c06ead378916821508cdc56e01780d54d81de2",
+      "routes": {
+        "en": "/how-to-add-borders-to-photos-without-losing-hdr-or-exif.html",
+        "de": "/de/fotorahmen-ohne-hdr-exif-verlust.html",
+        "es": "/es/bordes-fotos-sin-perder-hdr-exif.html",
+        "fr": "/fr/bordures-photo-sans-perdre-hdr-exif.html",
+        "hi": "/hi/hdr-exif-ke-saath-photo-border.html",
+        "ja": "/ja/photo-border-hdr-exif.html",
+        "ko": "/ko/hdr-exif-photo-border.html",
+        "pt-BR": "/pt-br/bordas-fotos-sem-perder-hdr-exif.html"
+      }
+    },
+    "how-to-format-images-for-instagram-without-cropping.html": {
+      "sourceSha256": "0b2f10b8247fb5472fc463958c56ae43be7a26eb2f40aaab7fe6ab22dff5aca2",
+      "routes": {
+        "en": "/how-to-format-images-for-instagram-without-cropping.html",
+        "de": "/de/instagram-bilder-ohne-zuschnitt.html",
+        "es": "/es/imagenes-para-instagram-sin-recortar.html",
+        "fr": "/fr/photos-instagram-sans-recadrage.html",
+        "hi": "/hi/bina-crop-instagram-photo.html",
+        "ja": "/ja/instagram-no-crop.html",
+        "ko": "/ko/instagram-photo-no-crop.html",
+        "pt-BR": "/pt-br/fotos-instagram-sem-corte.html"
+      }
+    },
+    "how-to-prepare-instagram-carousel-photos-on-iphone.html": {
+      "sourceSha256": "073d2c867c85476b35a505f9a41f165e833bb123a9a7a11f2659f485409419be",
+      "routes": {
+        "en": "/how-to-prepare-instagram-carousel-photos-on-iphone.html",
+        "de": "/de/instagram-karussell-iphone.html",
+        "es": "/es/carrusel-instagram-iphone.html",
+        "fr": "/fr/preparer-carrousel-instagram-iphone.html",
+        "hi": "/hi/iphone-instagram-carousel.html",
+        "ja": "/ja/instagram-carousel-iphone.html",
+        "ko": "/ko/instagram-carousel-iphone.html",
+        "pt-BR": "/pt-br/carrossel-instagram-iphone.html"
+      }
+    },
+    "best-white-border-app.html": {
+      "sourceSha256": "5aa5a3d4caab070503c83b9deb650f827c36ab1cb974a59a6bd922231736e400",
+      "routes": {
+        "en": "/best-white-border-app.html",
+        "de": "/de/beste-app-weisse-fotoraender.html",
+        "es": "/es/mejores-apps-bordes-blancos.html",
+        "fr": "/fr/meilleures-apps-bordures-blanches.html",
+        "hi": "/hi/safed-photo-border-app.html",
+        "ja": "/ja/white-border-apps.html",
+        "ko": "/ko/white-border-apps.html",
+        "pt-BR": "/pt-br/melhores-apps-bordas-brancas.html"
+      }
+    },
+    "changelog.html": {
+      "sourceSha256": "8310003b784b6087570d693237a38ef8a05f7c99ea161e7f4851567882e52f6e",
+      "routes": {
+        "en": "/changelog.html",
+        "de": "/de/versionsverlauf-ios.html",
+        "es": "/es/novedades-ios.html",
+        "fr": "/fr/nouveautes-ios.html",
+        "hi": "/hi/ios-updates.html",
+        "ja": "/ja/ios-update.html",
+        "ko": "/ko/ios-updates.html",
+        "pt-BR": "/pt-br/novidades-ios.html"
+      }
+    },
+    "changelog-android.html": {
+      "sourceSha256": "08ff03661f43085f28ff8e6b861792505fceeddfe67cd9e28e03f02b80bccc1c",
+      "routes": {
+        "en": "/changelog-android.html",
+        "de": "/de/versionsverlauf-android.html",
+        "es": "/es/novedades-android.html",
+        "fr": "/fr/nouveautes-android.html",
+        "hi": "/hi/android-updates.html",
+        "ja": "/ja/android-update.html",
+        "ko": "/ko/android-updates.html",
+        "pt-BR": "/pt-br/novidades-android.html"
+      }
+    }
+  }
+}

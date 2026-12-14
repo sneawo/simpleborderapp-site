@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Cómo preparar fotos para Instagram sin recortarlas – Simple Border</title>
+<meta content="Formatee fotos para Instagram sin recortarlas. Compare formatos cuadrados, 4:5, 3:4 y 9:16 y luego agregue bordes limpios o difuminados con Simple Border ." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/es/imagenes-para-instagram-sin-recortar.html" rel="canonical"/>
+<meta content="Cómo preparar fotos para Instagram sin recortarlas" property="og:title"/>
+<meta content="Elija el formato Instagram correcto, mantenga visible la foto completa y exporte con bordes limpios o borrosos." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://simpleborder.app/es/imagenes-para-instagram-sin-recortar.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(26px, 5vw, 44px);
+            letter-spacing: -.4px;
+            line-height: 1.12;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 17px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .format-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .format-card,
+        .choice-card {
+            border: 1px solid var(--border);
+            background: #101014;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .format-preview {
+            height: 132px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 12px;
+        }
+
+        .ratio-shape {
+            display: grid;
+            place-items: center;
+            border: 2px solid rgba(126, 231, 135, .8);
+            background: linear-gradient(145deg, #24242a, #101014);
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .ratio-square {
+            width: 96px;
+            height: 96px;
+        }
+
+        .ratio-portrait {
+            width: 84px;
+            height: 105px;
+        }
+
+        .ratio-photo {
+            width: 84px;
+            height: 112px;
+        }
+
+        .ratio-story {
+            width: 70px;
+            height: 124px;
+        }
+
+        .format-card h3,
+        .choice-card h3 {
+            margin-top: 0;
+        }
+
+        .format-card p,
+        .choice-card p {
+            color: var(--muted);
+        }
+
+        .format-dims {
+            color: var(--accent) !important;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 0 6px !important;
+            letter-spacing: .2px;
+        }
+
+        .example-grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .example-card {
+            margin: 0;
+        }
+
+        .example-card img {
+            width: 100%;
+            display: block;
+            border: 1px solid var(--border);
+            background: #111;
+        }
+
+        .example-card figcaption {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .step-image {
+            margin: 14px 0 4px;
+            text-align: center;
+        }
+
+        .step-image img {
+            width: 100%;
+            max-width: 320px;
+            display: inline-block;
+            border: 1px solid var(--border);
+            background: #111;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .faq {
+            margin-top: 16px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 820px) {
+            .format-grid,
+            .example-grid,
+            .choice-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+
+            .format-preview {
+                height: 118px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Cómo formatear fotos para Instagram sin recortar",
+  "dateModified": "2026-10-26",
+  "description": "Instrucciones paso a paso para formatear fotos para Instagram con Simple Border sin recortar partes importantes de la imagen.",
+  "image": "https://simpleborder.app/i/how-to/ig-white-border.jpg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "Teléfono iPhone o Android"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Elige tu foto o vídeo",
+      "text": "Abre Simple Border y elige la foto o video que deseas preparar para Instagram ."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Elige un formato Instagram",
+      "text": "Elija cuadrado, 4:5, 3:4 o 9:16 dependiendo de dónde desee publicar."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Elige el estilo del borde",
+      "text": "Utilice un borde de color sólido o un borde suave y borroso para llenar el espacio vacío sin recortar la imagen."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Exportar y publicar",
+      "text": "Guarda el resultado y súbelo a Instagram con la foto completa aún visible."
+    }
+  ],
+  "inLanguage": "es"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cómo evito que Instagram recorte mi foto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Coloque la foto dentro de un formato Instagram pueda mostrar. Simple Border agrega espacio alrededor de la imagen en lugar de cortarla."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Agregar un borde reducirá la calidad de la imagen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border agrega píxeles alrededor de la imagen original y está diseñado para mantener la exportación nítida."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué formato debo utilizar para un carrusel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Utilice un formato para cada diapositiva. El cuadrado es sencillo para fotografías mixtas, mientras que el formato 4:5 ofrece más espacio vertical en el feed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo publico una foto de paisaje con barras borrosas en la parte superior e inferior?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Abra la foto del paisaje en Simple Border, elija un lienzo más alto, como cuadrado (1:1) o 4:5, y seleccione un borde suave y borroso. El espacio agregado arriba y abajo utiliza una versión borrosa de la foto mientras la composición completa permanece visible. Para una historia, elija 9:16. Verifique la vista previa, exporte la imagen enmarcada y cargue ese archivo guardado en Instagram."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Debo utilizar bordes blancos o bordes borrosos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Utilice blanco o negro para una apariencia de galería limpia. Utilice el desenfoque suave cuando desee que el espacio vacío parezca parte de la imagen."
+      }
+    }
+  ],
+  "inLanguage": "es"
+}
+</script>
+<style>
+.store-badge .localized-store-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #6e6e72;
+    border-radius: 9px;
+    background: #080809;
+    color: #f5f5f7;
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 650;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<a class="promo-bar" href="/es/novedades-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Nuevo en 9.0.0</span> <span class="promo-copy">Encuadra fotos y vídeos con doble borde en iPhone y iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Ir al inicio" href="/es/"><img alt="Icono de la aplicación Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/es/">Simple Border</a></div>
+</div>
+<nav aria-label="Descargar Simple Border" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="instagram-format-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-instagram-formats&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Descargar en el App Store</span>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="instagram-format-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Descargar en Google Play</span>
+</a>
+</nav>
+</header>
+<main>
+<h1 class="page-title">Cómo preparar fotos para Instagram sin recortarlas</h1>
+<p class="subtitle">Elija la forma correcta, mantenga visible la foto completa y exporte una publicación limpia desde Simple Border.</p>
+<section class="intro">
+<p>Instagram funciona mejor cuando tu foto ya se ajusta al lugar donde deseas publicarla. Si la forma es demasiado ancha o demasiado alta, Instagram puede recortarla. Simple Border resuelve esto agregando espacio alrededor de la foto, para que la imagen completa permanezca visible.</p>
+</section>
+<section aria-labelledby="pick-format" class="section">
+<h2 id="pick-format">Elige el formato</h2>
+<p>Comience donde aparecerá la foto. Éstas son las opciones prácticas que la mayoría de la gente necesita.</p>
+<div class="format-grid">
+<article class="format-card">
+<div aria-hidden="true" class="format-preview">
+<div class="ratio-shape ratio-square">1:1</div>
+</div>
+<h3>Cuadrado 1:1</h3>
+<p class="format-dims">1080 × 1080 píxeles</p>
+<p>Aspecto de cuadrícula clásico. Es bueno cuando has combinado fotografías de retratos y paisajes en un solo conjunto.</p>
+</article>
+<article class="format-card">
+<div aria-hidden="true" class="format-preview">
+<div class="ratio-shape ratio-portrait">4:5</div>
+</div>
+<h3>Retrato 4:5</h3>
+<p class="format-dims">1080 × 1350 píxeles</p>
+<p>Un feed predeterminado seguro. Le da a la foto más espacio vertical sin que parezca demasiado grande.</p>
+</article>
+<article class="format-card">
+<div aria-hidden="true" class="format-preview">
+<div class="ratio-shape ratio-photo">3:4</div>
+</div>
+<h3>Foto 3:4</h3>
+<p class="format-dims">1080 × 1440 píxeles</p>
+<p>Una forma vertical alta que encaja bien en el feed y en las rejillas de perfil. Coincide con una foto iPhone tomada en posición vertical (la cámara dispara 4:3 de forma predeterminada, que es 3:4 mantenida verticalmente), por lo que el fotograma completo encaja sin recortar.</p>
+</article>
+<article class="format-card">
+<div aria-hidden="true" class="format-preview">
+<div class="ratio-shape ratio-story">9:16</div>
+</div>
+<h3>9:16 Historia/Reel</h3>
+<p class="format-dims">1080 × 1920 píxeles</p>
+<p>Llena la pantalla vertical para historias, portadas de carretes y uso compartido en altura completa.</p>
+</article>
+</div>
+<p><small>Esos son los tamaños comúnmente recomendados para cada forma. Simple Border nunca reduce el tamaño de su foto: agrega el borde en la resolución completa de la imagen, por lo que la exportación suele ser mayor que estos números y se mantiene nítida. Muchos fotógrafos también descubren que publicar desde una computadora en instagram.com conserva un poco más de detalle que la aplicación del teléfono. Consulte <a href="https://www.facebook.com/help/instagram/1631821640426723" rel="noopener" target="_blank">la Ayuda Instagram</a> para conocer los límites oficiales.</small></p>
+</section>
+<section aria-labelledby="showcases" class="section">
+<h2 id="showcases">Por qué una frontera es mejor que recortar</h2>
+<p>Fuerza una foto para que llene el marco e Instagram tiene que cortar algo. Un borde mantiene todo el plano.</p>
+<div class="example-grid">
+<figure class="example-card">
+<img alt="Foto alta que llena el marco con la parte inferior de la escena recortada" loading="lazy" src="/i/how-to/ig-no-border-top.jpg"/>
+<figcaption>Llene el marco y conservará la parte superior, pero el mostrador de comida está cortado.</figcaption>
+</figure>
+<figure class="example-card">
+<img alt="La misma foto enmarcada más abajo para que la parte superior de la escena quede recortada." loading="lazy" src="/i/how-to/ig-no-border-bottom.jpg"/>
+<figcaption>Muévelo hacia abajo para guardar el contador y ahora la parte superior se cae.</figcaption>
+</figure>
+<figure class="example-card">
+<img alt="La misma foto con un borde blanco para que la imagen completa permanezca visible." loading="lazy" src="/i/how-to/ig-white-border.jpg"/>
+<figcaption>Añade un borde blanco y la foto completa encajará, nada recortado.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="steps" class="section">
+<h2 id="steps">Dar formato a una foto en Simple Border</h2>
+<ol>
+<li><strong>Elija una foto o un video</strong> <br/> Abra Simple Border y elija el medio que desea publicar.</li>
+<li><strong>Elija un formato Instagram</strong> <br/> Utilice cuadrado, 4:5, 3:4 o 9:16 según la publicación.</li>
+<li><strong>Elija un borde sólido o borroso</strong> <br/> Utilice blanco, negro, un color personalizado o el borde borroso suave cuando desee que el espacio agregado se mezcle.</li>
+<li><strong>Exportar y publicar</strong> <br/> Guarde el resultado y luego cárguelo en Instagram con la imagen completa aún visible.</li>
+</ol>
+</section>
+<section aria-labelledby="which-format" class="section">
+<h2 id="which-format">¿Qué formato debo utilizar?</h2>
+<div class="choice-grid">
+<article class="choice-card">
+<h3>Foto de alimentación única</h3>
+<p>Utilice 4:5 cuando desee más espacio en la pantalla. Utilice cuadrado cuando la composición ya esté equilibrada.</p>
+</article>
+<article class="choice-card">
+<h3>Carrusel</h3>
+<p>Utilice un formato para cada diapositiva. El cuadrado es más fácil para formas mixtas; 4:5 se siente más inmersivo.</p>
+</article>
+<article class="choice-card">
+<h3>Foto de paisaje</h3>
+<p>Utilice cuadrado o 4:5 con bordes si al recortar se eliminarían partes importantes de la escena. <a href="#landscape-blurred-bars">Utilice barras borrosas para obtener un fondo suave</a>.</p>
+</article>
+<article class="choice-card">
+<h3>Foto de retrato</h3>
+<p>Pruebe primero con 3:4 si coincide con la foto de la cámara. Utilice 4:5 cuando desee una forma de alimentación familiar.</p>
+</article>
+<article class="choice-card">
+<h3>Historias y carretes</h3>
+<p>Utilice 9:16. Añade un borde borroso si la foto original no es lo suficientemente alta.</p>
+</article>
+<article class="choice-card">
+<h3>Aspecto limpio de la galería</h3>
+<p>Utilice bordes blancos o siga la <a href="/es/anadir-bordes-negros-fotos.html">guía de bordes negros</a> y luego mantenga el mismo grosor en todo el conjunto.</p>
+</article>
+</div>
+</section>
+<section aria-labelledby="faq" class="section">
+<h2 id="faq">Preguntas frecuentes</h2>
+<div class="faq">
+<div class="faq-item">
+<h3>¿Cómo evito que Instagram recorte mi foto?</h3>
+<p>Coloque la foto dentro de un formato Instagram pueda mostrar. Simple Border agrega espacio alrededor de la imagen en lugar de cortarla.</p>
+</div>
+<div class="faq-item">
+<h3>¿Agregar un borde reducirá la calidad de la imagen?</h3>
+<p>Simple Border agrega píxeles alrededor de la imagen original y está diseñado para mantener la exportación nítida.</p>
+</div>
+<div class="faq-item">
+<h3>¿Qué formato debo utilizar para un carrusel?</h3>
+<p>Utilice un formato para cada diapositiva. El cuadrado es sencillo para fotografías mixtas, mientras que el formato 4:5 ofrece más espacio vertical en el feed.</p>
+</div>
+<div class="faq-item">
+<h3 id="landscape-blurred-bars">¿Cómo publico una foto de paisaje con barras borrosas en la parte superior e inferior?</h3>
+<p>Abra la foto del paisaje en Simple Border, elija un lienzo más alto, como cuadrado (1:1) o 4:5, y seleccione un borde suave y borroso. El espacio agregado arriba y abajo utiliza una versión borrosa de la foto mientras la composición completa permanece visible. Para una historia, elija 9:16. Verifique la vista previa, exporte la imagen enmarcada y cargue ese archivo guardado en Instagram.</p>
+</div>
+<div class="faq-item">
+<h3>¿Debo utilizar bordes blancos o bordes borrosos?</h3>
+<p>Utilice blanco o negro para una apariencia de galería limpia. Utilice el desenfoque suave cuando desee que el espacio vacío parezca parte de la imagen.</p>
+</div>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Guías relacionadas</h2>
+<p>¿Preparando una publicación completa? Lee la <a href="/es/carrusel-instagram-iphone.html">guía del carrusel Instagram</a>. ¿Nuevo en las fronteras? Comience con la <a href="/es/anadir-bordes-fotos-iphone.html">guía de bordes de fotografías</a>. Para un marco de galería oscuro, vea <a href="/es/anadir-bordes-negros-fotos.html">cómo agregar bordes negros o barras negras</a>.</p>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/es/">Simple Border</a> · Todos los derechos reservados.</div>
+<nav aria-label="Pie de página"><a href="/es/#guides">Guías</a> <a href="/es/novedades-ios.html">Registro de cambios</a> <a href="mailto:support+simpleborder@sneawo.com">Soporte</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Privacidad</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Términos</a></nav>
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Comment ajouter une bordure à une photo sur iPhone – Simple Border</title>
+<meta content="Ajoutez une bordure à une photo directement depuis iPhone Photos. Recherchez Simple Border dans la feuille Partager, placez la photo complète dans un cadre 4:5 et enregistrez une copie." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/fr/ajouter-bordure-photo-iphone.html" rel="canonical"/>
+<meta content="Comment ajouter une bordure à une photo sur iPhone" property="og:title"/>
+<meta content="Commencez dans iPhone Photos, utilisez la feuille Partager pour ouvrir Simple Border et conservez la photo complète dans un cadre 4:5. Voir les marches et la photo de rue terminée." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-12-14" property="article:modified_time"/>
+<meta content="https://simpleborder.app/fr/ajouter-bordure-photo-iphone.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .intro .quick-answer {
+            padding: 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(126, 231, 135, .07);
+            color: var(--fg);
+        }
+
+        .intro a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .comparison-grid figure {
+            margin: 0;
+        }
+
+        .comparison-grid img {
+            display: block;
+            width: min(100%, 250px);
+            height: auto;
+            margin: 0 auto;
+            border-radius: 12px;
+        }
+
+        .comparison-grid figcaption {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .share-examples img {
+            width: min(100%, 340px);
+            border-radius: 0;
+        }
+
+        .share-examples figcaption {
+            max-width: 340px;
+            margin-inline: auto;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .faq {
+            margin-top: 24px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .platform-switch {
+            display: inline-flex;
+            gap: 4px;
+            margin: 16px 0 4px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #111;
+        }
+        .platform-switch a {
+            padding: 9px 14px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .platform-switch a[aria-current="page"] {
+            background: var(--accent);
+            color: #041a08;
+        }
+        .platform-switch a:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+        }
+
+        #double-borders,
+        #method-simple-border {
+            scroll-margin-top: 40px;
+        }
+
+        .frame-guide {
+            padding: clamp(20px, 3.5vw, 32px);
+        }
+
+        .frame-guide h2 {
+            font-size: 22px;
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+
+        .frame-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 36%;
+            gap: clamp(24px, 5vw, 48px);
+            align-items: center;
+        }
+
+        .frame-layout ol {
+            display: grid;
+            gap: 18px;
+            margin: 0 0 0 1.3em;
+        }
+
+        .frame-layout li {
+            margin: 0;
+            padding-left: 4px;
+        }
+
+        .frame-layout li::marker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .frame-layout img {
+            display: block;
+            width: min(100%, 290px);
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .frame-layout .editor-screen {
+            border-radius: 12px;
+        }
+
+        .frame-guide .border-recipe {
+            margin-top: 24px;
+        }
+
+        .border-recipe ol {
+            gap: 28px;
+        }
+
+        .border-recipe p {
+            margin: 4px 0 12px;
+        }
+
+        .frame-guide details {
+            border-top: 1px solid var(--border);
+            margin-top: 24px;
+            padding-top: 16px;
+        }
+
+        .frame-guide summary {
+            cursor: pointer;
+            color: var(--accent);
+            font-weight: 600;
+            padding: 4px 0;
+        }
+
+        .frame-guide details p {
+            margin: 12px 0 0;
+        }
+
+        /* Static illustrations of the iPhone toolbar. Both sliders run from 0 to 30. */
+        .border-toolbar {
+            --blue: #109bff;
+            --swatch: #4a4a4a;
+            --width: 1;
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 2vw, 18px);
+            padding: 16px;
+            border-radius: 12px;
+            background: #222225;
+            color: #b7b7bd;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .border-toolbar.outer {
+            --swatch: white;
+            --width: 9;
+        }
+
+        .layer-icon,
+        .layer-icon::before {
+            box-sizing: border-box;
+            width: 28px;
+            height: 28px;
+            border: 1.5px solid #a2a2a7;
+            border-radius: 4px;
+            display: grid;
+            place-items: center;
+        }
+
+        .layer-icon::before {
+            content: "";
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+        }
+
+        .inner .layer-icon::before,
+        .outer .layer-icon {
+            border: 3px solid var(--blue);
+        }
+
+        .border-toolbar .type-icon {
+            color: var(--blue);
+            font-size: 19px;
+            line-height: 1;
+        }
+
+        .color-ring {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: radial-gradient(circle closest-side, var(--swatch) 68%, #151517 71% 76%, transparent 79%),
+                conic-gradient(#4ea7ff, #ec43cd, #ff5750, #ffd24d, #4cdb68, #37deed, #4ea7ff);
+        }
+
+        .width-track {
+            flex: 1;
+            height: 6px;
+            border-radius: 4px;
+            background: linear-gradient(to right, var(--blue) calc(var(--width) / 30 * 100%), #48484c 0);
+        }
+
+        .width-track::before {
+            content: "";
+            display: block;
+            width: min(34px, 30%);
+            height: 22px;
+            border-radius: 12px;
+            background: white;
+            position: relative;
+            top: -8px;
+            left: calc(var(--width) / 30 * 100%);
+            transform: translateX(calc(var(--width) / 30 * -100%));
+        }
+
+        @media (max-width: 660px) {
+            .frame-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .border-toolbar {
+                margin-left: calc(-1.3em - 4px);
+            }
+
+            .border-recipe img {
+                max-width: 230px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Comment ajouter des bordures aux photos sur iPhone sans recadrage",
+  "description": "Instructions étape par étape pour ajouter des bordures nettes aux photos sur iPhone à l'aide de l'application Simple Border .",
+  "dateModified": "2026-12-14",
+  "image": "https://simpleborder.app/i/screenshots/1.jpeg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone ou iPad"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Installer Simple Border",
+      "text": "Obtenez Simple Border sur l' App Store ."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Choisissez votre photo",
+      "text": "Appuyez sur Choisir un média ou démarrez dans la feuille de partage de photos.",
+      "url": "https://simpleborder.app/fr/ajouter-bordure-photo-iphone.html#from-photos"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Choisissez un rapport hauteur/largeur",
+      "text": "Choisissez Original pour conserver la forme de la photo, 1:1 pour un carré ou 4:5 pour un portrait."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Ajuster la largeur et la couleur de la bordure",
+      "text": "Appuyez sur la roue chromatique pour choisir une couleur. Faites glisser le curseur pour définir la largeur."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Facultatif : ajoutez une deuxième bordure",
+      "text": "Basculez vers Bordure intérieure et définissez la largeur au-dessus de 0.",
+      "url": "https://simpleborder.app/fr/ajouter-bordure-photo-iphone.html#double-borders"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Exportez votre photo encadrée",
+      "text": "Appuyez sur Enregistrer pour ajouter une copie encadrée à Photos, ou appuyez sur Partager pour envoyer le résultat vers une autre application."
+    }
+  ],
+  "inLanguage": "fr"
+}
+</script>
+<style>
+.store-badge .localized-store-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #6e6e72;
+    border-radius: 9px;
+    background: #080809;
+    color: #f5f5f7;
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 650;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<a class="promo-bar" href="/fr/nouveautes-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Nouveau dans la version 9.0.0</span> <span class="promo-copy">Cadrez des photos et des vidéos avec une double bordure sur iPhone et iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Accueil" href="/fr/"><img alt="Icône de l'application Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/fr/">Simple Border</a></div>
+</div>
+<nav aria-label="Télécharger Simple Border" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="howto-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Télécharger sur l’App Store</span>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="howto-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Télécharger sur Google Play</span>
+</a>
+</nav>
+</header>
+<main>
+<nav aria-label="Guide pour iPhone ou Android" class="platform-switch"><a aria-current="page" href="/fr/ajouter-bordure-photo-iphone.html">iPhone et iPad</a> <a href="/fr/ajouter-bordure-photo-android.html">Android</a></nav>
+<h1 class="page-title">Comment ajouter une bordure à une photo sur iPhone</h1>
+<p class="subtitle">Ajoutez un cadre blanc, noir ou coloré tout en gardant la photo entière visible.</p>
+<p><small>Mis à jour <time datetime="2026-12-14">le 14 décembre 2026</time>.</small></p>
+<section class="intro">
+<p class="quick-answer"><strong>Réponse rapide :</strong> ouvrez votre photo dans Simple Border, choisissez <strong>Original</strong> pour un cadre ou un rapport cible tel que <strong>1:1</strong> ou <strong>4:5</strong>, puis sélectionnez une couleur et une largeur de bordure. Enregistrez ou partagez le résultat : la bordure remplit un espace supplémentaire autour de votre photo afin que vous puissiez conserver la composition complète.</p>
+<p>Besoin seulement d’une culture ou d’une rotation ? Les <a href="https://support.apple.com/guide/iphone/iph0f3ebb1dd/ios" rel="noopener" target="_blank">outils d'édition de photos intégrés</a> peuvent suffire. Utilisez une bordure lorsque vous souhaitez adapter une forme différente tout en conservant les bords de l'image.</p>
+<div class="store-links intro-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="howto-hero" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Télécharger sur l’App Store</span>
+</a>
+</div>
+</section>
+<p>Vous regardez déjà votre photo ? <a href="#from-photos">Commencez dans la feuille Partage de photos</a>. Envie de deux couleurs autour d'une même photo ? <a href="#double-borders">Ajoutez une double bordure</a>. Vous utilisez iPad ou iPhone Duo ? <a href="#larger-editor">Découvrez comment fonctionne le plus grand éditeur</a>.</p>
+<section aria-labelledby="from-photos" class="section">
+<h2 id="from-photos">Ajouter une bordure depuis l’app Photos</h2>
+<p>Sur la photo de rue ci-dessous, la cime d'un arbre ensoleillée se trouve près du bord supérieur et un scooter traverse le bas du cadre. Pour insérer cette grande photo dans un message 4:5, ajoutez un espace blanc sur les côtés afin que les deux détails restent dans l'image.</p>
+<ol>
+<li>Une fois Simple Border installé, ouvrez la photo dans <strong>Photos</strong> et appuyez sur <strong>Partager</strong>, le carré avec la flèche vers le haut.</li>
+<li>Appuyez sur <strong>Simple Border</strong> dans la rangée des applications. Sur l'écran suivant, appuyez sur <strong>Ouvrir dans Simple Border</strong>.</li>
+<li>Choisissez <strong>4:5</strong> et une bordure extérieure blanche. Définissez la largeur de la bordure sur <strong>0</strong> pour ajouter uniquement l'espace latéral dont cette photo a besoin. Si vous avez activé une deuxième bordure, laissez également sa largeur à <strong>0</strong>.</li>
+<li>Appuyez sur <strong>Enregistrer</strong> pour une copie encadrée dans Photos ou <strong>Partager</strong> pour l'envoyer directement vers une autre application.</li>
+</ol>
+<p>Si Simple Border est absent de la ligne, faites glisser votre doigt vers la gauche sur les applications et appuyez sur <strong>Plus</strong>. Pour le garder à portée de main, ajoutez-le aux Favoris sous <strong>Modifier</strong>. <a href="https://support.apple.com/guide/iphone/iphc572ca489/ios">Guide Apple du menu Partager</a>.</p>
+<div class="comparison-grid share-examples">
+<figure>
+<img alt="Feuille de partage de photos avec l'icône Simple Border immédiatement à droite de Mail" decoding="async" height="748" loading="lazy" src="/i/how-to/photos-share-sheet-simple-border.jpg" width="800"/>
+<figcaption>Recherchez l'icône rouge Simple Border dans la ligne des applications. Cette capture d'écran provient d'une série de photos de Berlin.</figcaption>
+</figure>
+<figure>
+<img alt="Photo de rue avec des bandes blanches des deux côtés, un arbre ensoleillé au-dessus et un scooter en dessous" decoding="async" height="1200" loading="lazy" src="/i/how-to/street-photo-white-border-4x5.jpg" width="960"/>
+<figcaption>La photo de rue 4:5 terminée. Les bandes blanches à gauche et à droite laissent place à toute la hauteur de l'original.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="crop-vs-border" class="section">
+<h2 id="crop-vs-border">Recadrage ou ajout d'une bordure</h2>
+<p>Le recadrage remplit la nouvelle forme en supprimant une partie de la photo. Une bordure laisse place à l’image complète. Dans cet exemple Instagram, la bordure laisse visibles à la fois les détails du plafond et la partie inférieure de la scène.</p>
+<div class="comparison-grid">
+<figure>
+<img alt="Aperçu du recadrage Instagram montrant le haut de la scène tout en coupant la partie inférieure" height="1496" loading="lazy" src="/i/how-to/ig-no-border-top.jpg" width="800"/>
+<figcaption><strong>Sans bordure :</strong> l'ajustement de la photo par recadrage supprime une partie de la scène.</figcaption>
+</figure>
+<figure>
+<img alt="La même scène avec un liseré blanc, gardant le plafond et la partie basse visibles" height="1496" loading="lazy" src="/i/how-to/ig-white-border.jpg" width="800"/>
+<figcaption><strong>Avec bordure :</strong> la composition complète s'insère à l'intérieur de la nouvelle toile.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="method-simple-border" class="section frame-guide">
+<h2 id="method-simple-border">Ajouter des bordures avec Simple Border</h2><p><small>Captures de l’app. Les commandes affichées peuvent être en anglais.</small></p>
+<div class="frame-layout">
+<ol>
+<li><strong>Installez Simple Border</strong> <br/> Obtenez <a data-umami-event="app-store-download" data-umami-event-location="howto-steps" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">Simple Border</a> depuis l' App Store.</li>
+<li><strong>Choisissez votre photo</strong> <br/> Appuyez sur <strong>Choisir un média</strong> ou <a href="#from-photos">démarrez dans la feuille Partage de photos</a>.</li>
+<li><strong>Choisissez un rapport hauteur/largeur</strong> <br/> Choisissez <strong>Original</strong> pour conserver la forme de la photo, <strong>1:1</strong> pour un carré ou <strong>4:5</strong> pour un portrait.</li>
+<li><strong>Ajuster la largeur et la couleur de la bordure</strong> <br/> Appuyez sur la roue chromatique pour choisir une couleur. Faites glisser le curseur pour définir la largeur.</li>
+<li><strong>Facultatif : ajoutez une deuxième bordure</strong> <br/> Basculez vers <strong>Bordure intérieure</strong> et définissez la largeur au-dessus de <strong>0</strong>. <a href="#double-borders">Voir l'exemple bicolore</a>.</li>
+<li><strong>Exportez votre photo encadrée</strong> <br/> Appuyez sur <strong>Enregistrer</strong> pour ajouter une copie encadrée à Photos, ou appuyez sur <strong>Partager</strong> pour envoyer le résultat vers une autre application.</li>
+</ol>
+<img alt="Simple Border avec 4:5 sélectionné, une bordure blanche et le curseur de largeur d'image" class="editor-screen" decoding="async" height="1259" loading="lazy" src="/i/how-to/step3-4.jpeg" width="716"/>
+</div>
+</section>
+<section aria-labelledby="double-borders" class="section frame-guide">
+<h2 id="double-borders">Ajouter une double bordure</h2>
+<p>Simple Border vous permet d'ajouter deux bordures à une photo sur iPhone ou iPad, chacune avec sa propre couleur et sa propre largeur.</p>
+<p>Dans Simple Border 9.1.1, choisissez <strong>Égal</strong>. Appuyez sur l'icône à gauche de <strong>Aa</strong> pour changer de bordure.</p>
+<div class="frame-layout border-recipe">
+<ol>
+<li><strong>Bordure intérieure</strong><p>Quand le petit carré s’affiche en bleu, choisissez un gris anthracite et réglez la largeur sur <strong>1</strong>.</p>
+<div aria-label="Bordure intérieure sélectionnée, couleur anthracite, curseur à 1" class="border-toolbar inner" role="img"><span class="layer-icon"></span> <span class="type-icon">Aa</span> <span class="color-ring"></span> <span class="width-track"></span> <span>1</span></div>
+</li>
+<li><strong>Bordure extérieure</strong><p>Touchez à nouveau le bouton pour mettre en évidence le grand carré. Choisissez le blanc et réglez la largeur sur <strong>9</strong>.</p>
+<div aria-label="Bordure extérieure sélectionnée, couleur blanche, curseur à 9" class="border-toolbar outer" role="img"><span class="layer-icon"></span> <span class="type-icon">Aa</span> <span class="color-ring"></span> <span class="width-track"></span> <span>9</span></div>
+</li>
+</ol>
+<img alt="Un chat blanc endormi avec une fine bordure intérieure anthracite et une bordure extérieure blanche plus large" decoding="async" height="1134" loading="lazy" src="/i/changelog/v9.0.0/charcoal-and-white.webp" width="800"/>
+</div>
+<details>
+<summary>Vous ne trouvez pas le bouton de bordure ?</summary>
+<p>Activez <strong>Paramètres → Deuxième bordure</strong>. Pour revenir à une bordure, définissez la largeur intérieure sur <strong>0</strong>.</p>
+<p>Dans <a href="/fr/nouveautes-ios.html#release-9-0-0">Simple Border 9.0</a>, choisissez une bordure dans le menu. Dans la version 9.1 et versions ultérieures, une simple pression change les bordures.</p>
+<p>Regardez la démo dans <strong>Paramètres → Support → Tutoriel Frame</strong> (9.1.1).</p>
+</details>
+</section>
+<section aria-labelledby="larger-editor" class="section">
+<h2 id="larger-editor">Utiliser l’éditeur sur iPad ou iPhone Duo</h2>
+<p>Suivez les mêmes étapes ci-dessus pour choisir votre photo, votre format, la couleur de la bordure et la largeur. Dans Simple Border 8.8.0, iPad et iPhone Duo peuvent afficher les commandes de photo et d'édition côte à côte en mode paysage. La disposition s'adapte lorsque vous faites pivoter l'appareil, dépliez Duo ou redimensionnez la fenêtre. Les commandes peuvent bouger en fonction de l'espace disponible ; vérifiez l'aperçu de la photo avant de sauvegarder.</p>
+<p><small>Disposition décrite dans les notes de version 8.8.0 sur l' <a data-umami-event="app-store-download" data-umami-event-location="howto-layout-release" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">App Store</a>.</small></p>
+</section>
+<section aria-labelledby="check-export" class="section">
+<h2 id="check-export">Vérifier la résolution, les métadonnées et le HDR</h2>
+<p>Conserver la composition entière et conserver les dimensions des pixels est différent de la production d'un fichier sans perte. Le format d’exportation et les paramètres de qualité sont toujours importants. Enregistrez d’abord une image et inspectez-la en taille réelle avant d’appliquer le même style à un lot.</p>
+<p>Pour connaître les dimensions de sortie mesurées et les résultats des métadonnées de l'appareil photo, consultez notre <a href="/fr/meilleures-apps-bordures-blanches.html#methodology">test d'exportation de photos à six applications</a>. La comparaison utilise une photo Sony ZV-E10 ; il n'établit pas de résultats identiques pour chaque version d'entrée ou d'application.</p>
+<p>Sur iOS et macOS, Simple Border prend en charge la préservation HDR dans les photos et vidéos compatibles. Gardez HDR activé pour une exportation HDR, ou appuyez sur le bouton HDR ou activez <strong>Toujours enregistrer en SDR</strong> dans Paramètres pour SDR. L'application d'affichage et de visualisation affecte la manière dont les surbrillances apparaissent. Suivez le <a href="/fr/bordures-photo-sans-perdre-hdr-exif.html">guide d'exportation HDR et EXIF</a> pour une vérification étape par étape des faits saillants et des détails de la caméra.</p>
+</section>
+<section aria-labelledby="tips-borders" class="section">
+<h2 id="tips-borders">Conseils pour choisir vos bordures</h2>
+<ul>
+<li><strong>Gardez une épaisseur constante.</strong> Utilisez la même largeur de bordure sur toute une série pour que votre flux ait l’air intentionnel.</li>
+<li><strong>Faites correspondre votre sujet.</strong> Les bordures blanches semblent classiques ; <a href="/fr/ajouter-bordures-noires-photo.html">les bordures noires ou sombres</a> peuvent mieux fonctionner pour les images nocturnes ou de mauvaise humeur ; les bordures de couleur sont idéales pour la cohérence de la marque.</li>
+<li><strong>Utilisez le bon rapport hauteur/largeur.</strong> Pour le flux Instagram, le format vertical 4:5 obtient généralement plus d'espace sur l'écran que le carré ; Les histoires et les Reels durent 9:16.</li>
+<li><strong>Regardez la qualité de l’image.</strong> Évitez les applications qui compressent trop votre photo ; vérifiez le résultat en taille réelle avant de le publier.</li>
+</ul>
+<p><small>Simple Border est conçu pour maintenir une résolution élevée et ajouter des bordures sous forme de pixels, ce qui le rend particulièrement adapté aux photographes, aux ressources marketing et à l'impression.</small></p>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Guides associés</h2>
+<p>Vous voulez d’abord choisir la bonne taille Instagram ? Lisez le <a href="/fr/photos-instagram-sans-recadrage.html">guide des formats Instagram</a>. Vous préparez plusieurs photos pour un seul article ? Utilisez le <a href="/fr/preparer-carrousel-instagram-iphone.html">guide photo du carrousel Instagram</a>. Pour un flux de travail ciblé, découvrez <a href="/fr/ajouter-bordures-noires-photo.html">comment ajouter une bordure noire ou des barres noires</a>. Choisir une application ? Comparez <a href="/fr/meilleures-apps-bordures-blanches.html">six applications à bordure blanche et leurs exportations mesurées</a>.</p>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/fr/">Simple Border</a> · Tous droits réservés.</div>
+<nav aria-label="Pied de page"><a href="/fr/#guides">Guides Journal</a> <a href="/fr/nouveautes-ios.html">des modifications</a> <a href="mailto:support+simpleborder@sneawo.com">Assistance</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Confidentialité</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Conditions</a></nav>
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

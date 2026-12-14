@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Ajouter une bordure noire ou des bandes noires à une photo – Simple Border</title>
+<meta content="Ajoutez un cadre noir sur les quatre côtés ou des barres noires au-dessus et en dessous d'une photo. Consultez les exportations et les paramètres exacts pour iPhone et Android." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/fr/ajouter-bordures-noires-photo.html" rel="canonical"/>
+<meta content="Ajouter une bordure noire ou des bandes noires à une photo" property="og:title"/>
+<meta content="Ajoutez un cadre noir de chaque côté ou des barres noires au-dessus, en dessous ou à côté d'une photo. Consultez des exemples et suivez les étapes sans recadrage sur iPhone ou Android." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://simpleborder.app/fr/ajouter-bordures-noires-photo.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/how-to/black-bars-example.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            background: linear-gradient(90deg, rgba(126, 231, 135, .12), rgba(11, 11, 12, .75));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, .2), rgba(11, 11, 12, .7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy,
+        .subtitle {
+            color: var(--muted);
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store {
+            margin-top: 18px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(30px, 6vw, 48px);
+            line-height: 1.12;
+            letter-spacing: -.5px;
+        }
+
+        .subtitle {
+            margin: 0 0 22px;
+            font-size: 17px;
+        }
+
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 22px;
+        }
+
+        .section h3 {
+            margin: 20px 0 8px;
+            font-size: 18px;
+        }
+
+        .section p {
+            margin: 0 0 12px;
+        }
+
+        .section ol,
+        .section ul {
+            margin: 0 0 12px 20px;
+            padding: 0;
+        }
+
+        .section li {
+            margin: 8px 0;
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .guide-image {
+            display: block;
+            width: min(100%, 340px);
+            height: auto;
+            max-height: 620px;
+            margin: 18px auto;
+            object-fit: cover;
+            object-position: top;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .comparison-grid figure {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .comparison-grid img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .comparison-grid figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+        }
+
+        .comparison-grid strong {
+            display: block;
+            color: var(--fg);
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-item h3,
+        .faq-item p {
+            margin: 0 0 6px;
+        }
+
+        .bottom-cta {
+            text-align: center;
+        }
+
+        .bottom-cta .store-links {
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 40px 0 16px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .wrap {
+                padding: 20px;
+            }
+
+            .comparison-grid {
+                gap: 10px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Comment ajouter une bordure noire ou des barres noires à une photo",
+  "description": "Instructions étape par étape pour ajouter une bordure noire, un cadre noir ou des barres noires à une photo sans recadrage.",
+  "dateModified": "2026-11-29",
+  "image": "https://simpleborder.app/i/how-to/black-border-color-picker.jpg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone ou téléphone Android"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Ouvrir une photo",
+      "text": "Ouvrez Simple Border et choisissez la photo que vous souhaitez encadrer."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Choisissez un rapport hauteur/largeur",
+      "text": "Sélectionnez Original pour un cadre de chaque côté ou choisissez carré, 4:5 ou 9:16 pour créer des barres noires adaptées à un format spécifique."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Sélectionnez le noir",
+      "text": "Ouvrez le sélecteur de couleurs et sélectionnez le noir comme couleur de bordure."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Ajuster la bordure",
+      "text": "Augmentez la taille du cadre pour une bordure de chaque côté. Définissez la taille du cadre sur 0 lorsque vous souhaitez uniquement des barres noires dans l'espace inutilisé créé par le rapport hauteur/largeur sélectionné."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Exporter la photo",
+      "text": "Enregistrez ou partagez l’image terminée. Simple Border ajoute la bordure sous forme de pixels sans recadrer la composition originale."
+    }
+  ],
+  "inLanguage": "fr"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment ajouter une bordure noire à une photo sur iPhone ou Android ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ouvrez la photo dans Simple Border, choisissez un rapport hauteur/largeur, sélectionnez le noir dans le sélecteur de couleurs, ajustez la largeur de la bordure et exportez l'image."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment ajouter des barres noires sans recadrer la photo ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choisissez le rapport hauteur/largeur de sortie dont vous avez besoin, définissez la couleur de la bordure sur noir et définissez la taille du cadre sur 0. Simple Border remplit uniquement l'espace inutilisé avec des barres noires au lieu d'agrandir ou de recadrer la photo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "L'ajout d'un cadre noir réduit-il la qualité de l'image ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border ajoute des pixels autour de la photo plutôt que de recadrer sa composition. Conserver les dimensions en pixels ne garantit pas un fichier sans perte : les paramètres de format d'exportation et de qualité affectent toujours l'image enregistrée. Comparez les dimensions mesurées et les métadonnées dans notre test d'exportation de photos , puis inspectez une image enregistrée en taille réelle avant d'exporter un lot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je ajouter des bordures noires aux vidéos ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. La même couleur de bordure, le même rapport hauteur/largeur et le même flux de travail d'exportation fonctionnent avec les vidéos prises en charge."
+      }
+    }
+  ],
+  "inLanguage": "fr"
+}
+</script>
+<style>
+.store-badge .localized-store-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #6e6e72;
+    border-radius: 9px;
+    background: #080809;
+    color: #f5f5f7;
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 650;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<a class="promo-bar" href="/fr/nouveautes-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Nouveau dans la version 9.0.0</span> <span class="promo-copy">Cadrez des photos et des vidéos avec une double bordure sur iPhone et iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Accueil" href="/fr/"><img alt="Icône de l'application Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/fr/">Simple Border</a></div>
+</div>
+<nav aria-label="Télécharger Simple Border" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Télécharger sur l’App Store</span>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Télécharger sur Google Play</span>
+</a>
+</nav>
+</header>
+<main>
+<h1 class="page-title">Ajouter une bordure noire ou des bandes noires à une photo</h1>
+<p class="subtitle" id="quick-answer-title">Sur iPhone ou Android, ouvrez votre photo dans Simple Border et choisissez le noir dans le sélecteur de couleurs. Augmentez la taille du cadre pour ajouter du noir sur les quatre côtés. Pour ajouter des barres au-dessus et au-dessous d'une photo de paysage, choisissez une toile carrée et définissez la taille du cadre sur 0.</p>
+<section aria-label="Deux réglages de bordure noire sur la même photo" id="border-vs-bars">
+<div class="comparison-grid">
+<figure>
+<img alt="Une photo côtière sur une toile carrée avec un espace noir sur les quatre côtés" height="1280" src="/i/how-to/black-frame-example.jpg" width="1280"/>
+<figcaption><strong>Cadre noir sur les quatre côtés</strong> Choisissez Carré et augmentez la taille du cadre jusqu'à ce que le noir apparaisse également à gauche et à droite.</figcaption>
+</figure>
+<figure>
+<img alt="La même côte s'étend sur les bords gauche et droit, avec des barres noires au-dessus et en dessous" height="1280" src="/i/how-to/black-bars-example.jpg" width="1280"/>
+<figcaption><strong>Barres noires au-dessus et en dessous</strong> Choisissez Carré et laissez la taille du cadre à 0. Toute la largeur de la photo remplit la toile.</figcaption>
+</figure>
+</div>
+<p id="choose-black-border">Pour conserver la forme originale de la photo, choisissez <strong>Original</strong> et augmentez la taille du cadre. Pour les barres à côté d'un portrait, choisissez une toile plus large et laissez la taille à <strong>0</strong>. Si la toile et la photo ont la même forme, il n'y a pas de place pour les barres.</p>
+<div aria-label="Obtenez Simple Border" class="store-links intro-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-intro" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Télécharger sur l’App Store</span>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-intro" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Télécharger sur Google Play</span>
+</a>
+</div>
+</section>
+<section aria-labelledby="black-border-steps" class="section">
+<h2 id="black-border-steps">Ajoutez une bordure noire avec Simple Border</h2>
+<ol>
+<li><strong>Ouvrez une photo.</strong> Démarrez Simple Border et choisissez la photo ou la vidéo que vous souhaitez encadrer.</li>
+<li><strong>Choisissez un rapport hauteur/largeur.</strong> Utilisez Original pour un cadre sur chaque côté, ou sélectionnez carré, 4:5 ou 9:16 lorsque la photo doit correspondre à un format spécifique.</li>
+<li><strong>Sélectionnez le noir.</strong> Ouvrez le sélecteur de couleurs et choisissez le noir pour la bordure unie.</li>
+<li><strong>Définissez la taille du cadre.</strong> Augmentez-le pour une bordure noire de chaque côté. Réglez-le sur <strong>0</strong> lorsque vous souhaitez uniquement des barres noires dans l'espace inutilisé créé par le rapport hauteur/largeur sélectionné.</li>
+<li><strong>Exporter.</strong> Enregistrez l'image terminée ou partagez-la directement. L'application ajoute la bordure sous forme de pixels au lieu de couper la photo originale.</li>
+</ol>
+<p>Vous utilisez Android ? Suivez le <a href="/fr/ajouter-bordure-photo-android.html">guide des bordures de photos Android</a>, notamment <a href="/fr/ajouter-bordure-photo-android.html#android-saved-exports">où trouver les photos et vidéos enregistrées</a>.</p>
+<img alt="Sélection du noir dans Simple Border lors de la prévisualisation des barres noires autour d'une photo de paysage" class="guide-image" height="1280" loading="lazy" src="/i/how-to/black-border-color-picker.jpg" width="591"/>
+</section>
+<section aria-labelledby="aspect-ratio" class="section">
+<h2 id="aspect-ratio">Choisissez le bon format</h2>
+<ul>
+<li><strong>Original :</strong> ajoute un cadre noir uniforme sans modifier la forme de la photo.</li>
+<li><strong>Carré (1:1) :</strong> utile pour les publications sociales carrées et les dimensions cohérentes du carrousel.</li>
+<li><strong>Portrait (4:5) :</strong> remplit plus d'espace vertical dans le flux Instagram.</li>
+<li><strong>Vertical (9:16) :</strong> prépare le média paysage ou carré pour les histoires, les Reels et d'autres placements en plein écran.</li>
+</ul>
+<p>Pour les barres noires, choisissez le rapport cible et définissez la taille du cadre sur <strong>0</strong>. Simple Border remplit la toile inutilisée de noir au lieu de zoomer sur l'image, de sorte que les détails importants restent dans le cadre.</p>
+</section>
+<section aria-labelledby="other-styles" class="section">
+<h2 id="other-styles">Couleurs suggérées et bordures floues</h2>
+<p>Le noir n’est pas la seule option. Le sélecteur de couleurs peut suggérer des couleurs qui apparaissent déjà sur votre photo, ce qui permet à la bordure de se sentir connectée à l'image. Vous pouvez également passer d’une couleur unie à une bordure douce et floue lorsque vous souhaitez que l’espace vide ressemble à une extension de la photo.</p>
+<p>Pour une galerie ou un portfolio cohérent, utilisez la même bordure noire unie sur un ensemble. Pour les histoires ou les vidéos, le flou peut sembler plus immersif tout en évitant un recadrage.</p>
+</section>
+<section aria-labelledby="black-border-faq" class="section">
+<h2 id="black-border-faq">Questions fréquemment posées</h2>
+<div class="faq-item">
+<h3>Comment ajouter une bordure noire à une photo sur iPhone ou Android ?</h3>
+<p>Ouvrez la photo dans Simple Border, choisissez un rapport hauteur/largeur, sélectionnez le noir dans le sélecteur de couleurs, ajustez la largeur de la bordure et exportez l'image.</p>
+</div>
+<div class="faq-item">
+<h3>Comment ajouter des barres noires sans recadrer la photo ?</h3>
+<p>Choisissez le rapport hauteur/largeur de sortie dont vous avez besoin, définissez la couleur de la bordure sur noir et définissez la taille du cadre sur 0. Simple Border remplit uniquement l'espace inutilisé avec des barres noires au lieu d'agrandir ou de recadrer la photo.</p>
+</div>
+<div class="faq-item">
+<h3>L'ajout d'un cadre noir réduit-il la qualité de l'image ?</h3>
+<p>Simple Border ajoute des pixels autour de la photo plutôt que de recadrer sa composition. Conserver les dimensions en pixels ne garantit pas un fichier sans perte : les paramètres de format d'exportation et de qualité affectent toujours l'image enregistrée. Comparez les dimensions mesurées et les métadonnées dans notre <a href="/fr/meilleures-apps-bordures-blanches.html#methodology">test d'exportation de photos</a>, puis inspectez une image enregistrée en taille réelle avant d'exporter un lot.</p>
+</div>
+<div class="faq-item">
+<h3>Puis-je ajouter des bordures noires aux vidéos ?</h3>
+<p>Oui. La même couleur de bordure, le même rapport hauteur/largeur et le même flux de travail d'exportation fonctionnent avec les vidéos prises en charge.</p>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Guides associés</h2>
+<p>Pour un flux de travail général iPhone, lisez <a href="/fr/ajouter-bordure-photo-iphone.html">comment ajouter des bordures aux photos sur iPhone</a>. Si vous préparez une publication, comparez les tailles dans le <a href="/fr/photos-instagram-sans-recadrage.html">guide des formats Instagram</a> ou préparez plusieurs images avec le <a href="/fr/preparer-carrousel-instagram-iphone.html">guide du carrousel</a>. Pour les cadres blancs et les comparaisons d’exportation, consultez <a href="/fr/meilleures-apps-bordures-blanches.html">la comparaison de six applications à bordure blanche</a>.</p>
+</section>
+<section aria-labelledby="try-simple-border" class="section bottom-cta">
+<h2 id="try-simple-border">Ajouter une bordure noire sans recadrage</h2>
+<p>Téléchargez Simple Border, choisissez le noir et exportez une photo propre et encadrée en quelques clics.</p>
+<div aria-label="Télécharger Simple Border" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-bottom" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<span class="localized-store-cta">Télécharger sur l’App Store</span>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-bottom" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Télécharger sur Google Play</span>
+</a>
+</div>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/fr/">Simple Border</a> · Tous droits réservés.</div>
+<nav aria-label="Pied de page"><a href="/fr/#guides">Guides Journal</a> <a href="/fr/nouveautes-ios.html">des modifications</a> <a href="mailto:support+simpleborder@sneawo.com">Assistance</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Confidentialité</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Conditions</a></nav>
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

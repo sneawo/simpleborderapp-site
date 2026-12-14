@@ -3,3 +3,4 @@ exclude:
   - README.md
   - .gitignore
   - .DS_Store
+  - _localization

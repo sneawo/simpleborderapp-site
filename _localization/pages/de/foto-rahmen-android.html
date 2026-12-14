@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Fotos auf Android mit einem Rahmen versehen – Simple Border</title>
+<meta content="Fügen Sie Android-Fotos einfache oder doppelte Ränder hinzu, ohne sie zu beschneiden. Folgen Sie echten Screenshots, legen Sie die Breite und Farbe jedes Randes fest und speichern oder teilen Sie Ihr Foto." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/de/foto-rahmen-android.html" rel="canonical"/>
+<meta content="Fotos auf Android mit einem Rahmen versehen" property="og:title"/>
+<meta content="Folgen Sie dem Android-Editor Schritt für Schritt, einschließlich doppelter Ränder mit unterschiedlichen Breiten und Farben. Enthält echte Screenshots und Hilfe beim Auffinden gespeicherter Exporte." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-11-16" property="article:published_time"/>
+<meta content="2026-12-07" property="article:modified_time"/>
+<meta content="https://simpleborder.app/de/foto-rahmen-android.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .intro .quick-answer {
+            padding: 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(126, 231, 135, .07);
+            color: var(--fg);
+        }
+
+        .intro a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .faq {
+            margin-top: 24px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+
+        .platform-switch {
+            display: inline-flex;
+            gap: 4px;
+            margin: 16px 0 4px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #111;
+        }
+        .platform-switch a {
+            padding: 9px 14px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .platform-switch a[aria-current="page"] {
+            background: var(--accent);
+            color: #041a08;
+        }
+        .platform-switch a:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+        }
+
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        [id] { scroll-margin-top: 24px; }
+        .intro { max-width: 74ch; }
+        .updated { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+        .guide-nav { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 24px 0 32px; }
+        .guide-nav a { text-decoration: underline; text-underline-offset: 4px; }
+        .walkthrough { margin: 40px 0; }
+        .step-row { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: center; padding: 36px 0; border-top: 1px solid var(--border); }
+        .step-copy { max-width: 52ch; }
+        .step-copy h2 { font-size: 24px; line-height: 1.3; margin: 0 0 18px; }
+        .step-copy h3 { font-size: 19px; margin: 30px 0 8px; }
+        .step-copy p { margin: 0 0 16px; }
+        .step-copy a, .save-section a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .step-copy ol { padding-left: 22px; margin: 20px 0; }
+        .step-copy li { margin: 12px 0; }
+        .step-copy dl { margin: 24px 0; }
+        .step-copy dt { font-weight: 700; margin-top: 14px; }
+        .step-copy dd { color: var(--muted); margin: 2px 0 0; }
+        .screen-figure { margin: 0; width: 100%; }
+        .screen-link { display: block; width: min(100%, 360px); margin: 0 auto; padding: 5px; border: 1px solid #58585e; border-radius: 30px; background: #252528; }
+        .screen-link img { display: block; width: 100%; height: auto; border-radius: 24px; }
+        .screen-figure figcaption { max-width: 360px; margin: 14px auto 0; color: var(--muted); font-size: 14px; text-align: center; }
+        .screen-figure figcaption a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .save-section { max-width: 72ch; padding: 28px 0; border-top: 1px solid var(--border); }
+        .save-section h2 { font-size: 24px; margin: 0 0 12px; }
+        .faq-item + .faq-item { margin-top: 28px; }
+        .faq-item p { max-width: 78ch; }
+        .faq-item .release-link { margin-top: 10px; }
+        .section { padding: 24px; }
+        @media (max-width: 760px) {
+            .step-row { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
+            .step-copy { max-width: none; }
+            .screen-figure { max-width: 380px; margin: 0 auto; }
+        }
+        @media (max-width: 400px) {
+            .wrap { padding: 18px; }
+            .section { padding: 18px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .store-badge { transition: none; } }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "So fügen Sie Fotos auf Android Ränder hinzu, ohne sie zu beschneiden",
+    "description": "Wählen Sie ein Foto aus, legen Sie die Form, Breite und Farbe des Rahmens fest und speichern oder teilen Sie es dann mit Simple Border auf Android.",
+    "url": "https://simpleborder.app/de/foto-rahmen-android.html",
+    "datePublished": "2026-11-16",
+    "dateModified": "2026-12-07",
+    "image": "https://simpleborder.app/i/how-to/android-border-editor.webp",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "Android-Telefon mit Simple Border"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "Wählen Sie Ihr Foto",
+        "text": "Installieren Sie Simple Border von Google Play und öffnen Sie es. Tippen Sie auf „Medien auswählen“ und wählen Sie dann Ihr Foto in der Android-Systemauswahl aus.",
+        "url": "https://simpleborder.app/de/foto-rahmen-android.html#choose-photo"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Wählen Sie die Rahmenform",
+        "text": "Wählen Sie 1:1 für ein Quadrat, 4:5 für eine Leinwand im Hochformat oder „Original“, um das Seitenverhältnis des Fotos beizubehalten. Wählen Sie „Sogar“, wenn Sie auf allen Seiten die gleiche Randstärke wünschen.",
+        "url": "https://simpleborder.app/de/foto-rahmen-android.html#choose-format"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Passen Sie die Randbreite an",
+        "text": "Wenn die Schaltfläche „Verschachtelte Quadrate“ sichtbar ist, wählen Sie zuerst „Äußerer Rand“ aus. Das größere Quadrat wird hervorgehoben, wenn es ausgewählt ist. Bewegen Sie den Schieberegler unterhalb der Formatkacheln, um den äußeren Rand schmaler oder breiter zu machen. Sehen Sie sich die Vorschau an, während Sie sie anpassen.",
+        "url": "https://simpleborder.app/de/foto-rahmen-android.html#border-width"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Wählen Sie eine Rahmenfarbe",
+        "text": "Tippen Sie auf das runde Farbsteuerelement neben dem Schieberegler. Wählen Sie Weiß, Schwarz, eine vorgeschlagene Farbe oder eine benutzerdefinierte Farbe und schließen Sie dann das Bedienfeld.",
+        "url": "https://simpleborder.app/de/foto-rahmen-android.html#border-color"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Speichern oder teilen Sie Ihr Foto",
+        "text": "Tippen Sie auf „Speichern“, das Symbol mit dem Abwärtspfeil unten rechts, und warten Sie, bis „Speichern abgeschlossen“ ist. Verwenden Sie „Teilen“, um eine umrandete Kopie an eine andere App zu senden.",
+        "url": "https://simpleborder.app/de/foto-rahmen-android.html#save-photo"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Warum kann ich den zweiten Rand auf Android nicht sehen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Der innere Rand beginnt bei der Breite 0 und ist daher unsichtbar, bis Sie die Breite erhöhen. Wählen Sie „Innerer Rahmen“ mit der Schaltfläche „Verschachtelte Quadrate“ aus, erhöhen Sie die Breite über 0 und wählen Sie eine andere Farbe als der äußere Rahmen. Wenn die Schaltfläche fehlt, öffnen Sie die Einstellungen mit dem Zahnradsymbol und aktivieren Sie Zweiter Rand. Doppelte Ränder erfordern Simple Border 3.0.0 oder höher auf Android."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie kehre ich zu einer einzelnen Grenze zurück?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Wählen Sie „Innerer Rahmen“ und verschieben Sie seine Breite auf 0. Sie können auch „Zweiter Rand“ in den Einstellungen deaktivieren, um nur den äußeren Rahmen zu verwenden. Passen Sie die Außenbreite und die Farbe wie gewohnt an."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wo sind meine gespeicherten Fotos und Videos auf Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In Simple Border 2.1.0 werden neue Fotos und Videos zusammen in Pictures/Simple Border auf Android 11 und höher gespeichert. Suchen Sie unter Android 10 in DCIM/Simple Border. Suchen Sie den Ordner in Ihrer Galerie oder Ihrem Dateimanager. Frühere Exporte bleiben an ihren vorherigen Standorten."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Was ist der Unterschied zwischen Speichern und Teilen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Speichern erstellt eine Kopie in der Medienbibliothek Ihres Geräts. Share bereitet eine temporäre, umrandete Kopie für eine andere App vor. Durch das Öffnen des Freigabemenüs wird nicht auch eine Galeriekopie gespeichert. Wählen Sie „Speichern“, wenn Sie die exportierte Datei auf Ihrem Gerät behalten möchten."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Warum kann ich die Schaltfläche „Speichern“ oder „Teilen“ nicht sehen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Öffnen Sie die Einstellungen über das Zahnradsymbol und aktivieren Sie „Speichern-Schaltfläche anzeigen“ und „Teilen-Schaltfläche anzeigen“. Sie können beide Aktionen ausblenden, aber mindestens eine bleibt sichtbar."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Simple Border",
+        "item": "https://simpleborder.app/de/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Leitfaden für Android-Fotoränder",
+        "item": "https://simpleborder.app/de/foto-rahmen-android.html"
+      }
+    ]
+  }
+]
+</script>
+<style>
+.store-badge .localized-store-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #6e6e72;
+    border-radius: 9px;
+    background: #080809;
+    color: #f5f5f7;
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 650;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Zur Startseite" href="/de/"><img alt="Simple Border App-Symbol" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/de/">Simple Border</a></div>
+</div>
+<nav aria-label="Laden Sie Simple Border für Android herunter" class="store-links header-store">
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Bei Google Play herunterladen</span>
+</a>
+</nav>
+</header>
+<main>
+<nav aria-label="Anleitung für iPhone oder Android" class="platform-switch"><a href="/de/foto-rahmen-iphone.html">iPhone &amp; iPad</a> <a aria-current="page" href="/de/foto-rahmen-android.html">Android</a></nav>
+<h1 class="page-title">Fotos auf Android mit einem Rahmen versehen</h1>
+<p class="subtitle">Ein weißer Rahmen, ein schwarzer Rand oder eine Farbe Ihres Fotos. Behalten Sie die gesamte Komposition bei.</p>
+<p class="updated">Aktualisiert <time datetime="2026-12-07">am 7. Dezember 2026</time></p>
+<section aria-label="Schnelle Antwort" class="intro">
+<p class="quick-answer">Öffnen Sie ein Foto in Simple Border, wählen Sie die Rahmenform aus und passen Sie dann die Rahmenbreite und -farbe an. Tippen Sie auf <strong>Speichern</strong>, um eine Kopie auf Ihrem Android-Gerät zu behalten, oder <strong>Teilen</strong>, um sie an eine andere App zu senden. Der Rand fügt Platz um Ihr Foto hinzu, ohne es zu beschneiden.</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-intro" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Bei Google Play herunterladen</span>
+</a></div>
+</section>
+<nav aria-label="Auf dieser Seite" class="guide-nav"><a href="#choose-photo">Wählen Sie ein Foto und ein Format aus.</a> <a href="#border-width">Legen Sie Breite und Farbe fest.</a> <a href="#double-borders">Fügen Sie einen doppelten Rahmen hinzu.</a> <a href="#save-photo">Speichern oder teilen.</a> <a href="#android-saved-exports">Suchen Sie nach gespeicherten Dateien</a></nav>
+<div class="walkthrough">
+<section aria-labelledby="choose-photo" class="step-row">
+<div class="step-copy">
+<h2 id="choose-photo">1. Wählen Sie Ihr Foto</h2><p><small>Originalaufnahmen der App. Die Bedienelemente im Screenshot können auf Englisch beschriftet sein.</small></p>
+<p>Installieren Sie <a data-umami-event="google-play-download" data-umami-event-location="android-guide-steps" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">Simple Border von Google Play</a> und öffnen Sie es. Tippen Sie auf <strong>Medien wählen</strong> und wählen Sie dann Ihr Foto in der Android-Systemauswahl aus.</p>
+<h3 id="choose-format">2. Wählen Sie die Rahmenform</h3>
+<p>Nutzen Sie die Formatkacheln unterhalb der Vorschau. Das Foto passt in die neue Leinwand; Der zusätzliche Platz wird zur Grenze.</p>
+<dl>
+<dt>1:1 oder 4:5</dt><dd>Eine quadratische bzw. Porträt-Leinwand. Der Screenshot zeigt 4:5.</dd>
+<dt>Original</dt><dd>Behalten Sie das Seitenverhältnis des Fotos beim Hinzufügen des Rahmens bei.</dd>
+<dt>Sogar</dt><dd>Verwenden Sie auf jeder Seite die gleiche Randstärke. Das endgültige Seitenverhältnis kann sich ändern.</dd>
+</dl>
+<p>Sie können durch die Formatzeile scrollen, um weitere Auswahlmöglichkeiten anzuzeigen. Nutzen Sie die Vorschau, um die vollständige Komposition zu überprüfen, bevor Sie fortfahren.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="Größeren Screenshot öffnen: Simple Border -Android-Editor mit einem Küstenfoto, einem weißen Rand, 4:5 ausgewählt und dem Breitenregler auf 8 eingestellt" class="screen-link" href="/i/how-to/android-border-editor.webp" rel="noopener" target="_blank">
+<img alt="Simple Border -Android-Editor mit einem Küstenfoto, einem weißen Rand, 4:5 ausgewählt und dem Breitenregler auf 8 eingestellt" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-border-editor.webp" width="720"/>
+</a>
+<figcaption>Android-Editor mit ausgewähltem 4:5-Format und weißem Rand. <a href="/i/how-to/android-border-editor.webp" rel="noopener" target="_blank">Größeren Screenshot ansehen</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="border-width" class="step-row">
+<div class="step-copy">
+<h2 id="border-width">3. Passen Sie die Randbreite an</h2>
+<p>Wenn die Schaltfläche „Verschachtelte Quadrate“ sichtbar ist, wählen Sie zuerst <strong>Außenrand</strong> aus. Das größere Quadrat wird hervorgehoben, wenn es ausgewählt ist. Bewegen Sie den Schieberegler unterhalb der Formatkacheln, um den äußeren Rand schmaler oder breiter zu machen. Sehen Sie sich die Vorschau an, während Sie sie anpassen.</p>
+<p>Eine feste Form wie 1:1 oder 4:5 kann auf zwei Seiten mehr Platz lassen, wenn Ihr Foto eine andere Form hat. Wählen Sie „ <strong>Gleichmäßig</strong> wenn die gleiche Dicke auf allen vier Seiten wichtiger ist als das endgültige Verhältnis“.</p>
+<h3 id="border-color">4. Wählen Sie eine Rahmenfarbe</h3>
+<p>Tippen Sie auf das runde Farbsteuerelement neben dem Schieberegler. Wählen Sie Weiß, Schwarz oder eine vorgeschlagene Farbe oder verwenden Sie die Farbauswahl für einen benutzerdefinierten Farbton.</p>
+<p>Schließen Sie das Fenster, wenn Sie mit dem Ergebnis zufrieden sind. Um zwei Farben zu verwenden, folgen Sie dem <a href="#double-borders">Beispiel für einen doppelten Rahmen unten</a>. Informationen zu einem dunklen Rahmen oder Balken finden Sie in der <a href="/de/schwarze-fotoraender.html">Anleitung zum schwarzen Rand</a>.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="Größeren Screenshot öffnen: Android-Randfarbfeld mit einem Katzenfoto, einem warmen grauen Rahmen, gespeicherten Farben und vorgeschlagenen Farbfeldern" class="screen-link" href="/i/how-to/android-border-color-picker.webp" rel="noopener" target="_blank">
+<img alt="Android-Randfarbfeld mit einem Katzenfoto, einem warmgrauen Rahmen, gespeicherten Farben und vorgeschlagenen Farbfeldern" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-border-color-picker.webp" width="720"/>
+</a>
+<figcaption>Wählen Sie eine vorgeschlagene Farbe oder erstellen Sie Ihre eigene im Android-Farbfeld. <a href="/i/how-to/android-border-color-picker.webp" rel="noopener" target="_blank">Größeren Screenshot ansehen</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="save-photo" class="save-section">
+<h2 id="save-photo">5. Speichern oder teilen Sie Ihr Foto</h2>
+<p>Tippen Sie auf <strong>Speichern</strong> (das Abwärtspfeilsymbol unten rechts) und warten Sie, bis <strong>„Speichern abgeschlossen“ ist</strong>. Öffnen Sie die gespeicherte Datei in Ihrer Galerie und überprüfen Sie sie vor dem Posten.</p>
+<p>Verwenden Sie <strong>Teilen</strong>, das Symbol mit den verbundenen Punkten neben „Speichern“, um eine umrandete Kopie an eine andere App zu senden. Wenn Sie auch eine Galeriekopie wünschen, verwenden Sie Speichern. <a href="#android-saved-exports">Suchen Sie unten nach dem Exportordner</a>.</p>
+<p>Das Beibehalten der vollständigen Zusammensetzung bedeutet nicht, dass die Datei verlustfrei ist. Android-Fotoexporte sind JPEGs; Überprüfen Sie das gespeicherte Bild in voller Größe, wenn es auf feine Details ankommt.</p>
+</section>
+</div>
+<section aria-labelledby="double-border-title" class="step-row" id="double-borders">
+<div class="step-copy">
+<h2 id="double-border-title">Fügen Sie einen doppelten Rand mit zwei Farben hinzu</h2>
+<p>In Simple Border 3.0.0 und höher auf Android verfügen die inneren und äußeren Ränder über separate Breiten- und Farbeinstellungen. Eine dünne dunkle Innenlinie kann ein blasses Foto von einem breiteren weißen Rahmen trennen.</p>
+<p>Mit der Schaltfläche „Verschachtelte Quadrate“ neben dem Farbsteuerelement können Sie zwischen <strong>Innenrand</strong> und <strong>Außenrand</strong> wechseln. Das hervorgehobene Quadrat zeigt, welches der Schieberegler und die Farbsteuerung ändern.</p>
+<p>So fertigen Sie den hier gezeigten Rahmen in Anthrazit und Weiß an:</p>
+<ol>
+<li>Wählen Sie <strong>Gleichmäßig</strong> in der Formatzeile.</li>
+<li>Tippen Sie auf die Schaltfläche „Verschachtelte Quadrate“, um <strong>Innenrand</strong> auszuwählen. Stellen Sie die Breite auf <strong>2</strong> ein und wählen Sie mit dem runden Farbregler ein dunkles Grau aus.</li>
+<li>Tippen Sie erneut auf die Schaltfläche, um <strong>Außenrand</strong> auszuwählen. Stellen Sie die Breite auf <strong>9</strong> ein und wählen Sie Weiß.</li>
+<li>Überprüfen Sie die Vorschau und tippen Sie dann auf <strong>Speichern</strong>, um das umrandete Foto beizubehalten.</li>
+</ol>
+<p>Sie können einen der Ränder unabhängig voneinander anpassen oder im Stilbedienfeld <strong>Blur</strong> wählen. Für Videos stehen dieselben Steuerelemente mit zwei Rändern zur Verfügung. Weitere Informationen finden Sie in den <a href="/de/versionsverlauf-android.html#release-3-0-0">Versionshinweisen zu Android 3.0.0</a>.</p>
+<p>Siehst du nur ein Bild? <a href="#missing-inner-border">Überprüfen Sie die Einstellung für die Innenbreite und den zweiten Rand</a>.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="Größeren Screenshot öffnen: Android-Editor mit einer schlafenden weißen Katze, einem dünnen anthrazitfarbenen Innenrand und einem breiten weißen Außenrand" class="screen-link" href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">
+<img alt="Android-Editor mit einer schlafenden weißen Katze mit einem anthrazitfarbenen Innenrand und einem weißen Außenrand, gerade ausgewählt und einer Außenbreite von 9" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-double-border-editor.webp" width="720"/>
+</a>
+<figcaption>Android 3.0.0: Gerade, Innenbreite 2 in Anthrazit, Außenbreite 9 in Weiß. Der äußere Rand ist ausgewählt. <a href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">Größeren Screenshot ansehen</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="export-help" class="section faq">
+<h2 id="export-help">Randeinstellungen und gespeicherte Exporte</h2>
+<div class="faq-item">
+<h3 id="missing-inner-border">Warum kann ich den zweiten Rand auf Android nicht sehen?</h3>
+<p>Der innere Rand beginnt bei der Breite 0 und ist daher unsichtbar, bis Sie die Breite erhöhen. Wählen Sie „Innerer Rahmen“ mit der Schaltfläche „Verschachtelte Quadrate“ aus, erhöhen Sie die Breite über 0 und wählen Sie eine andere Farbe als der äußere Rahmen. Wenn die Schaltfläche fehlt, öffnen Sie die Einstellungen mit dem Zahnradsymbol und aktivieren Sie Zweiter Rand. Doppelte Ränder erfordern Simple Border 3.0.0 oder höher auf Android.</p>
+</div>
+<div class="faq-item">
+<h3 id="single-border">Wie kehre ich zu einer einzelnen Grenze zurück?</h3>
+<p>Wählen Sie „Innerer Rahmen“ und verschieben Sie seine Breite auf 0. Sie können auch „Zweiter Rand“ in den Einstellungen deaktivieren, um nur den äußeren Rahmen zu verwenden. Passen Sie die Außenbreite und die Farbe wie gewohnt an.</p>
+</div>
+<div class="faq-item">
+<h3 id="android-saved-exports">Wo sind meine gespeicherten Fotos und Videos auf Android?</h3>
+<p>In Simple Border 2.1.0 werden neue Fotos und Videos zusammen in Pictures/Simple Border auf Android 11 und höher gespeichert. Suchen Sie unter Android 10 in DCIM/Simple Border. Suchen Sie den Ordner in Ihrer Galerie oder Ihrem Dateimanager. Frühere Exporte bleiben an ihren vorherigen Standorten.</p>
+<p class="release-link"><a href="/de/versionsverlauf-android.html#release-2-1-0">Was hat sich in Android 2.1.0 geändert</a>?</p>
+</div>
+<div class="faq-item">
+<h3 id="save-or-share">Was ist der Unterschied zwischen Speichern und Teilen?</h3>
+<p>Speichern erstellt eine Kopie in der Medienbibliothek Ihres Geräts. Share bereitet eine temporäre, umrandete Kopie für eine andere App vor. Durch das Öffnen des Freigabemenüs wird nicht auch eine Galeriekopie gespeichert. Wählen Sie „Speichern“, wenn Sie die exportierte Datei auf Ihrem Gerät behalten möchten.</p>
+</div>
+<div class="faq-item">
+<h3 id="missing-save">Warum kann ich die Schaltfläche „Speichern“ oder „Teilen“ nicht sehen?</h3>
+<p>Öffnen Sie die Einstellungen über das Zahnradsymbol und aktivieren Sie „Speichern-Schaltfläche anzeigen“ und „Teilen-Schaltfläche anzeigen“. Sie können beide Aktionen ausblenden, aber mindestens eine bleibt sichtbar.</p>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Wählen Sie einen Stil für Ihr nächstes Foto</h2>
+<p>Für einen fokussierten Dark-Frame-Workflow lesen Sie, <a href="/de/schwarze-fotoraender.html">wie Sie schwarze Ränder oder schwarze Balken hinzufügen</a>. Informationen zum Auswählen einer Leinwand für einen Beitrag finden Sie im <a href="/de/instagram-bilder-ohne-zuschnitt.html">Leitfaden zum Instagram -Format</a>.</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-bottom" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<span class="localized-store-cta">Bei Google Play herunterladen</span>
+</a></div>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/de/">Simple Border</a> · Alle Rechte vorbehalten.</div>
+<nav aria-label="Fußzeile"><a href="/de/#guides">Anleitungen,</a> <a href="/de/versionsverlauf-android.html">Änderungsprotokoll,</a> <a href="mailto:support+simpleborder@sneawo.com">Support</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">,</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Datenschutzbestimmungen</a></nav>
+</footer>
+</div>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
