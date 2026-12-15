@@ -4,6 +4,12 @@
 
 For the latest features, screenshots, and store links, visit **https://simpleborder.app**.
 
+## Site styles
+
+All pages and translations share [style.css](style.css). Edit the shared rules there for typography, colors and spacing. The homepage uses a coral italic accent for the no-crop message. Guides, comparisons and release notes use plain headings. CSS-only edits leave the HTML and translation hashes unchanged.
+
+For page and translation changes, see the [localization workflow](_localization/README.md).
+
 ## App Store campaign attribution
 
 App Store links use provider token `124097192`, taken from the campaign link generated in App Store Connect. The campaign token (`ct`) identifies the website page; buttons on the same page share a campaign. The media type is `mt=8`.

@@ -24,6 +24,12 @@ The website language applies to the page. App languages were checked against the
 
 `manifest.json` is the route map and release allowlist. It carries the English source hashes used for translation. The builder refuses multilingual staging if an English source has changed since the translations were checked. Refresh and review affected equivalents before updating a hash.
 
+## Shared styling
+
+The ten English pages and their translations all use the root `style.css`. The English link is `style.css` and the localized link is `../style.css`, relative to the public page. Use the same body class on every translation of a page. Shared typography, layout, component rules and the language selector belong in this stylesheet.
+
+For a CSS-only change, edit `style.css` once. The existing HTML links remain valid and the English source hashes stay the same. The builder copies the stylesheet for every mode. Verification checks the staged file, each page's stylesheet link and the consistency of body classes across languages.
+
 ## Preview and stage
 
 From the checkout:
@@ -32,7 +38,7 @@ From the checkout:
 python3 _localization/build.py /tmp/simpleborder-preview --preview --serve
 python3 _localization/verify.py /tmp/simpleborder-preview en de es fr hi ja ko pt-BR da id it nl pl sv --preview
 python3 _localization/build.py /tmp/simpleborder-default
-python3 _localization/verify.py /tmp/simpleborder-default en
+python3 _localization/verify.py /tmp/simpleborder-default en de es fr hi ja ko pt-BR da id it nl pl sv
 python3 _localization/build.py /tmp/simpleborder-review --simulate de es fr hi ja ko pt-BR da id it nl pl sv
 python3 _localization/verify.py /tmp/simpleborder-review en de es fr hi ja ko pt-BR da id it nl pl sv
 ```
@@ -43,7 +49,7 @@ Choose new output directories when repeating builds. Preview binds to 127.0.0.1 
 
 GitHub Pages builds the checkout root. Jekyll's underscore convention and the explicit exclusion in `_config.yml` keep the source files in `_localization` out of the Pages artifact. The release allowlist in `manifest.json` determines which locale routes the production stage generates, lists in the sitemap and links in each page's footer and head. Neither the builder nor the validator deploys or modifies the checkout.
 
-Stage the approved release with `python3 _localization/build.py /tmp/simpleborder-release` and verify it with all languages in manifest order. Copy the staged HTML, sitemap and locale directories into the release worktree. The HTML head carries reciprocal alternates for the enabled routes. For rollback, restore the English-only allowlist, verify a fresh English stage, copy the refreshed English pages and sitemap, and remove all public localized directories in the release worktree. The excluded translation sources remain available.
+Stage the approved release with `python3 _localization/build.py /tmp/simpleborder-release` and verify it with all languages in manifest order. Copy the staged HTML, `style.css`, sitemap and locale directories into the release worktree. The HTML head carries reciprocal alternates for the enabled routes. For rollback, restore the English-only allowlist, verify a fresh English stage, copy the refreshed English pages and sitemap, and remove all public localized directories in the release worktree. The excluded translation sources remain available.
 
 ## Editorial status
 

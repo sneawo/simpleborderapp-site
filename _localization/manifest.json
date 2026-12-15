@@ -140,7 +140,7 @@
   },
   "pages": {
     "index.html": {
-      "sourceSha256": "d59914d776ac24412c1b3f89ffcbd1e9a39004ba8acec4b9979a18cbab6ab0fb",
+      "sourceSha256": "3c33ff0c7db1e8a08e4e00f7d4df48bd3ea60346a56b82ef41405c2e20dd82b0",
       "routes": {
         "en": "/",
         "de": "/de/",
@@ -159,7 +159,7 @@
       }
     },
     "how-to-add-borders-to-photos-on-iphone.html": {
-      "sourceSha256": "bd5c1c01055836be1f9f6aa0c5549e330307aec3d3ad3d9acebfffd3fb05c225",
+      "sourceSha256": "3843791c59dfeea5df420b2d9227f9a165ae82fbcb549af9245b886682054126",
       "routes": {
         "en": "/how-to-add-borders-to-photos-on-iphone.html",
         "de": "/de/foto-rahmen-iphone.html",
@@ -178,7 +178,7 @@
       }
     },
     "how-to-add-borders-to-photos-on-android.html": {
-      "sourceSha256": "794d35bee178c1e292be6c0cb4cb2b8651f4e5604c5f7083d2e0a26146ceb72b",
+      "sourceSha256": "5bba60ecd65bcd362265138b3384f84753f9a77df98d2c8a80681782e600e025",
       "routes": {
         "en": "/how-to-add-borders-to-photos-on-android.html",
         "de": "/de/foto-rahmen-android.html",
@@ -197,7 +197,7 @@
       }
     },
     "how-to-add-black-borders-to-photos.html": {
-      "sourceSha256": "98c768c760008ec11e1b6ad57f768474a73c97765e13adf00c35e424057b7edf",
+      "sourceSha256": "31daf6b092bf7f075bc40f7e116a5420004b639b94634209dfea532c94f2b499",
       "routes": {
         "en": "/how-to-add-black-borders-to-photos.html",
         "de": "/de/schwarze-fotoraender.html",
@@ -216,7 +216,7 @@
       }
     },
     "how-to-add-borders-to-photos-without-losing-hdr-or-exif.html": {
-      "sourceSha256": "90a63df17dc18329f6116c4a51c06ead378916821508cdc56e01780d54d81de2",
+      "sourceSha256": "f0926757af24801d01f00030ee9c866331a0475294eac89f6a94c49cc7252ebe",
       "routes": {
         "en": "/how-to-add-borders-to-photos-without-losing-hdr-or-exif.html",
         "de": "/de/fotorahmen-ohne-hdr-exif-verlust.html",
@@ -235,7 +235,7 @@
       }
     },
     "how-to-format-images-for-instagram-without-cropping.html": {
-      "sourceSha256": "0b2f10b8247fb5472fc463958c56ae43be7a26eb2f40aaab7fe6ab22dff5aca2",
+      "sourceSha256": "3ae790ac7394f5e53905f30ff6383ee6483540ad6ae28bffbe3bbccacbed1f84",
       "routes": {
         "en": "/how-to-format-images-for-instagram-without-cropping.html",
         "de": "/de/instagram-bilder-ohne-zuschnitt.html",
@@ -254,7 +254,7 @@
       }
     },
     "how-to-prepare-instagram-carousel-photos-on-iphone.html": {
-      "sourceSha256": "073d2c867c85476b35a505f9a41f165e833bb123a9a7a11f2659f485409419be",
+      "sourceSha256": "bca682af6f017a6289bbc85d094717cc5412a8c9dc42893ffcfd3fb18ce7fe8f",
       "routes": {
         "en": "/how-to-prepare-instagram-carousel-photos-on-iphone.html",
         "de": "/de/instagram-karussell-iphone.html",
@@ -273,7 +273,7 @@
       }
     },
     "best-white-border-app.html": {
-      "sourceSha256": "5aa5a3d4caab070503c83b9deb650f827c36ab1cb974a59a6bd922231736e400",
+      "sourceSha256": "ec51c419dc2bb0acb57832702cd65ecf4131d37b7a5ad187c160c2610389b044",
       "routes": {
         "en": "/best-white-border-app.html",
         "de": "/de/beste-app-weisse-fotoraender.html",
@@ -292,7 +292,7 @@
       }
     },
     "changelog.html": {
-      "sourceSha256": "8310003b784b6087570d693237a38ef8a05f7c99ea161e7f4851567882e52f6e",
+      "sourceSha256": "1c211cfa5270ced584f7d941f525d973132314e64268a0a6f21151994b37ae90",
       "routes": {
         "en": "/changelog.html",
         "de": "/de/versionsverlauf-ios.html",
@@ -311,7 +311,7 @@
       }
     },
     "changelog-android.html": {
-      "sourceSha256": "08ff03661f43085f28ff8e6b861792505fceeddfe67cd9e28e03f02b80bccc1c",
+      "sourceSha256": "3d27700f7d0bf39df8763ac6a0f41267da09b3867fa59e98c10b9d612de518cf",
       "routes": {
         "en": "/changelog-android.html",
         "de": "/de/versionsverlauf-android.html",

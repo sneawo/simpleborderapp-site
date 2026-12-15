@@ -17,6 +17,7 @@ class Page(HTMLParser):
     def __init__(self, source):
         super().__init__(convert_charrefs=True)
         self.lang = ''
+        self.body_classes = set()
         self.title = ''
         self.headlines = []
         self.description = ''
@@ -24,6 +25,8 @@ class Page(HTMLParser):
         self.og_url = []
         self.alternates = []
         self.links = []
+        self.stylesheets = []
+        self.embedded_css = False
         self.media = []
         self.store_links = []
         self.store_badges = []
@@ -42,6 +45,10 @@ class Page(HTMLParser):
         if tag in ('title', 'h1') or (tag == 'script' and a.get('type') == 'application/ld+json'):
             self.open_text = tag
             self.buffer = []
+        if tag == 'style' or 'style' in a:
+            self.embedded_css = True
+        if tag == 'body':
+            self.body_classes = set(a.get('class', '').split())
         if tag == 'html':
             self.lang = a.get('lang')
         if a.get('id'):
@@ -67,6 +74,9 @@ class Page(HTMLParser):
                 self.canonicals.append(a['href'])
             elif a.get('rel') == 'alternate' and a.get('hreflang'):
                 self.alternates.append((a['hreflang'], a['href']))
+            elif a.get('rel') == 'stylesheet':
+                self.stylesheets.append(a['href'])
+                self.links.append(a['href'])
             elif a.get('rel') == 'icon':
                 self.links.append(a['href'])
         if tag == 'meta':
@@ -109,6 +119,7 @@ class Page(HTMLParser):
 
 
 def verify(directory, enabled, preview):
+    assert (directory / 'style.css').read_bytes() == (SITE / 'style.css').read_bytes(), 'Shared stylesheet differs'
     pages = {}
     file_set = set(directory.rglob('*.html'))
     expected_urls = set()
@@ -124,6 +135,9 @@ def verify(directory, enabled, preview):
             parsed = pages[route] = Page(actual)
             expected_urls.add(ORIGIN + route)
             assert parsed.lang == lang, (route, parsed.lang)
+            assert parsed.body_classes == ref.body_classes, (route, "page layout classes differ")
+            sheets = [urljoin(ORIGIN + route, href) for href in parsed.stylesheets]
+            assert sheets == [ORIGIN + '/style.css'] and not parsed.embedded_css, (route, 'expected only style.css')
             assert len(parsed.headlines) == 1 and parsed.title and parsed.description, route
             assert parsed.canonicals == [ORIGIN + route] and parsed.og_url == [ORIGIN + route], route
             expected_alternates = ([(code, ORIGIN + spec['routes'][code]) for code in enabled] +

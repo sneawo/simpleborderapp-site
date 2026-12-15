@@ -91,15 +91,7 @@ def augment(text, routes, lang, enabled):
     alternatives = '\n'.join(f'<link rel="alternate" hreflang="{tag}" href="{ORIGIN}{routes[tag]}">'
                              for tag in enabled)
     alternatives += f'\n<link rel="alternate" hreflang="x-default" href="{ORIGIN}{routes["en"]}">'
-    css = '''<style>
-footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
-.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
-.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
-.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
-.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
-.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-</style>'''
-    text = insert(text, '</head>', marked('head', alternatives + '\n' + css))
+    text = insert(text, '</head>', marked('head', alternatives))
     links = []
     for code in enabled:
         name = escape(LOCALES[code]['label'])
@@ -150,7 +142,7 @@ def build(destination, enabled, preview=False):
     if preview:
         generated['robots.txt'] = 'User-agent: *\nDisallow: /\n'
     static = subprocess.check_output(['git', 'ls-files', '-z', 'i'], cwd=SITE, text=True).split('\0')
-    static = [Path(p) for p in static if p] + [Path('CNAME'), Path('llms.txt')]
+    static = [Path(p) for p in static if p] + [Path('CNAME'), Path('llms.txt'), Path('style.css')]
     if not preview:
         static.append(Path('robots.txt'))
     destination.mkdir(parents=True)
