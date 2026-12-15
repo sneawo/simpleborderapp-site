@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Lägg till en svart ram eller svarta fält på ett foto – Simple Border</title>
+<meta content="Lägg till en svart ram eller svarta fält utan att beskära fotot. Se exempel på båda inställningarna i Simple Border." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/sv/lagg-till-svart-ram-pa-foto.html" rel="canonical"/>
+<meta content="Lägg till en svart ram eller svarta fält på ett foto" property="og:title"/>
+<meta content="Lägg till en svart ram eller svarta fält utan att beskära fotot. Se exempel på båda inställningarna i Simple Border." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://simpleborder.app/sv/lagg-till-svart-ram-pa-foto.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/how-to/black-bars-example.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            background: linear-gradient(90deg, rgba(126, 231, 135, .12), rgba(11, 11, 12, .75));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, .2), rgba(11, 11, 12, .7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy,
+        .subtitle {
+            color: var(--muted);
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store {
+            margin-top: 18px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(30px, 6vw, 48px);
+            line-height: 1.12;
+            letter-spacing: -.5px;
+        }
+
+        .subtitle {
+            margin: 0 0 22px;
+            font-size: 17px;
+        }
+
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 22px;
+        }
+
+        .section h3 {
+            margin: 20px 0 8px;
+            font-size: 18px;
+        }
+
+        .section p {
+            margin: 0 0 12px;
+        }
+
+        .section ol,
+        .section ul {
+            margin: 0 0 12px 20px;
+            padding: 0;
+        }
+
+        .section li {
+            margin: 8px 0;
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .guide-image {
+            display: block;
+            width: min(100%, 340px);
+            height: auto;
+            max-height: 620px;
+            margin: 18px auto;
+            object-fit: cover;
+            object-position: top;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .comparison-grid figure {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .comparison-grid img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .comparison-grid figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+        }
+
+        .comparison-grid strong {
+            display: block;
+            color: var(--fg);
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-item h3,
+        .faq-item p {
+            margin: 0 0 6px;
+        }
+
+        .bottom-cta {
+            text-align: center;
+        }
+
+        .bottom-cta .store-links {
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 40px 0 16px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .wrap {
+                padding: 20px;
+            }
+
+            .comparison-grid {
+                gap: 10px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Hur man lägger till en svart ram eller svarta fält till ett foto",
+  "description": "Steg-för-steg-instruktioner för att lägga till en svart ram, svart ram eller svarta fält till ett foto utan att beskära.",
+  "dateModified": "2026-11-29",
+  "image": "https://simpleborder.app/i/how-to/black-border-color-picker.jpg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone eller Android-telefon"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Öppna ett foto",
+      "text": "Öppna Simple Border och välj det foto du vill rama in."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Välj ett bildförhållande",
+      "text": "Välj Original för en ram på varje sida, eller välj kvadratisk, 4:5 eller 9:16 för att skapa svarta fält som passar ett specifikt format."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Välj svart",
+      "text": "Öppna färgväljaren och välj svart som kantfärg."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Justera kanten",
+      "text": "Öka ramstorleken för en bård på varje sida. Ställ in ramstorleken till 0 när du bara vill ha svarta fält i det oanvända utrymmet som skapas av det valda bildförhållandet."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Exportera fotot",
+      "text": "Spara eller dela den färdiga bilden. Simple Border lägger till kanten som pixlar utan att beskära originalkompositionen."
+    }
+  ],
+  "inLanguage": "sv"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hur lägger jag till en svart ram till ett foto på iPhone eller Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Öppna fotot i Simple Border , välj ett bildförhållande, välj svart i färgväljaren, justera kantbredden och exportera bilden."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hur lägger jag till svarta fält utan att beskära fotot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Välj det utdataförhållande du behöver, ställ in kantfärgen på svart och ställ in ramstorleken på 0. Simple Border fyller bara det oanvända utrymmet med svarta fält istället för att förstora eller beskära fotot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Försämrar bildkvaliteten att lägga till en svart ram?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border lägger till pixlar runt fotot istället för att beskära dess sammansättning. Att behålla pixeldimensioner garanterar inte en förlustfri fil: exportformat och kvalitetsinställningar påverkar fortfarande den sparade bilden. Jämför de uppmätta måtten och metadata i vårt fotoexporttest och inspektera sedan en sparad bild i full storlek innan du exporterar en batch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan jag lägga till svarta kanter på videor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Samma kantfärg, bildförhållande och exportarbetsflöde fungerar med videor som stöds."
+      }
+    }
+  ],
+  "inLanguage": "sv"
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-add-black-borders-to-photos.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/schwarze-fotoraender.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/anadir-bordes-negros-fotos.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/ajouter-bordures-noires-photo.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/photo-par-kala-border.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/black-photo-border.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/black-photo-border.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/adicionar-bordas-pretas-fotos.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/sort-kant-om-foto.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/tambah-bingkai-hitam-foto.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/aggiungere-bordi-neri-foto.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/zwarte-rand-om-foto.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/dodaj-czarna-ramke-do-zdjecia.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/lagg-till-svart-ram-pa-foto.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-add-black-borders-to-photos.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/sv/nyheter-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Nytt i 9.0.0</span> <span class="promo-copy">Rama in foton och videor med en dubbel ram på iPhone och iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Till startsidan" href="/sv/"><img alt="Appikon för Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/sv/">Simple Border</a></div>
+</div>
+<nav aria-label="Hämta Simple Border" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Hämta i App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Hämta på Google Play"/>
+</a>
+</nav>
+</header>
+<main>
+<h1 class="page-title">Lägg till en svart ram eller svarta fält på ett foto</h1>
+<p class="subtitle" id="quick-answer-title">På iPhone eller Android öppnar du ditt foto i Simple Border och väljer svart i färgväljaren. Öka ramstorleken för att lägga till svart runt alla fyra sidorna. För att lägga till staplar över och under ett landskapsfoto, välj en fyrkantig duk och ställ in ramstorleken till 0.</p>
+<section aria-label="Två svarta raminställningar på samma foto" id="border-vs-bars">
+<div class="comparison-grid">
+<figure>
+<img alt="Ett kustfoto på en fyrkantig duk med svart utrymme på alla fyra sidor" height="1280" src="/i/how-to/black-frame-example.jpg" width="1280"/>
+<figcaption><strong>Svart ram på alla fyra sidor</strong> Välj fyrkantig och öka ramstorleken tills svart syns till vänster och höger också.</figcaption>
+</figure>
+<figure>
+<img alt="Samma kust sträcker sig till vänster och höger kant, med svarta staplar över och under" height="1280" src="/i/how-to/black-bars-example.jpg" width="1280"/>
+<figcaption><strong>Svarta fält ovanför och under</strong> Välj fyrkant och lämna ramstorleken på 0. Fotots fulla bredd fyller duken.</figcaption>
+</figure>
+</div>
+<p id="choose-black-border">Om du vill behålla fotots ursprungliga form väljer du <strong>Original</strong> och ökar ramstorleken. För staplar bredvid ett porträtt, välj en bredare duk och lämna storleken på <strong>0</strong>. Om duken och fotot har samma form finns det inget utrymme för staplar.</p>
+<div aria-label="Hämta Simple Border" class="store-links intro-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-intro" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Hämta i App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-intro" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Hämta på Google Play"/>
+</a>
+</div>
+</section>
+<section aria-labelledby="black-border-steps" class="section">
+<h2 id="black-border-steps">Lägg till en svart kant med Simple Border</h2>
+<ol>
+<li><strong>Öppna ett foto.</strong> Starta Simple Border och välj fotot eller videon du vill rama in.</li>
+<li><strong>Välj ett bildförhållande.</strong> Använd Original för en ram runt varje sida, eller välj kvadrat, 4:5 eller 9:16 när fotot måste passa ett specifikt format.</li>
+<li><strong>Välj svart.</strong> Öppna färgväljaren och välj svart för den heldragna kanten.</li>
+<li><strong>Ställ in ramstorleken.</strong> Öka den för en svart kant på varje sida. Ställ in den på <strong>0</strong> när du bara vill ha svarta fält i det oanvända utrymmet som skapas av det valda bildförhållandet.</li>
+<li><strong>Exportera.</strong> Spara den färdiga bilden eller dela den direkt. Appen lägger till ramarna som pixlar istället för att skära in i originalfotot.</li>
+</ol>
+<p>Använder du Android? Följ <a href="/sv/lagg-till-ram-pa-foto-android.html">Android-guiden för fotokanter</a>, inklusive <a href="/sv/lagg-till-ram-pa-foto-android.html#android-saved-exports">var du hittar sparade foton och videor</a>.</p>
+<img alt="Välj svart i Simple Border medan du förhandsgranskar svarta fält runt ett landskapsfoto" class="guide-image" height="1280" loading="lazy" src="/i/how-to/black-border-color-picker.jpg" width="591"/>
+</section>
+<section aria-labelledby="aspect-ratio" class="section">
+<h2 id="aspect-ratio">Välj rätt format</h2>
+<ul>
+<li><strong>Original:</strong> lägger till en enhetlig svart ram utan att ändra bildens form.</li>
+<li><strong>Square ( 1:1 ):</strong> användbar för kvadratiska sociala inlägg och konsekventa karuselldimensioner.</li>
+<li><strong>Porträtt ( 4:5 ):</strong> fyller mer vertikalt utrymme i Instagram flödet.</li>
+<li><strong>Vertikal ( 9:16 ):</strong> förbereder liggande eller kvadratisk media för berättelser, rullar och andra helskärmsplaceringar.</li>
+</ul>
+<p>För svarta fält väljer du målförhållandet och ställer in ramstorleken till <strong>0</strong>. Simple Border fyller den oanvända duken med svart istället för att zooma in i bilden, så viktiga detaljer stannar i ramen.</p>
+</section>
+<section aria-labelledby="other-styles" class="section">
+<h2 id="other-styles">Föreslagna färger och suddiga kanter</h2>
+<p>Svart är inte det enda alternativet. Färgväljaren kan föreslå färger som redan förekommer i ditt foto, vilket gör att kanten passar ihop med bilden. Du kan också byta från enfärgad till en mjuk suddig kant när du vill att det tomma utrymmet ska kännas som en förlängning av fotot.</p>
+<p>För ett konsekvent galleri eller portfolio, använd samma solida svarta ram över en uppsättning. För berättelser eller videor kan oskärpa kännas mer uppslukande samtidigt som man undviker en beskärning.</p>
+</section>
+<section aria-labelledby="black-border-faq" class="section">
+<h2 id="black-border-faq">Vanliga frågor</h2>
+<div class="faq-item">
+<h3>Hur lägger jag till en svart ram till ett foto på iPhone eller Android?</h3>
+<p>Öppna fotot i Simple Border, välj ett bildförhållande, välj svart i färgväljaren, justera kantbredden och exportera bilden.</p>
+</div>
+<div class="faq-item">
+<h3>Hur lägger jag till svarta fält utan att beskära fotot?</h3>
+<p>Välj det utdataförhållande du behöver, ställ in kantfärgen på svart och ställ in ramstorleken på 0. Simple Border fyller bara det oanvända utrymmet med svarta fält istället för att förstora eller beskära fotot.</p>
+</div>
+<div class="faq-item">
+<h3>Försämrar bildkvaliteten att lägga till en svart ram?</h3>
+<p>Simple Border lägger till pixlar runt fotot istället för att beskära dess sammansättning. Att behålla pixeldimensioner garanterar inte en förlustfri fil: exportformat och kvalitetsinställningar påverkar fortfarande den sparade bilden. Jämför de uppmätta måtten och metadata i vårt <a href="/sv/basta-appar-for-vita-fotoramar.html#methodology">fotoexporttest</a> och inspektera sedan en sparad bild i full storlek innan du exporterar en batch.</p>
+</div>
+<div class="faq-item">
+<h3>Kan jag lägga till svarta kanter på videor?</h3>
+<p>Ja. Samma kantfärg, bildförhållande och exportarbetsflöde fungerar med videor som stöds.</p>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Relaterade guider</h2>
+<p>För ett allmänt iPhone -arbetsflöde, läs <a href="/sv/lagg-till-ram-pa-foto-iphone.html">hur du lägger till ramar till foton på iPhone</a>. Om du förbereder ett inlägg, jämför storlekar i <a href="/sv/instagram-bilder-utan-beskarning.html">Instagram -formatguiden</a> eller förbered flera bilder med <a href="/sv/instagram-karusell-iphone.html">karusellguiden</a>. För vita ramar och exportjämförelser, se <a href="/sv/basta-appar-for-vita-fotoramar.html">sex vita ramappar jämförda</a>.</p>
+</section>
+<section aria-labelledby="try-simple-border" class="section bottom-cta">
+<h2 id="try-simple-border">Lägg till en svart kant utan att beskära</h2>
+<p>Ladda ner Simple Border, välj svart och exportera en ren inramad bild med några få tryck.</p>
+<div aria-label="Hämta Simple Border" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-bottom" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Hämta i App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-bottom" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Hämta på Google Play"/>
+</a>
+</div>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/sv/">Simple Border</a> · Alla rättigheter reserverade.</div>
+<nav aria-label="Navigering i sidfoten"><a href="/sv/#guides">Guider</a> <a href="/sv/nyheter-ios.html">Nyheter</a> <a href="mailto:support+simpleborder@sneawo.com">Support</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Integritet</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Användarvillkor</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="Språk"><details><summary>Språk · Svenska</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-add-black-borders-to-photos.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/schwarze-fotoraender.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/anadir-bordes-negros-fotos.html">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/ajouter-bordures-noires-photo.html">Français</a></li>
+<li><a lang="hi" hreflang="hi" href="/hi/photo-par-kala-border.html">हिन्दी</a></li>
+<li><a lang="ja" hreflang="ja" href="/ja/black-photo-border.html">日本語</a></li>
+<li><a lang="ko" hreflang="ko" href="/ko/black-photo-border.html">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/adicionar-bordas-pretas-fotos.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/sort-kant-om-foto.html">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/tambah-bingkai-hitam-foto.html">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/aggiungere-bordi-neri-foto.html">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/zwarte-rand-om-foto.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/dodaj-czarna-ramke-do-zdjecia.html">Polski</a></li>
+<li><span lang="sv" aria-current="page">Svenska</span></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

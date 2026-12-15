@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Bordures blanches sur iPhone : six apps comparées – Simple Border</title>
+<meta content="Comparez six applications iPhone pour les bordures blanches. Découvrez quelles images de vidéos et lesquelles ont conservé les détails et l'emplacement de l'appareil photo dans notre test d'exportation de photos Sony ZV-E10." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/fr/meilleures-apps-bordures-blanches.html" rel="canonical"/>
+<meta content="Bordures blanches sur iPhone : six apps comparées" property="og:title"/>
+<meta content="Choisissez une application iPhone pour un cadre carré blanc, une vidéo avec bordure ou une photo avec les détails de l'appareil photo intacts. Comparez les mesures des six exportations de photos." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-12-05" property="article:modified_time"/>
+<meta content="https://simpleborder.app/fr/meilleures-apps-bordures-blanches.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(26px, 5vw, 44px);
+            letter-spacing: -.4px;
+            line-height: 1.12;
+        }
+
+        .page-title span {
+            display: block;
+        }
+
+        .page-title .title-count {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: .62em;
+            font-weight: 650;
+            letter-spacing: 0;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 17px;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .choice-card {
+            border: 1px solid var(--border);
+            background: #101014;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .choice-card h3 {
+            margin-top: 0;
+        }
+
+        .choice-card p {
+            color: var(--muted);
+        }
+
+        .download-cta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid rgba(126, 231, 135, .45);
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(126, 231, 135, .12), rgba(21, 21, 23, .96));
+        }
+
+        .download-cta h2 {
+            margin: 2px 0 6px;
+            font-size: 20px;
+        }
+
+        .download-cta p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .cta-kicker {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        .download-cta .store-links {
+            flex: 0 0 auto;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 14px;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            min-width: 720px;
+        }
+
+        .compare-table th,
+        .compare-table td {
+            border: 1px solid var(--border);
+            padding: 8px 10px;
+            text-align: center;
+            vertical-align: top;
+        }
+
+        .compare-table th {
+            background: #101014;
+            color: var(--muted);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .compare-table th:first-child,
+        .compare-table td:first-child {
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .yes {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .no {
+            color: var(--muted);
+        }
+
+        .results-table {
+            min-width: 860px;
+        }
+
+        .results-table td:last-child {
+            min-width: 240px;
+            text-align: left;
+        }
+
+        .test-result {
+            margin: 16px 0;
+            padding: 14px 16px;
+            border-left: 3px solid var(--accent);
+            background: rgba(126, 231, 135, .07);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .test-figure {
+            max-width: 400px;
+            margin: 24px auto;
+        }
+
+        .test-figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .test-figure figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .test-figure a {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .app-meta {
+            color: var(--muted) !important;
+            font-size: 14px;
+            margin: -4px 0 12px !important;
+        }
+
+        .tag {
+            display: inline-block;
+            vertical-align: middle;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            border-radius: 999px;
+            padding: 2px 10px;
+            margin-left: 8px;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .pc-col {
+            border: 1px solid var(--border);
+            background: #101014;
+            border-radius: 8px;
+            padding: 12px 16px 14px;
+        }
+
+        .pc-col h4 {
+            margin: 0 0 8px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .pc-col ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .pc-col li {
+            margin: 6px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 14.5px;
+        }
+
+        .pc-col li::before {
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+
+        .pros li::before {
+            content: "+";
+            color: var(--accent);
+        }
+
+        .cons li::before {
+            content: "\2013";
+            color: #f0883e;
+        }
+
+        .faq {
+            margin-top: 16px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 820px) {
+            .choice-grid,
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+
+            .download-cta {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Meilleures applications de bordure blanche pour iPhone",
+  "description": "Six applications à bordure blanche comparées sur la prise en charge de l'exportation HDR , la résolution, les métadonnées, le flux de travail et la prise en charge des appareils, avec un véritable test d'exportation de photos Sony ZV-E10.",
+  "itemListOrder": "https://schema.org/ItemListOrderAscending",
+  "numberOfItems": 6,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "No Crop - Simple Border",
+      "url": "https://apps.apple.com/app/id6451375021"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Square Fit Photo Video Editor",
+      "url": "https://apps.apple.com/us/app/square-fit-photo-video-editor/id692998669"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "InstaSize: AI Photo Editor",
+      "url": "https://apps.apple.com/us/app/instasize-ai-photo-editor/id576649830"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "White Border",
+      "url": "https://apps.apple.com/us/app/white-border/id1232787087"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "No Crop - Square quick sized",
+      "url": "https://apps.apple.com/us/app/no-crop-square-quick-sized/id1297106360"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Whitagram",
+      "url": "https://apps.apple.com/us/app/whitagram/id523481129"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quelle est la meilleure application pour les bordures blanches sur iPhone ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border convient à un flux de travail ciblé pour les bordures blanches simples. Lors de notre test d’exportation d’une seule photo, il a conservé des dimensions de pixels élevées, des métadonnées de l’appareil photo et un emplacement. Si vous souhaitez également des filtres, des autocollants et des cadres décorés, pensez aux éditeurs plus larges Square Fit ou InstaSize."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "L’ajout d’une bordure blanche réduit-il la qualité des photos ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cela dépend de l'application. Dans notre test d'exportation Sony ZV-E10, Simple Border a produit une image de 3059 × 3824, tandis que Square Fit a exporté 1920 × 2400 et No Crop a exporté 828 × 828. La taille du fichier à elle seule ne prouve pas la qualité visible, mais les dimensions de sortie révèlent si une application a réduit le résultat."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je également ajouter des bordures blanches aux vidéos ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border, Square Fit, InstaSize et White Border permettent d’encadrer les vidéos. Whitagram et No Crop – Square quick sized sont réservées aux photos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je mettre du texte ou un filigrane sur la bordure ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border restitue les légendes et les détails de la caméra directement sur la bordure et comprend un outil de filigrane expérimental. Square Fit, No Crop et Whitagram ajoutent du texte sur la photo elle-même. Aucune autre liste ici ne mentionne une fonction de filigrane."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les applications à bordure blanche conservent-elles les données EXIF et de localisation ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dans notre test avec une photo du Sony ZV-E10, Simple Border est la seule app à avoir conservé les métadonnées de l’appareil et la position GPS. White Border a conservé les métadonnées générales mais retiré la position. InstaSize, Square Fit, Whitagram et No Crop ont retiré les deux."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelles applications à bordure blanche fonctionnent sur iPad, Mac ou Android ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border fonctionne sur iPhone, iPad, Apple-silicon Mac et Android. Square Fit, InstaSize, White Border et No Crop fonctionnent également sur iPad et Mac Apple Silicon. InstaSize a une version Android. Whitagram fonctionne sur iPhone et iPad."
+      }
+    }
+  ],
+  "inLanguage": "fr"
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/best-white-border-app.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/beste-app-weisse-fotoraender.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/mejores-apps-bordes-blancos.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/meilleures-apps-bordures-blanches.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/safed-photo-border-app.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/white-border-apps.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/white-border-apps.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/melhores-apps-bordas-brancas.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/bedste-app-hvide-fotokanter.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/aplikasi-bingkai-putih.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/migliori-app-bordi-bianchi.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/beste-apps-witte-fotoranden.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/najlepsze-aplikacje-do-bialych-ramek.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/basta-appar-for-vita-fotoramar.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/best-white-border-app.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/fr/nouveautes-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Nouveau dans la version 9.0.0</span> <span class="promo-copy">Cadrez des photos et des vidéos avec une double bordure sur iPhone et iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Accueil" href="/fr/"><img alt="Icône de l’app Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/fr/">Simple Border</a></div>
+</div>
+<nav aria-label="Télécharger Simple Border" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="best-white-border-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-app-comparison&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Télécharger sur l’App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="best-white-border-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Télécharger sur Google Play"/>
+</a>
+</nav>
+</header>
+<main>
+<h1 class="page-title">Bordures blanches sur iPhone : six apps comparées</h1>
+<p class="subtitle">Nous avons encadré la même photo Sony ZV-E10 dans six applications iPhone. Quatre ont produit une image 4:5. Whitagram et No Crop ont produit des images carrées. Seule l'exportation de Simple Border a conservé à la fois les détails de la caméra et l'emplacement.</p>
+<figure class="test-figure">
+<img alt="Fleurs violettes photographiées avec un Sony ZV-E10 dans un cadre blanc" fetchpriority="high" height="1550" src="/i/comparisons/simple-border-sony-zv-e10-test.jpg" width="1240"/>
+<figcaption>Exportation Simple Border · Toile 4:5 · Bordure blanche à 5 %. <a href="#export-results">Comparez les six exportations de photos</a>.</figcaption>
+</figure>
+<p class="app-meta">Écrit par le développeur de Simple Border, l'une des six applications comparées. Exportations de photos testées en août 2026. Guide mis à jour <time datetime="2026-12-05">le 5 décembre 2026</time>.</p>
+<section aria-labelledby="quick-verdict" class="section">
+<h2 id="quick-verdict">Choisissez une application selon le type de bordure recherché</h2>
+<div class="choice-grid">
+<article class="choice-card">
+<h3>Un cadre blanc uni</h3>
+<p>Pour un message carré, <a href="#app-whitagram">Whitagram</a> vous permet de définir la largeur et la couleur du cadre. Pour un portrait 4:5, Simple Border et White Border ont tous deux produit un cadre blanc d'une hauteur de 3 824 pixels lors de notre test.</p>
+</article>
+<article class="choice-card">
+<h3>Une bordure autour d'une vidéo</h3>
+<p>Simple Border, Square Fit, InstaSize et White Border prennent en charge les bordures vidéo. Square Fit propose également des motifs et des autocollants. Consultez le <a href="#comparison">tableau des fonctionnalités</a> pour connaître les options de chaque application.</p>
+</article>
+<article class="choice-card">
+<h3>Conserver les détails de la caméra</h3>
+<p>Simple Border a conservé les métadonnées de la caméra et la localisation GPS. White Border a conservé les métadonnées de la caméra et supprimé l'emplacement. Consultez les <a href="#methodology">six exportations mesurées</a> pour les dimensions et les métadonnées de chaque fichier.</p>
+</article>
+</div>
+<p>Voulez-vous d’abord essayer le flux de travail ? Suivez le <a href="/fr/ajouter-bordure-photo-iphone.html">guide des bordures iPhone</a> ou découvrez comment créer un <a href="/fr/ajouter-bordures-noires-photo.html">cadre noir ou des barres noires</a>.</p>
+</section>
+<aside aria-labelledby="first-download-title" class="download-cta">
+<div><span class="cta-kicker">Notre choix pour des bordures soignées</span><h2 id="first-download-title">Essayez Simple Border maintenant</h2>
+<p>Bordures rapides en pleine résolution pour les photos et vidéos sur iPhone, iPad, Apple-silicon Mac et Android.</p>
+</div>
+<div aria-label="Télécharger Simple Border" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="best-white-border-after-verdict" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-app-comparison&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Télécharger sur l’App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="best-white-border-after-verdict" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Télécharger sur Google Play"/>
+</a>
+</div>
+</aside>
+<section aria-labelledby="comparison" class="section">
+<h2 id="comparison">Comparaison côte à côte</h2>
+<p>Aperçu des fonctionnalités, basé sur les descriptions officielles des magasins, les exportations prises en charge par Simple Border et les vérifications d'exportation HDR pour les cinq alternatives.</p>
+<div class="table-wrap">
+<table class="compare-table">
+<thead>
+<tr>
+<th>Fonctionnalité</th>
+<th>Simple Border</th>
+<th>Square Fit</th>
+<th>InstaSize</th>
+<th>White Border</th>
+<th>No Crop</th>
+<th>Whitagram</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bordures vidéo</td>
+<td class="yes">✓</td>
+<td class="yes">✓</td>
+<td class="yes">✓</td>
+<td class="yes">✓</td>
+<td class="no">—</td>
+<td class="no">—</td>
+</tr>
+<tr>
+<td>Exportation de photos et vidéos HDR</td>
+<td class="yes">✓ Pris en charge sur iOS et macOS</td>
+<td class="no"><span aria-label="HDR n'a pas été conservé lors du test d'octobre 2026" role="img">✗</span></td>
+<td class="no"><span aria-label="HDR n'a pas été conservé lors du test d'octobre 2026" role="img">✗</span></td>
+<td class="no"><span aria-label="HDR n'a pas été conservé lors du test d'octobre 2026" role="img">✗</span></td>
+<td class="no"><span aria-label="HDR n'a pas été conservé lors du test d'octobre 2026" role="img">✗</span></td>
+<td class="no"><span aria-label="HDR n'a pas été conservé lors du test d'octobre 2026" role="img">✗</span></td>
+</tr>
+<tr>
+<td>iPad</td>
+<td class="yes">✓</td>
+<td class="yes">✓</td>
+<td class="yes">✓</td>
+<td class="yes">✓</td>
+<td class="yes">✓</td>
+<td class="yes">✓</td>
+</tr>
+<tr>
+<td>Mac</td>
+<td class="yes">✓ Silicium Apple</td>
+<td class="yes">✓ Silicium Apple</td>
+<td class="yes">✓ Silicium Apple</td>
+<td class="yes">✓ Silicium Apple</td>
+<td class="yes">✓ Silicium Apple</td>
+<td class="no">—</td>
+</tr>
+<tr>
+<td>Android</td>
+<td class="yes">✓</td>
+<td class="no">—</td>
+<td class="yes">✓</td>
+<td class="no">—</td>
+<td class="no">—</td>
+<td class="no">—</td>
+</tr>
+<tr>
+<td>Édition par lots</td>
+<td class="yes">✓ Jusqu'à 10</td>
+<td class="no">—</td>
+<td class="yes">✓</td>
+<td class="yes">✓ Jusqu'à 20</td>
+<td class="no">—</td>
+<td class="no">—</td>
+</tr>
+<tr>
+<td>Partager l'extension</td>
+<td class="yes">✓</td>
+<td class="no">—</td>
+<td class="no">—</td>
+<td class="no">—</td>
+<td class="no">—</td>
+<td class="no">—</td>
+</tr>
+<tr>
+<td>Filigrane</td>
+<td class="yes">✓ Expérimental</td>
+<td class="no">—</td>
+<td class="no">—</td>
+<td class="no">—</td>
+<td class="no">—</td>
+<td class="no">—</td>
+</tr>
+<tr>
+<td>Couleurs suggérées à partir de la photo</td>
+<td class="yes">✓</td>
+<td class="no">—</td>
+<td class="no">—</td>
+<td class="yes">✓</td>
+<td class="no">—</td>
+<td class="no">—</td>
+</tr>
+<tr>
+<td>Bordure floue</td>
+<td class="yes">✓</td>
+<td class="yes">✓</td>
+<td class="no">—</td>
+<td class="yes">✓</td>
+<td class="yes">✓</td>
+<td class="no">—</td>
+</tr>
+<tr>
+<td>Rapports d'aspect</td>
+<td>1:1, 4:5, 3:4, 9:16 et plus</td>
+<td>De nombreuses tailles sociales</td>
+<td>De nombreuses tailles sociales</td>
+<td>Plusieurs préréglages, dont 1:1, 4:5, 9:16</td>
+<td>Axé sur le carré</td>
+<td>Carré</td>
+</tr>
+<tr>
+<td>Notation américaine</td>
+<td>4,6 (100+)</td>
+<td>4,9 (76 000+)</td>
+<td>4,7 (325 000+)</td>
+<td>4,2 (5)</td>
+<td>4,7 (11 000+)</td>
+<td>3,6 (696)</td>
+</tr>
+<tr>
+<td>Dernière mise à jour</td>
+<td>2026</td>
+<td>2026</td>
+<td>2026</td>
+<td>2026</td>
+<td>2025</td>
+<td>Version 4.1, <time datetime="2026-12-01">1er décembre 2026</time></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><small>Les notes, les dates de mise à jour et la compatibilité des appareils Apple ont été vérifiées sur l' App Store américain le 18 août 2026. La disponibilité d'Android a été vérifiée sur Google Play à la même date. La version de Whitagram et la prise en charge iPad ont été revérifiées le 5 décembre 2026. Les entrées Mac sont leurs applications iPhone/iPad mises à disposition pour les Mac Apple-Silicon, et non des versions Mac natives distinctes. Aucune coche Android signifie qu'aucune liste officielle Google Play du développeur de cette application n'a été trouvée. À l'exception des contrôles d'exportation HDR décrits ci-dessous, la disponibilité des fonctionnalités est basée sur la liste App Store de chaque application – « - » signifie que la liste ne le mentionne pas. « No Crop » désigne No Crop – Square quick sized, de Hoang Pham.</small></p>
+<p><small>Vérifications d'exportation HDR : 6 octobre 2026. ✗ marque une application qui n'a pas conservé HDR lorsque le développeur de Simple Border a exporté des médias avec des bordures. Le test photo Sony ci-dessous mesurait la résolution et les métadonnées, pas HDR.</small></p>
+<p><strong>À propos de l'écart de notation :</strong> Square Fit et InstaSize sont des éditeurs à usage général établis. Simple Border est un utilitaire plus récent et ciblé : choisissez-le lorsque vous souhaitez un flux de travail de bordure directe, des exportations en pleine résolution et une prise en charge sur iPhone, iPad, Apple-silicon Mac et Android plutôt qu'une grande suite d'édition.</p>
+</section>
+<aside aria-labelledby="second-download-title" class="download-cta">
+<div><span class="cta-kicker">Une application sur tous vos appareils</span><h2 id="second-download-title">Simple Border fonctionne sur les plateformes Apple et Android</h2>
+<p>Ajoutez des bordures nettes sans naviguer dans un éditeur de photos complet.</p>
+</div>
+<div aria-label="Télécharger Simple Border" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="best-white-border-after-table" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-app-comparison&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Télécharger sur l’App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="best-white-border-after-table" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Télécharger sur Google Play"/>
+</a>
+</div>
+</aside>
+<section aria-labelledby="app-simple-border" class="section">
+<h2 id="app-simple-border">1. Simple Border <span class="tag">notre application</span></h2>
+<p class="app-meta">4,6★ · iPhone, iPad, Apple-Silicon Mac, Android</p>
+<p><a data-umami-event="app-store-download" data-umami-event-location="best-white-border-inline" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-app-comparison&amp;mt=8" rel="noopener" target="_blank">Simple Border</a> fait une chose : il encadre les photos et les vidéos dans le rapport que vous choisissez et remplit l'espace avec une bordure blanche, noire, de couleur personnalisée ou légèrement floue. Il n'y a pas de filtres, d'autocollants ou de collages à contourner : choisissez le média, choisissez le ratio, exportez. L'exportation conserve votre résolution d'origine (les pixels sont ajoutés autour de l'image, jamais supprimés) et préserve les métadonnées EXIF, y compris les détails de l'emplacement et de la caméra. Malgré son objectif unique, la bordure elle-même est capable : des suggestions de couleurs intelligentes extraites de votre photo, des légendes et des détails de l'appareil photo rendus sur la bordure, ainsi qu'un outil de filigrane.</p>
+<p>Sur iOS et macOS, Simple Border conserve également les surbrillances HDR lorsque vous ajoutez des bordures aux photos et vidéos prises en charge. Conservez un ciel lumineux et des hautes lumières en HDR, ou choisissez SDR à l'aide de le bouton HDR dans l'éditeur ou <q>Toujours enregistrer en SDR</q> dans Paramètres. L'apparence HDR dépend de l'écran et de l'application utilisée pour visualiser l'exportation.</p>
+<div class="pros-cons">
+<div class="pc-col pros">
+<h4>Avantages</h4>
+<ul>
+<li>Itinéraire le plus rapide vers une bordure blanche unie – aucune interface utilisateur d’éditeur ne gêne</li>
+<li>Fonctionne sur des photos et des vidéos, au format carré, 4:5, 3:4, 9:16 et plus</li>
+<li>Conserve les données EXIF et en pleine résolution, y compris l'emplacement</li>
+<li>Préserve les hautes lumières HDR dans les photos et vidéos prises en charge sur iOS et macOS</li>
+<li>Couleurs de bordure unies, suggérées à partir de la photo ou légèrement floues</li>
+<li>Légendes, détails de l'appareil photo et filigrane sur la bordure</li>
+<li>Édition par lots (jusqu'à 10 à la fois) avec couleurs de bordure par photo</li>
+<li>Extension de partage, ainsi que les versions iPad, Apple-silicon Mac et Android</li>
+</ul>
+</div>
+<div class="pc-col cons">
+<h4>Inconvénients</h4>
+<ul>
+<li>Application la plus récente de cette liste, donc la plus petite base d'utilisateurs et le plus petit nombre de notes</li>
+<li>Certaines fonctionnalités plus récentes sont d'abord livrées à titre expérimental (par exemple, l'outil de filigrane)</li>
+<li>La version Android ne correspond pas encore à toutes les fonctionnalités de la version iOS</li>
+</ul>
+</div>
+</div>
+</section>
+<section aria-labelledby="app-square-fit" class="section">
+<h2 id="app-square-fit">2. Éditeur de vidéo photo Square Fit</h2>
+<p class="app-meta">4,9★ (plus de 76 000 notes) · iPhone, iPad, Apple-silicon Mac</p>
+<p><strong>Square Fit</strong> est l'application la mieux notée de cette comparaison, et elle le mérite avec de la portée : outre des bordures simples, elle propose des cadres, des arrière-plans flous, des formes, des coins arrondis, des ombres et des motifs, ainsi que des autocollants, du texte et des filtres. Il gère à la fois les photos et les vidéos et les exporte dans des tailles pour Instagram, Facebook et d'autres plateformes.</p>
+<div class="pros-cons">
+<div class="pc-col pros">
+<h4>Avantages</h4>
+<ul>
+<li>La note la plus élevée de cette liste, avec une large base d'utilisateurs</li>
+<li>Le plus grand choix de styles de bordures et de cadres</li>
+<li>Prend en charge les photos et les vidéos</li>
+<li>Déplacez, faites pivoter, redimensionnez et retournez l'image à l'intérieur du cadre</li>
+</ul>
+</div>
+<div class="pc-col cons">
+<h4>Inconvénients</h4>
+<ul>
+<li>De nombreuses fonctionnalités se dressent entre vous et une simple bordure blanche</li>
+<li>Interface plus chargée que celle d’une app dédiée aux bordures</li>
+<li>Une app trop complète si vous cherchez simplement une bordure régulière</li>
+<li>Aucune version officielle d'Android trouvée</li>
+<li>Notre exportation test a été réduite à 1920 × 2400</li>
+</ul>
+</div>
+</div>
+</section>
+<section aria-labelledby="app-instasize" class="section">
+<h2 id="app-instasize">3. InstaSize : éditeur de photos IA</h2>
+<p class="app-meta">4,7★ (plus de 325 000 notes) · iPhone, iPad, Mac Apple-silicon, Android</p>
+<p><strong>InstaSize</strong> est une suite d'édition complète où les bordures sont un outil parmi tant d'autres : filtres, préréglages, ajustement des couleurs, collages et préréglages de redimensionnement pour chaque plateforme sociale. Son IA « Magic Fill » peut également étendre l'image pour remplir un rapport hauteur/largeur au lieu de l'encadrer – l'approche opposée à une bordure, utile lorsque vous ne voulez pas de barres visibles.</p>
+<div class="pros-cons">
+<div class="pc-col pros">
+<h4>Avantages</h4>
+<ul>
+<li>Éditeur complet : bordures, filtres, collages et bien plus encore dans une seule application</li>
+<li>Extension de l’image par IA, une autre façon d’adapter le format</li>
+<li>Édition par lots pour des séries de photos entières</li>
+<li>Base d'utilisateurs énorme et établie</li>
+<li>Gère les photos et les vidéos</li>
+<li>La seule application concurrente ici avec une version officielle d'Android</li>
+</ul>
+</div>
+<div class="pc-col cons">
+<h4>Inconvénients</h4>
+<ul>
+<li>L'application la plus lourde de cette liste – une suite d'édition complète pour naviguer</li>
+<li>Une bordure blanche unie nécessite plus de clics que dans une application dédiée</li>
+<li>Une app trop complète pour un simple cadre</li>
+<li>La navigation dans la collection de photos était difficile lors de notre test d'exportation</li>
+</ul>
+</div>
+</div>
+</section>
+<section aria-labelledby="app-white-border" class="section">
+<h2 id="app-white-border">4. White Border</h2>
+<p class="app-meta">4,2★ (5 notes) · iPhone, iPad, Apple-silicon Mac</p>
+<p><strong>White Border</strong> est un utilitaire ciblé pour encadrer des photos et des vidéos avec plusieurs préréglages de ratio, notamment 1:1, 4:5 et 9:16. Il prend en charge l'édition par lots de jusqu'à 20 photos, des couleurs d'arrière-plan unies, floues ou extraites d'images, un curseur de taille de bordure réglable, un mode de bordure uniforme, des coins arrondis, une pipette et des couleurs HEX. Le pitch est la vitesse et le volume plutôt que la profondeur d'édition.</p>
+<div class="pros-cons">
+<div class="pc-col pros">
+<h4>Avantages</h4>
+<ul>
+<li>Cadrage en un clic conçu pour un flux de publication rapide</li>
+<li>Retouche par lots de 20 photos au maximum</li>
+<li>Flou doux et couleurs extraites de la photo</li>
+<li>Taille de bordure réglable, mode bordure uniforme et coins arrondis</li>
+<li>Pipette et codes hexadécimaux pour reproduire des couleurs précises</li>
+</ul>
+</div>
+<div class="pc-col cons">
+<h4>Inconvénients</h4>
+<ul>
+<li>Peu d’évaluations sur l’App Store américain</li>
+<li>Nécessite iOS ou iPadOS 18 ; aucune version officielle d'Android trouvée</li>
+<li>L'exportation test de 431 Ko suggère une compression plus forte que l'exportation Simple Border de taille similaire.</li>
+<li>La navigation dans la collection de photos était difficile lors de notre test d'exportation</li>
+</ul>
+</div>
+</div>
+</section>
+<section aria-labelledby="app-no-crop" class="section">
+<h2 id="app-no-crop">5. No Crop – Square quick sized</h2>
+<p class="app-meta">4,7★ (plus de 11 000 notes) · iPhone, iPad, Mac Apple-silicon</p>
+<p><strong>No Crop – Square quick sized</strong> adapte les photos au format carré en conservant l’image entière. L’app propose aussi des collages, des cadres décoratifs, des filtres, des autocollants et des arrière-plans flous. C’est une option pratique pour les publications carrées si vous utilisez aussi ces outils.</p>
+<div class="pros-cons">
+<div class="pc-col pros">
+<h4>Avantages</h4>
+<ul>
+<li>Dimensionnement rapide des carrés avec des fonds blancs ou colorés</li>
+<li>Solide note de 4,7 sur plus de 10 000 avis</li>
+<li>Texte et légendes sur la photo, avec plus de 150 polices et autocollants</li>
+<li>Collages, cadres et extras d'arrière-plan flou inclus</li>
+</ul>
+</div>
+<div class="pc-col cons">
+<h4>Inconvénients</h4>
+<ul>
+<li>Axé sur la photo : le cadrage vidéo ne fait pas partie de la liste</li>
+<li>Carré d'abord plutôt que construit autour de nombreux rapports d'aspect</li>
+<li>Les autocollants et les effets ajoutent du désordre si vous ne voulez que des bordures</li>
+<li>Aucune version officielle d'Android trouvée</li>
+<li>Notre test d'exportation n'était que de 828 × 828 et nous n'avons pas trouvé de contrôle de taille de bordure.</li>
+</ul>
+</div>
+</div>
+</section>
+<section aria-labelledby="app-whitagram" class="section">
+<h2 id="app-whitagram">6. Whitagram</h2>
+<p class="app-meta">3,6★ (696 notes) · iPhone et iPad · Version 4.1 publiée <time datetime="2026-12-01">le 1er décembre 2026</time></p>
+<p><strong>Whitagram</strong> est l'application originale de bordure blanche de l'ère des carrés uniquement d' Instagram, et elle fait toujours le travail de base : mettre une photo sur un fond blanc (ou coloré) pour qu'elle soit publiée en taille réelle. Sa liste App Store décrit un commutateur pour conserver l'emplacement. Nous n'avons pas pu trouver le commutateur lors de notre test d'août. La photo exportée ne contenait ni coordonnées GPS ni métadonnées de l'appareil photo.</p>
+<div class="pros-cons">
+<div class="pc-col pros">
+<h4>Avantages</h4>
+<ul>
+<li>Un moyen rapide de préparer une publication carrée</li>
+<li>Taille et couleur de bordure réglables</li>
+</ul>
+</div>
+<div class="pc-col cons">
+<h4>Inconvénients</h4>
+<ul>
+<li>Note la plus basse de cette liste à 3,6</li>
+<li>Photos uniquement – pas de support vidéo</li>
+<li>Aucune version officielle Mac ou Android trouvée</li>
+<li>Suppression des métadonnées et de l'emplacement de la caméra dans notre test d'exportation</li>
+<li>La navigation dans la collection de photos était difficile lors de notre test d'exportation</li>
+</ul>
+</div>
+</div>
+</section>
+<section aria-labelledby="methodology" class="section">
+<h2 id="methodology">Test d'exportation réel : résolution, taille du fichier et métadonnées</h2>
+<p>Nous avons exporté la même image source 2422 × 3633 à partir d'un flux de travail Sony ZV-E10 RAW via les six applications en août 2026. La cible était une image 4:5 avec une bordure blanche de 5 %. Whitagram et No Crop ne peuvent produire qu'un résultat carré, leurs dimensions sont donc utiles mais pas directement comparables aux quatre exportations 4:5.</p>
+<div class="test-result">
+<p><strong>Résultat :</strong> Simple Border était la seule application de ce test à conserver à la fois les métadonnées et l'emplacement de la caméra. Il a exporté à 3059 × 3824 plutôt que de réduire la source. Square Fit et No Crop ont produit des dimensions de pixels nettement plus petites ; White Border a conservé les métadonnées générales mais a supprimé l'emplacement.</p>
+</div>
+<div class="table-wrap">
+<table class="compare-table results-table" id="export-results">
+<thead>
+<tr>
+<th>Application</th>
+<th>Dimensions de sortie</th>
+<th>Taille du fichier</th>
+<th>Métadonnées de la caméra</th>
+<th>Emplacement</th>
+<th>Flux de travail et résultats observés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simple Border</td>
+<td>3059 × 3824</td>
+<td>1,1 Mo</td>
+<td class="yes">Gardé</td>
+<td class="yes">Gardé</td>
+<td>4:5 avec une bordure de 5 % ; conservé des dimensions de pixels élevées.</td>
+</tr>
+<tr>
+<td>InstaSize</td>
+<td>2907 × 3633</td>
+<td>1,0 Mo</td>
+<td class="no">Supprimé</td>
+<td class="no">Supprimé</td>
+<td>4:5 ; la bordure semblait légèrement plus petite que les 5 % demandés. Les collections de photos étaient difficiles à parcourir.</td>
+</tr>
+<tr>
+<td>White Border</td>
+<td>3060 × 3824</td>
+<td>431 Ko</td>
+<td class="yes">Gardé</td>
+<td class="no">Supprimé</td>
+<td>4:5 ; fichier beaucoup plus petit avec presque les mêmes dimensions que Simple Border, suggérant une compression JPEG plus forte. Les collections de photos étaient difficiles à parcourir.</td>
+</tr>
+<tr>
+<td>Square Fit</td>
+<td>1920 × 2400</td>
+<td>344 Ko</td>
+<td class="no">Supprimé</td>
+<td class="no">Supprimé</td>
+<td>4:5 ; les dimensions des pixels de sortie étaient plus petites que celles de la source.</td>
+</tr>
+<tr>
+<td>Whitagram</td>
+<td>3633 × 3633</td>
+<td>970 Ko</td>
+<td class="no">Supprimé</td>
+<td class="no">Supprimé</td>
+<td>Carré uniquement ; les collections de photos étaient difficiles à parcourir.</td>
+</tr>
+<tr>
+<td>No Crop – Square quick sized</td>
+<td>828 × 828</td>
+<td>76 Ko</td>
+<td class="no">Supprimé</td>
+<td class="no">Supprimé</td>
+<td>Carré uniquement ; fortement réduit et nous n'avons pas trouvé comment modifier la taille de la bordure.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><small>Test sur un fichier effectué en août 2026. La taille du fichier à elle seule ne prouve pas une qualité visible ; les dimensions, les métadonnées et GPS ont été vérifiés séparément. Les commentaires sur le workflow décrivent ce test, pas chaque version ou appareil.</small></p>
+<h3>Ce que ce test établit</h3>
+<p>Les mesures décrivent ces six exportations à partir d’une seule entrée. La conservation des dimensions en pixels ne prouve pas un codage sans perte, et un fichier plus volumineux ne prouve pas en soi une meilleure qualité visible. L'exportation de photos, l'exportation de vidéos et la préservation HDR nécessitent des vérifications distinctes. Suivez le <a href="/fr/bordures-photo-sans-perdre-hdr-exif.html">guide d'exportation HDR et de métadonnées</a> pour vérifier ces propriétés dans votre propre flux de travail.</p>
+<p>Le rapport de test publié en août n'inclut pas les numéros de build de l'application, le modèle iPhone ou la version iOS. Ces détails limitent la reproduction exacte. Les contrôles HDR datés du 6 octobre 2026 ci-dessus sont distincts de ce test photo Sony.</p>
+<h3>Comment comparer les exportations à partir de votre propre photo</h3>
+<ol>
+<li>Conservez un fichier source et notez ses dimensions, les métadonnées de la caméra et son emplacement avant de l'importer dans chaque application.</li>
+<li>Enregistrez la version de l'application, l'appareil et le système d'exploitation. Choisissez le même rapport cible et la même largeur de bordure là où l'application le permet ; enregistrez toutes les différences et les paramètres de qualité d’exportation.</li>
+<li>Enregistrez chaque sortie, puis comparez les dimensions en pixels, la taille du fichier, les détails de la caméra et l'emplacement. Inspectez également l’image en taille réelle.</li>
+</ol>
+<p><a download="" href="/i/comparisons/simple-border-sony-zv-e10-test.jpg">Téléchargez l'aperçu de la photo Sony redimensionnée</a> ( JPEG, 1240 × 1550). Le tableau ci-dessus présente les exportations originales.</p>
+</section>
+<section aria-labelledby="official-sources" class="section">
+<h2 id="official-sources">Annonces officielles vérifiées</h2>
+<p>La disponibilité et les évaluations de la plate-forme ont été revérifiées le 18 août 2026. Les descriptions des cinq App Store concurrents ci-dessous ont été à nouveau vérifiées pour les allégations de préservation HDR le 5 octobre 2026. Aucune n'a annoncé cette fonctionnalité. Les affirmations générales concernant la haute résolution ou la qualité d’exportation n’établissent pas la préservation HDR. Lors de contrôles d'exportation distincts du 6 octobre 2026, Square Fit, InstaSize, White Border, No Crop et Whitagram n'ont pas conservé HDR lors de l'ajout de bordures.</p>
+<ul>
+<li><a data-umami-event="competitor-store-outbound" data-umami-event-app="square-fit" data-umami-event-location="best-white-border-sources" href="https://apps.apple.com/us/app/square-fit-photo-video-editor/id692998669" rel="nofollow noopener" target="_blank">Square Fit sur l’App Store</a></li>
+<li><a data-umami-event="competitor-store-outbound" data-umami-event-app="instasize-ios" data-umami-event-location="best-white-border-sources" href="https://apps.apple.com/us/app/instasize-ai-photo-editor/id576649830" rel="nofollow noopener" target="_blank">InstaSize sur l’App Store</a> et <a data-umami-event="competitor-store-outbound" data-umami-event-app="instasize-android" data-umami-event-location="best-white-border-sources" href="https://play.google.com/store/apps/details?id=com.jsdev.instasize" rel="nofollow noopener" target="_blank">Google Play</a></li>
+<li><a data-umami-event="competitor-store-outbound" data-umami-event-app="white-border" data-umami-event-location="best-white-border-sources" href="https://apps.apple.com/us/app/white-border/id1232787087" rel="nofollow noopener" target="_blank">White Border sur l’App Store</a></li>
+<li><a data-umami-event="competitor-store-outbound" data-umami-event-app="no-crop" data-umami-event-location="best-white-border-sources" href="https://apps.apple.com/us/app/no-crop-square-quick-sized/id1297106360" rel="nofollow noopener" target="_blank">No Crop sur l’App Store</a></li>
+<li><a data-umami-event="competitor-store-outbound" data-umami-event-app="whitagram" data-umami-event-location="best-white-border-sources" href="https://apps.apple.com/us/app/whitagram/id523481129" rel="nofollow noopener" target="_blank">Whitagram sur l’App Store</a></li>
+</ul>
+</section>
+<section aria-labelledby="faq" class="section">
+<h2 id="faq">FAQ</h2>
+<div class="faq">
+<div class="faq-item">
+<h3>Quelle est la meilleure application pour les bordures blanches sur iPhone ?</h3>
+<p>Simple Border convient à un flux de travail ciblé pour les bordures blanches simples. Lors de notre test d’exportation d’une seule photo, il a conservé des dimensions de pixels élevées, des métadonnées de l’appareil photo et un emplacement. Si vous souhaitez également des filtres, des autocollants et des cadres décorés, pensez aux éditeurs plus larges Square Fit ou InstaSize.</p>
+</div>
+<div class="faq-item">
+<h3>L’ajout d’une bordure blanche réduit-il la qualité des photos ?</h3>
+<p>Cela dépend de l'application. Dans notre test d'exportation Sony ZV-E10, Simple Border a produit une image de 3059 × 3824, tandis que Square Fit a exporté 1920 × 2400 et No Crop a exporté 828 × 828. La taille du fichier à elle seule ne prouve pas la qualité visible, mais les dimensions de sortie révèlent si une application a réduit le résultat.</p>
+</div>
+<div class="faq-item">
+<h3>Puis-je également ajouter des bordures blanches aux vidéos ?</h3>
+<p>Simple Border, Square Fit, InstaSize et White Border permettent d’encadrer les vidéos. Whitagram et No Crop – Square quick sized sont réservées aux photos.</p>
+</div>
+<div class="faq-item">
+<h3>Puis-je mettre du texte ou un filigrane sur la bordure ?</h3>
+<p>Simple Border restitue les légendes et les détails de la caméra directement sur la bordure et comprend un outil de filigrane expérimental. Square Fit, No Crop et Whitagram ajoutent du texte sur la photo elle-même. Aucune autre liste ici ne mentionne une fonction de filigrane.</p>
+</div>
+<div class="faq-item">
+<h3>Les applications à bordure blanche conservent-elles les données EXIF et de localisation ?</h3>
+<p>Dans notre test avec une photo du Sony ZV-E10, Simple Border est la seule app à avoir conservé les métadonnées de l’appareil et la position GPS. White Border a conservé les métadonnées générales mais retiré la position. InstaSize, Square Fit, Whitagram et No Crop ont retiré les deux.</p>
+</div>
+<div class="faq-item">
+<h3>Quelles applications à bordure blanche fonctionnent sur iPad, Mac ou Android ?</h3>
+<p>Simple Border fonctionne sur iPhone, iPad, Apple-silicon Mac et Android. Square Fit, InstaSize, White Border et No Crop fonctionnent également sur iPad et Mac Apple Silicon. InstaSize a une version Android. Whitagram fonctionne sur iPhone et iPad.</p>
+</div>
+</div>
+</section>
+<aside aria-labelledby="final-download-title" class="download-cta">
+<div><span class="cta-kicker">Envie d’une bordure soignée ?</span><h2 id="final-download-title">Télécharger Simple Border</h2>
+<p>Conservez la photo entière, préservez la pleine résolution et exportez-la sans éditeur encombré.</p>
+</div>
+<div aria-label="Télécharger Simple Border" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="best-white-border-bottom" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-app-comparison&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Télécharger sur l’App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="best-white-border-bottom" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Télécharger sur Google Play"/>
+</a>
+</div>
+</aside>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Guides associés</h2>
+<p>Vous découvrez les bordures photo ? Commencez par le <a href="/fr/ajouter-bordure-photo-iphone.html">guide des bordures photo</a>. Publier sur Instagram ? Consultez le <a href="/fr/photos-instagram-sans-recadrage.html">guide des formats Instagram</a> et le <a href="/fr/preparer-carrousel-instagram-iphone.html">guide du carrousel</a>.</p>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/fr/">Simple Border</a> · Tous droits réservés.</div>
+<nav aria-label="Navigation de pied de page"><a href="/fr/#guides">Guides</a> <a href="/fr/nouveautes-ios.html">Nouveautés</a> <a href="mailto:support+simpleborder@sneawo.com">Assistance</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Confidentialité</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Conditions d’utilisation</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="Langue"><details><summary>Langue · Français</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/best-white-border-app.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/beste-app-weisse-fotoraender.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/mejores-apps-bordes-blancos.html">Español</a></li>
+<li><span lang="fr" aria-current="page">Français</span></li>
+<li><a lang="hi" hreflang="hi" href="/hi/safed-photo-border-app.html">हिन्दी</a></li>
+<li><a lang="ja" hreflang="ja" href="/ja/white-border-apps.html">日本語</a></li>
+<li><a lang="ko" hreflang="ko" href="/ko/white-border-apps.html">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/melhores-apps-bordas-brancas.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/bedste-app-hvide-fotokanter.html">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/aplikasi-bingkai-putih.html">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/migliori-app-bordi-bianchi.html">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/beste-apps-witte-fotoranden.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/najlepsze-aplikacje-do-bialych-ramek.html">Polski</a></li>
+<li><a lang="sv" hreflang="sv" href="/sv/basta-appar-for-vita-fotoramar.html">Svenska</a></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

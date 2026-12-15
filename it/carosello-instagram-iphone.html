@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Preparare un carosello Instagram su iPhone – Simple Border</title>
+<meta content="Usa lo stesso formato e lo stesso bordo per tutte le foto di un carosello. Guarda gli esempi quadrati e in 4:5 su iPhone." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/it/carosello-instagram-iphone.html" rel="canonical"/>
+<meta content="Preparare un carosello Instagram su iPhone" property="og:title"/>
+<meta content="Usa lo stesso formato e lo stesso bordo per tutte le foto di un carosello. Guarda gli esempi quadrati e in 4:5 su iPhone." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-03-29" property="article:published_time"/>
+<meta content="https://simpleborder.app/it/carosello-instagram-iphone.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .example-grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: 1fr;
+        }
+
+        .example-card {
+            margin: 0;
+        }
+
+        .example-card img {
+            width: 100%;
+            display: block;
+            border: 1px solid var(--border);
+            background: #111;
+        }
+
+        .example-card figcaption {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .step-image {
+            margin: 14px 0 4px;
+            text-align: center;
+        }
+
+        .step-image img {
+            width: 100%;
+            max-width: 320px;
+            display: inline-block;
+            border: 1px solid var(--border);
+            background: #111;
+        }
+
+        .related-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            margin-top: 10px;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "datePublished": "2026-03-29",
+  "name": "Come preparare le foto del carosello Instagram su iPhone con la stessa dimensione",
+  "description": "Istruzioni dettagliate per rendere le foto del carosello Instagram della stessa dimensione su iPhone senza ritagliarle utilizzando Simple Border .",
+  "image": "https://simpleborder.app/i/how-to/carousel-after-4-to-5.jpg",
+  "totalTime": "PT3M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Scegli le foto del tuo carosello",
+      "text": "Scegli le foto che vuoi pubblicare insieme e decidi se vuoi un carosello Instagram quadrato o 4:5 ."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Aprili in Simple Border",
+      "text": "Seleziona più foto in Simple Border in modo da poter preparare l'intero carosello con un'unica configurazione coerente."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Applica una proporzione e uno stile del bordo",
+      "text": "Scegli una proporzione, quindi utilizza lo stesso spessore e colore del bordo per l'intero set."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Esporta il set completo",
+      "text": "Esporta tutte le immagini preparate e caricale su Instagram nell'ordine che desideri."
+    }
+  ],
+  "inLanguage": "it"
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-prepare-instagram-carousel-photos-on-iphone.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/instagram-karussell-iphone.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/carrusel-instagram-iphone.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/preparer-carrousel-instagram-iphone.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/iphone-instagram-carousel.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/instagram-carousel-iphone.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/instagram-carousel-iphone.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/carrossel-instagram-iphone.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/instagram-karrusel-iphone.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/carousel-instagram-iphone.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/carosello-instagram-iphone.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/instagram-carrousel-iphone.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/karuzela-instagram-iphone.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/instagram-karusell-iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-prepare-instagram-carousel-photos-on-iphone.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/it/novita-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Novità della versione 9.0.0</span> <span class="promo-copy">Aggiungi un doppio bordo a foto e video su iPhone e iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Vai alla home" href="/it/"><img alt="Icona dell’app Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/it/">Simple Border</a></div>
+</div>
+<nav aria-label="Scarica Simple Border" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="carousel-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-carousel-guide&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Scarica su App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="carousel-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Scarica su Google Play"/>
+</a>
+</nav>
+</header>
+<main>
+<h1 class="page-title">Preparare un carosello Instagram su iPhone</h1>
+<p class="subtitle">Rendi ogni immagine della stessa dimensione, mantieni la composizione completa e pubblica un carosello più pulito senza ritagliare.</p>
+<p><small>Pubblicato <time datetime="2026-03-29">il 29 marzo 2026</time>.</small></p>
+<section class="intro">
+<p>I post del carosello Instagram funzionano meglio quando ogni diapositiva sembra allineata. Il problema è che le foto spesso iniziano con forme diverse, il che può far sembrare il set irregolare o forzare ritagli scomodi.</p>
+<p>Simple Border risolve questo problema aggiungendo spazio attorno a ciascuna immagine invece di tagliare qualcosa. Puoi scegliere un rapporto, utilizzare uno stile di bordo ed esportare un set coerente per Instagram.</p>
+<div class="store-links intro-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="carousel-hero" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-carousel-guide&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Scarica su App Store"/>
+</a>
+</div>
+</section>
+<section aria-labelledby="carousel-examples" class="section">
+<h2 id="carousel-examples">Esempi prima e dopo il carosello</h2>
+<div class="example-grid">
+<figure class="example-card">
+<img alt="Tre foto iPhone di dimensioni diverse prima di preparare un carosello Instagram" loading="lazy" src="/i/how-to/carousel-before.jpg"/>
+<figcaption>Prima: le dimensioni miste rendono la giostra irregolare.</figcaption>
+</figure>
+<figure class="example-card">
+<img alt="Foto del carosello Instagram preparate nella stessa dimensione 4 x 5 con Simple Border su iPhone" loading="lazy" src="/i/how-to/carousel-after-4-to-5.jpg"/>
+<figcaption>Dopo in 4:5 : un rapporto e uno stile di bordo in tutto il set.</figcaption>
+</figure>
+<figure class="example-card">
+<img alt="Foto del carosello Instagram preparate nella stessa dimensione quadrata con Simple Border su iPhone" loading="lazy" src="/i/how-to/carousel-after-square.jpg"/>
+<figcaption>Dopo, in formato quadrato: immagini uniformi per la griglia del profilo.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="method-carousel" class="section">
+<h2 id="method-carousel">Prepara in batch un carosello con un layout coerente</h2>
+<p>Per un carosello Instagram, la coerenza conta più di ogni singola immagine. Simple Border ti consente di preparare più foto con le stesse proporzioni e lo stesso trattamento dei bordi, utile per post di portfolio, scatti di prodotti, riepiloghi di viaggio e set prima e dopo.</p>
+<h3>Passi</h3>
+<ol>
+<li><strong>Scegli le foto per il tuo carosello</strong> <br/> Scegli le immagini che vuoi pubblicare insieme e decidi se il carosello finale dovrà essere <strong>quadrato ( 1:1 )</strong> o <strong>verticale 4:5</strong>.</li>
+<li><strong>Aprili in Simple Border</strong> <br/> Seleziona più foto in modo da poter lavorare sul set con un'unica direzione visiva invece di modificare ciascuna immagine da zero.</li>
+<li><strong>Scegli una proporzione per l'intero set</strong> <br/> Utilizza lo stesso formato per ogni immagine in modo che Instagram mostri il carosello in modo pulito da una diapositiva all'altra.<div class="step-image">
+<img alt="Scegliere le proporzioni e le impostazioni del bordo in Simple Border su iPhone" loading="lazy" src="/i/how-to/step3-4.jpeg"/>
+</div>
+</li>
+<li><strong>Imposta uno stile di bordo</strong> <br/> Utilizza lo stesso spessore e colore del bordo su ogni foto. Il bianco sembra editoriale, il nero sembra più forte e i colori personalizzati possono abbinarsi a un marchio o a una campagna.</li>
+<li><strong>Esporta il set completo</strong> <br/> Salva i risultati, rivedi la sequenza e caricali su Instagram in ordine.</li>
+</ol>
+<h3>Perché funziona bene per i caroselli</h3>
+<ul>
+<li><strong>L'inquadratura coerente</strong> mantiene il post intenzionale.</li>
+<li><strong>Nessun ritaglio</strong> significa che le foto larghe, alte e con orientamento misto possono vivere nello stesso carosello.</li>
+<li><strong>L'esportazione in batch</strong> consente di risparmiare tempo quando si prepara un set completo anziché un'immagine.</li>
+<li><strong>Una presentazione più pulita</strong> rende i post sul portfolio, sul marchio e sullo storytelling più raffinati.</li>
+</ul>
+</section>
+<section aria-labelledby="tips-carousel" class="section">
+<h2 id="tips-carousel">Le migliori impostazioni per le foto del carosello Instagram</h2>
+<ul>
+<li><strong>Usa 4:5 se vuoi più spazio sullo schermo.</strong> Di solito nel feed Instagram appare più grande che quadrato.</li>
+<li><strong>Usa il quadrato per un look a griglia classico.</strong> È più semplice bilanciare set di immagini molto eterogenei.</li>
+<li><strong>Mantenere uniforme lo spessore del bordo.</strong> Questo è uno dei modi più veloci per rendere il carosello coeso.</li>
+<li><strong>Esamina attentamente la prima diapositiva.</strong> La prima immagine spesso imposta la dimensione visibile per il resto del carosello.</li>
+<li><strong>Pensa per serie, non per singole immagini.</strong> Un carosello di solito sembra più forte quando ogni diapositiva segue lo stesso sistema visivo.</li>
+</ul>
+<p><small>Simple Border è particolarmente utile quando il tuo carosello include foto in formato verticale, orizzontale e quadrato che devono comunque sembrare un unico post.</small></p>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Guide correlate</h2>
+<p>Hai bisogno di una panoramica più ampia sulle taglie? Leggi la <a href="/it/foto-instagram-senza-ritaglio.html">guida al formato Instagram</a>. Preparare prima un'immagine? Utilizza la <a href="/it/aggiungere-bordi-foto-iphone.html">guida ai bordi fotografici iPhone</a>.</p>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/it/">Simple Border</a> · Tutti i diritti riservati.</div>
+<nav aria-label="Navigazione a piè di pagina"><a href="/it/#guides">Guide</a> <a href="/it/novita-ios.html">Novità</a> <a href="mailto:support+simpleborder@sneawo.com">Assistenza</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Privacy</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Condizioni d’uso</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="Lingua"><details><summary>Lingua · Italiano</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-prepare-instagram-carousel-photos-on-iphone.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/instagram-karussell-iphone.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/carrusel-instagram-iphone.html">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/preparer-carrousel-instagram-iphone.html">Français</a></li>
+<li><a lang="hi" hreflang="hi" href="/hi/iphone-instagram-carousel.html">हिन्दी</a></li>
+<li><a lang="ja" hreflang="ja" href="/ja/instagram-carousel-iphone.html">日本語</a></li>
+<li><a lang="ko" hreflang="ko" href="/ko/instagram-carousel-iphone.html">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/carrossel-instagram-iphone.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/instagram-karrusel-iphone.html">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/carousel-instagram-iphone.html">Bahasa Indonesia</a></li>
+<li><span lang="it" aria-current="page">Italiano</span></li>
+<li><a lang="nl" hreflang="nl" href="/nl/instagram-carrousel-iphone.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/karuzela-instagram-iphone.html">Polski</a></li>
+<li><a lang="sv" hreflang="sv" href="/sv/instagram-karusell-iphone.html">Svenska</a></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

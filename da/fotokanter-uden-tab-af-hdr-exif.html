@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+
+<html lang="da">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Tilføj fotorammer uden at miste HDR eller EXIF-data – Simple Border</title>
+<meta content="Tilføj en ramme til et kompatibelt HDR-foto på iPhone eller Mac. Se et rigtigt HDR-eksempel, og tjek opløsning og EXIF-data efter eksport." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/da/fotokanter-uden-tab-af-hdr-exif.html" rel="canonical"/>
+<meta content="Tilføj fotorammer uden at miste HDR eller EXIF-data" property="og:title"/>
+<meta content="Tilføj en ramme til et kompatibelt HDR-foto på iPhone eller Mac. Se et rigtigt HDR-eksempel, og tjek opløsning og EXIF-data efter eksport." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://simpleborder.app/da/fotokanter-uden-tab-af-hdr-exif.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="2026-10-14" property="article:published_time"/>
+<meta content="2026-11-09" property="article:modified_time"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .intro .quick-answer {
+            padding: 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(126, 231, 135, .07);
+            color: var(--fg);
+        }
+
+        .intro a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .faq {
+            margin-top: 24px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+
+        .page-title {
+            line-height: 1.15;
+        }
+        .article-meta {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 12px 0 22px;
+        }
+        .contents {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .contents a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+            border-radius: 3px;
+        }
+        .section p, .section li {
+            max-width: 74ch;
+        }
+        .steps li {
+            margin: 14px 0;
+        }
+        .evidence {
+            display: grid;
+            grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+            margin: 20px 0;
+        }
+        .evidence figure {
+            margin: 0;
+        }
+        .evidence img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+        .evidence figcaption {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        .hdr-example {
+            grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+        }
+        .hdr-example img {
+            dynamic-range-limit: no-limit;
+        }
+        .section .export-link {
+            display: inline-block;
+            max-width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+        }
+        .facts {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+            gap: 10px 16px;
+            margin: 0 0 20px;
+        }
+        .facts dt {
+            color: var(--muted);
+        }
+        .facts dd {
+            margin: 0;
+        }
+        .terms {
+            margin: 0;
+        }
+        .terms dt {
+            font-weight: 700;
+            margin-top: 16px;
+        }
+        .terms dd {
+            margin: 4px 0 0;
+            max-width: 74ch;
+        }
+        .bottom-cta .store-links {
+            margin-top: 16px;
+        }
+        .section h2 {
+            scroll-margin-top: 16px;
+        }
+        @media (max-width: 720px) {
+            .hdr-example {
+                grid-template-columns: 1fr;
+            }
+            .hdr-example figure {
+                max-width: 360px;
+                margin: 0 auto;
+            }
+        }
+        @media (max-width: 640px) {
+            .evidence {
+            grid-template-columns: 1fr;
+        }
+            .evidence figure {
+            max-width: 320px;
+            margin: 0 auto;
+        }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://simpleborder.app/da/fotokanter-uden-tab-af-hdr-exif.html#article",
+      "headline": "Sådan tilføjer du rammer til billeder uden at miste HDR eller EXIF data",
+      "description": "Et iPhone og Mac-workflow til fotokanter med en HDR eksport, der kan downloades, og en separat kamerametadatatest.",
+      "url": "https://simpleborder.app/da/fotokanter-uden-tab-af-hdr-exif.html",
+      "mainEntityOfPage": "https://simpleborder.app/da/fotokanter-uden-tab-af-hdr-exif.html",
+      "image": "https://simpleborder.app/i/examples/hdr-iphone-13-preview.jpg",
+      "datePublished": "2026-10-14",
+      "dateModified": "2026-11-09",
+      "author": {
+        "@type": "Organization",
+        "name": "Simple Border",
+        "url": "https://simpleborder.app/da/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Simple Border",
+        "url": "https://simpleborder.app/da/"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://simpleborder.app/da/fotokanter-uden-tab-af-hdr-exif.html#workflow",
+      "name": "Tilføj en billedkant, og kontroller HDR og metadata",
+      "description": "Indram et understøttet billede i Simple Border på iOS eller macOS, hold HDR aktiveret, og bekræft det gemte resultat.",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "Simple Border på iOS eller macOS"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Start med det originale billede.",
+          "text": "Vælg en kilde, der allerede indeholder de HDR oplysninger og kameradetaljer, du vil beholde. I Fotos skal du åbne originalen og stryge op eller trykke på Info for at kontrollere kameraoplysninger og placering.",
+          "url": "https://simpleborder.app/da/fotokanter-uden-tab-af-hdr-exif.html#step-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Vælg rammen.",
+          "text": "Åbn billedet i Simple Border . Vælg Original for en ramme omkring den eksisterende form, eller vælg et målforhold såsom kvadratisk eller 4:5 . Indstil kantfarve og -bredde.",
+          "url": "https://simpleborder.app/da/fotokanter-uden-tab-af-hdr-exif.html#step-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Hold HDR aktiveret.",
+          "text": "For et understøttet HDR billede skal du lade HDR være aktiveret i editoren. Hvis du foretrækker billeder uden HDR , kan du slå det fra ved at aktivere Gem altid som SDR i Indstillinger eller trykke på HDR pillen i editoren.",
+          "url": "https://simpleborder.app/da/fotokanter-uden-tab-af-hdr-exif.html#step-3"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Gem og kontroller eksporten.",
+          "text": "Gem billedet med kant, og læs gem- eller eksportmeddelelsen for enhver SDR gendannelsesmeddelelse. Sammenlign det med originalen. Undersøg kameradetaljer og placering i Fotos, og sammenlign derefter højdepunkter i en HDR -kompatibel fremviser på den samme skærm. Tjek også filen modtaget af destinationsappen.",
+          "url": "https://simpleborder.app/da/fotokanter-uden-tab-af-hdr-exif.html#step-4"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://simpleborder.app/da/fotokanter-uden-tab-af-hdr-exif.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Fjerner tilføjelse af en kant EXIF data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Det afhænger af appen og eksportens arbejdsgang. I vores enkeltfototest fra august 2026 beholdt Simple Border kameraets metadata og placering. Start med en fil, der indeholder de detaljer, du har brug for, og tjek derefter den gemte eksport."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Beviser et HEIC- eller JPEG filnavn, at HDR er bevaret?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nej. HEIF og JPEG kan bære HDR -forstærkningskortdata, men filtypenavnet alene bekræfter ikke, at det overlevede en redigering. Tjek kilden og den gemte eksport i en HDR -kompatibel fremviser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvorfor ser mit kantede billede mindre lyst ud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tjek, at kilden er HDR , HDR er aktiveret i Simple Border , og Gem altid, da SDR er slået fra. Sammenlign originalen og eksporter på den samme skærm i den samme visningsapp. En modtagende app kan vise en SDR gengivelse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvorfor siger Simple Border , at mit billede blev gemt i SDR ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Simple Border 8.8.0 forsøger igen i SDR , hvis en HDR eksport mislykkes. Når gendannelsen lykkes, rapporterer appen, at de berørte varer blev gemt eller eksporteret i SDR . Disse kopier er SDR , selvom HDR blev valgt oprindeligt. Behold det originale HDR billede, og tjek den gemte kopi, før du deler. Gendannelsesmeddelelsen identificerer ikke alene, hvorfor HDR forsøget mislykkedes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvorfor kan HDR blive vist på Instagram , men se flad ud i en browsereksempel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To sider kan vise forskellige gengivelser af det samme billede. HDR udseende afhænger også af billedformatet, browseren og displayet; en SDR skærm kan ikke vise den ekstra lysstyrke af HDR højlys. Denne vejledning bruger en HDR forhåndsvisning i ændret størrelse og tilbyder den uændrede appeksport separat. Hvis forhåndsvisningen ser flad ud, skal du downloade JPEG filen i fuld størrelse og åbne den i Fotos på den samme HDR kompatible skærm. Hvis HDR vises der, fastslår en flad browser-forhåndsvisning ikke alene, at eksporten mistede HDR ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gælder denne HDR workflow for Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HDR-indstillingerne for fotos og videoer i denne vejledning gælder iOS og macOS. HDR-videoeksport på Android afhænger af enheden og codec’et."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-add-borders-to-photos-without-losing-hdr-or-exif.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/fotorahmen-ohne-hdr-exif-verlust.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/bordes-fotos-sin-perder-hdr-exif.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/bordures-photo-sans-perdre-hdr-exif.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/hdr-exif-ke-saath-photo-border.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/photo-border-hdr-exif.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/hdr-exif-photo-border.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/bordas-fotos-sem-perder-hdr-exif.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/fotokanter-uden-tab-af-hdr-exif.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/bordi-foto-senza-perdere-hdr-exif.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/fotoranden-zonder-verlies-hdr-exif.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/ramki-do-zdjec-bez-utraty-hdr-exif.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/fotoramar-utan-att-forlora-hdr-exif.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-add-borders-to-photos-without-losing-hdr-or-exif.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/da/opdateringer-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Nyt i 9.0.0</span> <span class="promo-copy">Giv billeder og videoer en dobbeltkant på iPhone og iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Til forsiden" href="/da/"><img alt="Appikon for Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/da/">Simple Border</a></div>
+</div>
+<nav aria-label="Hent Simple Border" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="hdr-exif-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-hdr-exif&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Hent i App Store"/>
+</a>
+</nav>
+</header>
+<main>
+<article>
+<h1 class="page-title">Tilføj fotorammer uden at miste HDR eller EXIF-data</h1>
+<p class="subtitle">Behold lyse højdepunkter, behold kameradetaljer, og tjek det billede, du rent faktisk gemmer.</p>
+<p class="article-meta">Skrevet af Simple Border udvikler. Opdateret <time datetime="2026-11-09">9. november 2026</time>. HDR arbejdsgang: iOS og macOS.</p>
+<section aria-label="Kort svar" class="intro">
+<p class="quick-answer"><strong>Hurtigt svar:</strong> Åbn et understøttet HDR billede i Simple Border på iPhone eller Mac, vælg din kant, og lad HDR være aktiveret, når du gemmer. Hvis du foretrækker billeder uden HDR, kan du slå det fra ved at aktivere <strong>Gem altid som SDR</strong> i Indstillinger. For at bevare EXIF kameradetaljer skal du starte med det originale billede og kontrollere det gemte resultat. HDR og EXIF er separate egenskaber: Bekræft begge før deling.</p>
+<p>Simple Border introducerede HDR foto- og videoeksport på iOS og macOS i <a href="/da/opdateringer-ios.html#release-8-7-0">version 8.7.0</a>. Arbejdsgangen nedenfor bruger disse kontroller. Se en ægte HDR eksport og en separat metadata- og opløsningstest længere nede.</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="hdr-exif-intro" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-hdr-exif&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Hent i App Store"/>
+</a></div>
+</section>
+<nav aria-label="På denne side" class="contents"><a href="#workflow">Sådan eksporterer du</a> <a href="#hdr-and-exif">HDR og EXIF</a> <a href="#hdr-example">HDR-eksempel</a> <a href="#export-example">Test af metadata</a> <a href="#verify-export">Tjek resultatet</a> <a href="#faq">Ofte stillede spørgsmål</a> </nav>
+<section aria-labelledby="workflow" class="section">
+<h2 id="workflow">Tilføj rammen og behold de detaljer, du har brug for</h2>
+<ol class="steps">
+<li id="step-1"><strong>Start med det originale billede.</strong> Vælg en kilde, der allerede indeholder de HDR oplysninger og kameradetaljer, du vil beholde. I Fotos skal du åbne originalen og stryge op eller trykke på Info for at kontrollere kameraoplysninger og placering.</li>
+<li id="step-2"><strong>Vælg rammen.</strong> Åbn billedet i Simple Border. Vælg Original for en ramme omkring den eksisterende form, eller vælg et målforhold såsom kvadratisk eller 4:5. Indstil kantfarve og -bredde.</li>
+<li id="step-3"><strong>Hold HDR aktiveret.</strong> For et understøttet HDR billede skal du lade HDR være aktiveret i editoren. Hvis du foretrækker billeder uden HDR, kan du slå det fra ved at aktivere Gem altid som SDR i Indstillinger eller trykke på HDR pillen i editoren.</li>
+<li id="step-4"><strong>Gem og kontroller eksporten.</strong> Gem billedet med kant, og læs gem- eller eksportmeddelelsen for enhver SDR gendannelsesmeddelelse. Sammenlign det med originalen. Undersøg kameradetaljer og placering i Fotos, og sammenlign derefter højdepunkter i en HDR -kompatibel fremviser på den samme skærm. Tjek også filen modtaget af destinationsappen.</li>
+</ol>
+<p>På Mac gælder det samme HDR/SDR-valg. Brug Fotos' infovindue til at sammenligne kilden og det gemte billede. For en mere udførlig introduktion til valg af forhold og farver, se <a href="/da/tilfoej-kant-til-foto-iphone.html">iPhone kantguiden</a>.</p>
+</section>
+<section aria-labelledby="hdr-and-exif" class="section">
+<h2 id="hdr-and-exif">HDR, EXIF og opløsning betyder forskellige ting</h2>
+<dl class="terms">
+<dt>HDR : hvordan fremhæves vises</dt>
+<dd>Højt dynamisk område kan vise lys himmel, refleksioner og lys ud over det normale SDR område på en kompatibel skærm. HDR -billeddata og en fremviser, der understøtter det, har begge betydning. Nogle billeder har et SDR billede plus yderligere HDR -forstærkningskortoplysninger.</dd>
+<dt>EXIF : information om fotografiet</dt>
+<dd>Kameramodel, objektiv, eksponeringsindstillinger og optagelsestid beskriver, hvordan billedet blev lavet. GPS felter kan registrere, hvor det er taget. At beholde disse felter fastslår ikke, at billedet stadig er HDR.</dd>
+<dt>Opløsning: pixeldimensionerne</dt>
+<dd>En kant tilføjer lærred omkring billedet, så den færdige fil kan have større dimensioner. At beholde pixeldimensioner er adskilt fra at beholde HDR eller metadata og beviser ikke, at en nyligt kodet fil er tabsfri.</dd>
+</dl>
+<p><small>For den underliggende HDR -formatadfærd, se Apples <a href="https://developer.apple.com/videos/play/wwdc2024/10177/" rel="noopener" target="_blank">HDR billedoversigt</a>.</small></p>
+</section>
+<section aria-labelledby="hdr-example" class="section">
+<h2 id="hdr-example">En ægte HDR -eksport fra Simple Border</h2>
+<p>Dette iPhone 13-billede blev indrammet og eksporteret med Simple Border. Udvikleren tjekkede visuelt dens HDR udseende på en MacBook-skærm og en iPhone den 14. oktober 2026.</p>
+<div class="evidence hdr-example">
+<figure>
+<picture>
+<source srcset="/i/examples/hdr-iphone-13-preview.avif" type="image/avif"/>
+<img alt="iPhone foto med hvide kanter af en turkis bugt med både, indrammet af skyggefulde fyrretræer" decoding="async" height="1200" loading="lazy" src="/i/examples/hdr-iphone-13-preview.jpg" width="960"/>
+</picture>
+<figcaption>Optimeret HDR forhåndsvisning, 960 × 1200. Kompatible browsere og skærme viser HDR højdepunkter; andre opsætninger viser SDR gengivelsen.</figcaption>
+</figure>
+<div>
+<dl class="facts">
+<dt>Kamera</dt><dd>iPhone 13</dd>
+<dt>Indrammet eksport</dt><dd>3395 × 4244 pixels</dd>
+<dt>Fil i fuld størrelse</dt><dd>JPEG, 6,2 MB</dd>
+<dt>HDR forstærkningskort</dt><dd>Til stede i eksporten</dd>
+<dt>Visuel kontrol</dt><dd>MacBook og iPhone</dd>
+</dl>
+<p><a aria-describedby="hdr-viewing-note" class="export-link" data-umami-event="hdr-export-download" download="simple-border-hdr-iphone-13.jpg" href="/i/examples/hdr-iphone-13-export.jpg">Download HDR foto i fuld størrelse · 6,2 MB</a></p>
+<p id="hdr-viewing-note">Hvis HDR ikke vises i din browser, skal du downloade den originale JPEG og åbne den i Fotos på iPhone eller Mac eller en anden HDR -kompatibel fremviser på en kompatibel skærm. <a href="#hdr-browser-faq">Hvorfor kan HDR se anderledes ud i Instagram og en browser?</a></p>
+<p><small>Forhåndsvisningen er omkring 138 KB i HDR AVIF format, med en 350 KB gain-map JPEG fallback. De uændrede 6,2 MB eksporterer kun, når du vælger det.</small></p>
+</div>
+</div>
+<p><small>Webpreviewet blev ændret i størrelse og omkodet fra eksportens billede og HDR forstærkningskort. Dette er et eksporteret foto og en visuel kontrol af udvikleren, snarere end en kontrolleret sammenligning med den originale optagelse. App build, fremviserversioner og nøjagtige visningsmodeller blev ikke registreret.</small></p>
+</section>
+<section aria-labelledby="export-example" class="section">
+<h2 id="export-example">En rigtig fotoeksport: dimensioner og metadata</h2>
+<p>I vores sammenligning i august 2026 brugte vi et billede <strong>på 2422 × 3633</strong> fra en Sony ZV-E10 RAW-arbejdsgang og anmodede om en <strong>4:5 ramme med en 5 % hvid kant</strong>. Den optagede Simple Border eksport beholdt kameraets metadata og placering.</p>
+<div class="evidence">
+<figure>
+<img alt="Sony ZV-E10 blomsterfoto indrammet af Simple Border med en hvid 4:5 kant" height="1550" loading="lazy" src="/i/comparisons/simple-border-sony-zv-e10-test.jpg" width="1240"/>
+<figcaption>Ændret JPEG forhåndsvisning, 1240 × 1550. Det illustrerer kompositionen; det er ikke en HDR demonstration eller den originale målte eksport.</figcaption>
+</figure>
+<div>
+<dl class="facts">
+<dt>Kildebillede</dt><dd>2422 × 3633 pixels</dd>
+<dt>Indrammet eksport</dt><dd>3059 × 3824 pixels</dd>
+<dt>Optaget filstørrelse</dt><dd>1,1 MB</dd>
+<dt>Kamera metadata</dt><dd>Holdt</dd>
+<dt>Beliggenhed</dt><dd>Holdt</dd>
+<dt>HDR</dt><dd>Ikke målt i denne test</dd>
+</dl>
+<p>Læs <a href="/da/bedste-app-hvide-fotokanter.html#methodology">sammenlignings- og testmetoden med seks apps</a> for de registrerede målinger.</p>
+<p><small>Dette er én input og én registreret eksport. Den offentliggjorte test registrerede ikke app-buildnumre, enhedsmodellen eller OS-versionen. Brug dit eget kildebillede til at verificere resultatet for din arbejdsgang.</small></p>
+</div>
+</div>
+<p>Behold din originale RAW- eller kamerafil samt kopien med kant. Et indrammet billede er en ny eksport; dets større lærred erstatter ikke den originale optagelse.</p>
+</section>
+<section aria-labelledby="verify-export" class="section">
+<h2 id="verify-export">Tjek det gemte billede, før du sender det</h2>
+<h3>Tjek kameradetaljer og placering</h3>
+<p>På iPhone skal du åbne originalen i Fotos og <strong>stryge op eller trykke på Info</strong>. Bemærk det kamera, objektiv, optagelsestid og placering, der er tilgængelige. Åbn det gemte billede med kant og sammenlign de samme felter. På Mac skal du vælge billedet i Fotos og klikke på <strong>Info</strong>.</p>
+<p>Forvent kun felter, der er til stede i kilden. Et billede uden GPS data kan ikke beholde en optaget placering, der aldrig var der. En billedtekst eller en manuelt redigeret biblioteksdato er også forskellig fra indlejrede kamerametadata.</p>
+<h3>Tjek HDR på den samme skærm</h3>
+<p>Læs appens gem- eller eksportmeddelelse først. En <a href="#hdr-sdr-recovery">SDR gendannelsesmeddelelse</a> betyder, at den berørte kopi blev eksporteret i SDR, selvom HDR blev valgt.</p>
+<p>Sammenlign originalen og eksporter i en HDR kompatibel fremviser på den samme skærm med de samme visningsbetingelser. Hvis kopien med rammer ser flad ud, skal du først kontrollere HDR valget i Simple Border og indstillingen <strong>Gem altid som SDR</strong>. Tjek derefter, om visningsappen understøtter HDR. Visuel sammenligning er en nyttig første kontrol, ikke en filformatcertificering.</p>
+<h3>Tjek filen efter deling</h3>
+<p>Undersøg kopien modtaget via din tilsigtede delingsrute, ikke kun kopien i Fotos. Den modtagende app eller tjeneste kan konvertere billedet eller fjerne metadata. For en konsistent SDR version skal du udtrykkeligt vælge SDR i Simple Border og kontrollere den gemte version, før du sender.</p>
+<p>Hvis du foretrækker at udelade placering, giver Fotos' delingsindstillinger dig mulighed for at deaktivere <strong>placering</strong> for deling. At beholde kameraindstillinger og vælge, om GPS oplysninger skal deles, er separate beslutninger.</p>
+</section>
+<section aria-labelledby="faq" class="section faq">
+<h2 id="faq">Ofte stillede spørgsmål</h2>
+<div class="faq-item">
+<h3>Fjerner tilføjelse af en kant EXIF data?</h3>
+<p>Det afhænger af appen og eksportens arbejdsgang. I vores enkeltfototest fra august 2026 beholdt Simple Border kameraets metadata og placering. Start med en fil, der indeholder de detaljer, du har brug for, og tjek derefter den gemte eksport.</p>
+</div>
+<div class="faq-item">
+<h3>Beviser et HEIC- eller JPEG filnavn, at HDR er bevaret?</h3>
+<p>Nej. HEIF og JPEG kan bære HDR -forstærkningskortdata, men filtypenavnet alene bekræfter ikke, at det overlevede en redigering. Tjek kilden og den gemte eksport i en HDR -kompatibel fremviser.</p>
+</div>
+<div class="faq-item">
+<h3>Hvorfor ser mit kantede billede mindre lyst ud?</h3>
+<p>Tjek, at kilden er HDR, HDR er aktiveret i Simple Border, og Gem altid, da SDR er slået fra. Sammenlign originalen og eksporter på den samme skærm i den samme visningsapp. En modtagende app kan vise en SDR gengivelse.</p>
+</div>
+<div class="faq-item">
+<h3 id="hdr-sdr-recovery">Hvorfor siger Simple Border, at mit billede blev gemt i SDR ?</h3>
+<p>Simple Border 8.8.0 forsøger igen i SDR, hvis en HDR eksport mislykkes. Når gendannelsen lykkes, rapporterer appen, at de berørte varer blev gemt eller eksporteret i SDR. Disse kopier er SDR, selvom HDR blev valgt oprindeligt. Behold det originale HDR billede, og tjek den gemte kopi, før du deler. Gendannelsesmeddelelsen identificerer ikke alene, hvorfor HDR forsøget mislykkedes.</p>
+<p>Se <a href="/da/opdateringer-ios.html#release-8-8-0">8.8.0-udgivelsesbemærkningerne</a> for SDR genforsøgsadfærd.</p>
+</div>
+<div class="faq-item">
+<h3 id="hdr-browser-faq">Hvorfor kan HDR blive vist på Instagram, men se flad ud i en browsereksempel?</h3>
+<p>To sider kan vise forskellige gengivelser af det samme billede. HDR udseende afhænger også af billedformatet, browseren og displayet; en SDR skærm kan ikke vise den ekstra lysstyrke af HDR højlys. Denne vejledning bruger en HDR forhåndsvisning i ændret størrelse og tilbyder den uændrede appeksport separat. Hvis forhåndsvisningen ser flad ud, skal du downloade JPEG filen i fuld størrelse og åbne den i Fotos på den samme HDR kompatible skærm. Hvis HDR vises der, fastslår en flad browser-forhåndsvisning ikke alene, at eksporten mistede HDR.</p>
+<p><a href="https://webkit.org/blog/17333/webkit-features-in-safari-26-0/" rel="noopener" target="_blank">WebKit forklarer HDR billedstøtte og gengivelseskontroller i Safari</a>.</p>
+</div>
+<div class="faq-item">
+<h3>Gælder denne HDR workflow for Android?</h3>
+<p>HDR-indstillingerne for fotos og videoer i denne vejledning gælder iOS og macOS. HDR-videoeksport på Android afhænger af enheden og codec’et.</p>
+<p><a href="/da/opdateringer-android.html">Nyheder til Android</a>.</p>
+</div>
+</section>
+<section aria-labelledby="sources" class="section">
+<h2 id="sources">Kilder og relaterede vejledninger</h2>
+<ul>
+<li><a href="/da/opdateringer-ios.html#release-8-7-0">Simple Border 8.7.0-udgivelsesbemærkninger</a> : HDR eksportkontroller på iOS og macOS.</li>
+<li><a href="/da/opdateringer-ios.html#release-8-8-0">Simple Border 8.8.0-udgivelsesnoter</a> : SDR forsøg igen og meddelelse efter en mislykket HDR eksport.</li>
+<li><a href="/da/bedste-app-hvide-fotokanter.html#methodology">Vores fotoeksportsammenligning</a> : de optagede metadata og opløsningseksempel.</li>
+<li><a href="https://support.apple.com/guide/iphone/iph0edb9c18f/ios" rel="noopener" target="_blank">Apple: se foto- og videooplysninger på iPhone</a>.</li>
+<li><a href="https://support.apple.com/guide/personal-safety/ips0d7a5df82/web" rel="noopener" target="_blank">Apple: administrer lokationsmetadata i Fotos</a>.</li>
+<li><a href="https://developer.apple.com/videos/play/wwdc2024/10177/" rel="noopener" target="_blank">Apple: HDR billedadfærd og gevinstkort</a>.</li>
+</ul>
+<p>Følg <a href="/da/sort-kant-om-foto.html">guiden med sort kant</a> for et bestemt look. For et socialt indlæg skal du vælge et lærred med <a href="/da/instagram-fotos-uden-beskaering.html">Instagram -formatguiden</a>.</p>
+</section>
+<section aria-labelledby="get-simple-border" class="section bottom-cta">
+<h2 id="get-simple-border">Behold hele billedet, og tjek derefter eksporten</h2>
+<p>Vælg en kant, hold HDR aktiveret for understøttede medier, og gem en kopi med Simple Border på iPhone, iPad eller Apple-silicone Mac.</p>
+<div aria-label="Hent Simple Border" class="store-links"><a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="hdr-exif-bottom" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-hdr-exif&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Hent i App Store"/>
+</a></div>
+</section>
+</article>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/da/">Simple Border</a> · Alle rettigheder forbeholdes.</div>
+<nav aria-label="Navigation i sidefoden"><a href="/da/#guides">Vejledninger</a> <a href="/da/opdateringer-ios.html">Nyheder</a> <a href="mailto:support+simpleborder@sneawo.com">Support</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Privatliv</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Brugsvilkår</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="Sprog"><details><summary>Sprog · Dansk</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-add-borders-to-photos-without-losing-hdr-or-exif.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/fotorahmen-ohne-hdr-exif-verlust.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/bordes-fotos-sin-perder-hdr-exif.html">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/bordures-photo-sans-perdre-hdr-exif.html">Français</a></li>
+<li><a lang="hi" hreflang="hi" href="/hi/hdr-exif-ke-saath-photo-border.html">हिन्दी</a></li>
+<li><a lang="ja" hreflang="ja" href="/ja/photo-border-hdr-exif.html">日本語</a></li>
+<li><a lang="ko" hreflang="ko" href="/ko/hdr-exif-photo-border.html">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/bordas-fotos-sem-perder-hdr-exif.html">Português (Brasil)</a></li>
+<li><span lang="da" aria-current="page">Dansk</span></li>
+<li><a lang="id" hreflang="id" href="/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/bordi-foto-senza-perdere-hdr-exif.html">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/fotoranden-zonder-verlies-hdr-exif.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/ramki-do-zdjec-bez-utraty-hdr-exif.html">Polski</a></li>
+<li><a lang="sv" hreflang="sv" href="/sv/fotoramar-utan-att-forlora-hdr-exif.html">Svenska</a></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>iPhone에서 Instagram 캐러셀 사진을 준비하는 방법 – Simple Border</title>
+<meta content="iPhone 에서 크기가 동일하고 자르기 없이 테두리가 깔끔한 Instagram 캐러셀 사진을 준비하세요. 여러 사진에 걸쳐 일관된 하나의 비율을 사용합니다." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/ko/instagram-carousel-iphone.html" rel="canonical"/>
+<meta content="iPhone에서 Instagram 캐러셀 사진을 준비하는 방법" property="og:title"/>
+<meta content="여러 이미지에 걸쳐 하나의 깔끔한 테두리 스타일을 사용하여 자르지 않고도 Instagram 캐러셀 사진을 iPhone 에서 동일한 크기로 만들 수 있습니다." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-03-29" property="article:published_time"/>
+<meta content="https://simpleborder.app/ko/instagram-carousel-iphone.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .example-grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: 1fr;
+        }
+
+        .example-card {
+            margin: 0;
+        }
+
+        .example-card img {
+            width: 100%;
+            display: block;
+            border: 1px solid var(--border);
+            background: #111;
+        }
+
+        .example-card figcaption {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .step-image {
+            margin: 14px 0 4px;
+            text-align: center;
+        }
+
+        .step-image img {
+            width: 100%;
+            max-width: 320px;
+            display: inline-block;
+            border: 1px solid var(--border);
+            background: #111;
+        }
+
+        .related-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            margin-top: 10px;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "datePublished": "2026-03-29",
+  "name": "iPhone 에서 동일한 크기의 Instagram 캐러셀 사진을 준비하는 방법",
+  "description": "Simple Border 사용하여 자르지 않고 iPhone 에서 Instagram 캐러셀 사진을 동일한 크기로 만드는 단계별 지침입니다.",
+  "image": "https://simpleborder.app/i/how-to/carousel-after-4-to-5.jpg",
+  "totalTime": "PT3M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "캐러셀 사진을 선택하세요",
+      "text": "함께 게시하고 싶은 사진을 선택하고 정사각형 또는 4:5 Instagram 캐러셀을 원하는지 결정하세요."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Simple Border 에서 열기",
+      "text": "Simple Border 에서 여러 장의 사진을 선택하면 하나의 일관된 설정으로 전체 캐러셀을 준비할 수 있습니다."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "하나의 종횡비와 테두리 스타일 적용",
+      "text": "하나의 종횡비를 선택한 다음 전체 세트에서 동일한 테두리 두께와 색상을 사용하십시오."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "전체 세트 내보내기",
+      "text": "준비된 이미지를 모두 내보내고 원하는 순서대로 Instagram 에 업로드하세요."
+    }
+  ],
+  "inLanguage": "ko"
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-prepare-instagram-carousel-photos-on-iphone.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/instagram-karussell-iphone.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/carrusel-instagram-iphone.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/preparer-carrousel-instagram-iphone.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/iphone-instagram-carousel.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/instagram-carousel-iphone.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/instagram-carousel-iphone.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/carrossel-instagram-iphone.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/instagram-karrusel-iphone.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/carousel-instagram-iphone.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/carosello-instagram-iphone.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/instagram-carrousel-iphone.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/karuzela-instagram-iphone.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/instagram-karusell-iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-prepare-instagram-carousel-photos-on-iphone.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/ko/ios-updates.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">9.0.0의 새로운 기능</span> <span class="promo-copy">iPhone 및 iPad 에서 이중 테두리가 있는 사진 및 비디오 프레임을 만듭니다.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="홈으로" href="/ko/"><img alt="Simple Border 앱 아이콘" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/ko/">Simple Border</a></div>
+</div>
+<nav aria-label="Simple Border 다운로드" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="carousel-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-carousel-guide&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="App Store에서 다운로드"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="carousel-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Google Play에서 다운로드"/>
+</a>
+</nav>
+</header>
+<main>
+<h1 class="page-title">iPhone에서 Instagram 캐러셀 사진을 준비하는 방법</h1>
+<p class="subtitle">모든 이미지를 동일한 크기로 만들고 전체 구성을 유지하며 자르지 않고도 깔끔한 캐러셀을 게시할 수 있습니다.</p>
+<p><small><time datetime="2026-03-29">2026년 3월 29일</time> 게시.</small></p>
+<section class="intro">
+<p>Instagram 회전식 게시물은 모든 슬라이드가 정렬되어 있다고 느낄 때 가장 잘 작동합니다. 문제는 사진이 종종 다른 모양으로 시작하여 세트가 고르지 않게 느껴지거나 어색한 자르기를 강요할 수 있다는 것입니다.</p>
+<p>Simple Border 아무것도 자르지 않고 각 이미지 주위에 공간을 추가하여 이 문제를 해결합니다. 하나의 비율을 선택하고, 하나의 테두리 스타일을 사용하고, Instagram 용으로 일관된 세트를 내보낼 수 있습니다.</p>
+<div class="store-links intro-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="carousel-hero" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-carousel-guide&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="App Store에서 다운로드"/>
+</a>
+</div>
+</section>
+<section aria-labelledby="carousel-examples" class="section">
+<h2 id="carousel-examples">캐러셀 전후 예시</h2>
+<div class="example-grid">
+<figure class="example-card">
+<img alt="Instagram 캐러셀을 준비하기 전 크기가 다른 iPhone 사진 3장" loading="lazy" src="/i/how-to/carousel-before.jpg"/>
+<figcaption>이전: 크기가 혼합되어 캐러셀이 고르지 못한 느낌을 받았습니다.</figcaption>
+</figure>
+<figure class="example-card">
+<img alt="iPhone 에서 Simple Border 사용하여 동일한 4 x 5 크기로 준비된 Instagram 캐러셀 사진" loading="lazy" src="/i/how-to/carousel-after-4-to-5.jpg"/>
+<figcaption>4:5 이후: 전체 세트에 걸쳐 하나의 비율과 하나의 테두리 스타일.</figcaption>
+</figure>
+<figure class="example-card">
+<img alt="iPhone 에서 Simple Border 사용하여 동일한 정사각형 크기로 준비된 Instagram 캐러셀 사진" loading="lazy" src="/i/how-to/carousel-after-square.jpg"/>
+<figcaption>변경 후(정사각형): 프로필 그리드에 통일감 있게 배치할 수 있습니다.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="method-carousel" class="section">
+<h2 id="method-carousel">하나의 일관된 레이아웃으로 캐러셀을 일괄 준비합니다.</h2>
+<p>Instagram 캐러셀의 경우 단일 이미지보다 일관성이 더 중요합니다. Simple Border 사용하면 동일한 종횡비와 테두리 처리로 여러 장의 사진을 준비할 수 있습니다. 이는 포트폴리오 게시물, 제품 사진, 여행 요약, 전후 세트에 유용합니다.</p>
+<h3>단계</h3>
+<ol>
+<li><strong>캐러셀에 사용할 사진 선택</strong> <br/> 함께 게시하고 싶은 이미지를 선택하고 최종 캐러셀이 <strong>정사각형(1:1)</strong> 인지 <strong>수직 4:5</strong> 인지 결정하세요.</li>
+<li><strong>Simple Border 에서 열기</strong> <br/> 여러 사진을 선택하면 각 이미지를 처음부터 편집하는 대신 하나의 시각적 방향으로 세트 전체를 작업할 수 있습니다.</li>
+<li><strong>전체 세트에 대해 하나의 화면 비율을 선택하세요</strong> <br/> Instagram 슬라이드마다 캐러셀을 깔끔하게 표시할 수 있도록 모든 이미지에 동일한 형식을 사용하세요.<div class="step-image">
+<img alt="iPhone 의 Simple Border 에서 화면 비율 및 테두리 설정 선택하기" loading="lazy" src="/i/how-to/step3-4.jpeg"/>
+</div>
+</li>
+<li><strong>하나의 테두리 스타일 설정</strong> <br/> 각 사진에 동일한 테두리 두께와 색상을 사용합니다. 흰색은 사설적인 느낌을 주고, 검정색은 강한 느낌을 주며, 맞춤형 색상은 브랜드나 캠페인에 잘 어울립니다.</li>
+<li><strong>전체 세트 내보내기</strong> <br/> 결과를 저장하고 시퀀스를 검토한 후 Instagram 에 순서대로 업로드합니다.</li>
+</ol>
+<h3>이것이 캐러셀에 적합한 이유</h3>
+<ul>
+<li><strong>일관된 프레임을</strong> 사용하면 게시물이 의도적으로 보이도록 유지됩니다.</li>
+<li><strong>자르지 않는다는</strong> 것은 가로, 세로, 혼합 방향의 사진이 동일한 캐러셀에 있을 수 있음을 의미합니다.</li>
+<li><strong>일괄 내보내기를 사용하면</strong> 하나의 이미지 대신 전체 세트를 준비할 때 시간이 절약됩니다.</li>
+<li><strong>깔끔한 프레젠테이션을</strong> 통해 포트폴리오, 브랜드, 스토리텔링 게시물이 더욱 세련된 느낌을 줍니다.</li>
+</ul>
+</section>
+<section aria-labelledby="tips-carousel" class="section">
+<h2 id="tips-carousel">Instagram 캐러셀 사진을 위한 최상의 설정</h2>
+<ul>
+<li><strong>더 많은 화면 공간을 원하면 4:5를 사용하세요.</strong> 일반적으로 Instagram 피드에서는 정사각형보다 더 크게 보입니다.</li>
+<li><strong>클래식한 그리드 룩을 연출하려면 정사각형을 사용하세요.</strong> 매우 혼합된 이미지 세트의 균형을 맞추는 것이 더 쉽습니다.</li>
+<li><strong>테두리 두께를 균일하게 유지합니다.</strong> 이는 캐러셀을 응집력 있게 만드는 가장 빠른 방법 중 하나입니다.</li>
+<li><strong>첫 번째 슬라이드를 주의 깊게 검토하세요.</strong> 첫 번째 이미지는 캐러셀의 나머지 부분에 표시되는 크기를 설정하는 경우가 많습니다.</li>
+<li><strong>단일 이미지가 아닌 세트로 생각하십시오.</strong> 캐러셀은 일반적으로 모든 슬라이드가 동일한 시각적 시스템을 따를 때 더욱 강력해 보입니다.</li>
+</ul>
+<p><small>Simple Border 캐러셀에 하나의 게시물처럼 느껴져야 하는 인물 사진, 풍경 사진, 정사각형 사진이 포함된 경우 특히 유용합니다.</small></p>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">관련 가이드</h2>
+<p>더 광범위한 크기 조정 개요가 필요하십니까? <a href="/ko/instagram-photo-no-crop.html">Instagram 형식 가이드를</a> 읽어보세요. 먼저 이미지 하나를 준비하시나요? <a href="/ko/iphone-photo-border.html">iPhone 사진 테두리 가이드를</a> 사용하세요.</p>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/ko/">Simple Border</a> · 모든 권리 보유.</div>
+<nav aria-label="하단 메뉴"><a href="/ko/#guides">가이드</a> <a href="/ko/ios-updates.html">업데이트 내역</a> <a href="mailto:support+simpleborder@sneawo.com">지원</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">개인정보 처리방침</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">이용약관</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="언어"><details><summary>언어 · 한국어</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-prepare-instagram-carousel-photos-on-iphone.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/instagram-karussell-iphone.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/carrusel-instagram-iphone.html">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/preparer-carrousel-instagram-iphone.html">Français</a></li>
+<li><a lang="hi" hreflang="hi" href="/hi/iphone-instagram-carousel.html">हिन्दी</a></li>
+<li><a lang="ja" hreflang="ja" href="/ja/instagram-carousel-iphone.html">日本語</a></li>
+<li><span lang="ko" aria-current="page">한국어</span></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/carrossel-instagram-iphone.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/instagram-karrusel-iphone.html">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/carousel-instagram-iphone.html">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/carosello-instagram-iphone.html">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/instagram-carrousel-iphone.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/karuzela-instagram-iphone.html">Polski</a></li>
+<li><a lang="sv" hreflang="sv" href="/sv/instagram-karusell-iphone.html">Svenska</a></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

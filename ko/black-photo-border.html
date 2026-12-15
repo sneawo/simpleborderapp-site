@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>사진에 검은 테두리나 검은 여백을 넣는 방법 – Simple Border</title>
+<meta content="사진의 네 면 모두에 검은색 프레임을 추가하거나 사진 위와 아래에 검은색 막대를 추가합니다. iPhone 및 Android에 대한 내보내기와 정확한 설정을 모두 확인하세요." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/ko/black-photo-border.html" rel="canonical"/>
+<meta content="사진에 검은 테두리나 검은 여백을 넣는 방법" property="og:title"/>
+<meta content="사진 위, 아래, 옆에 검은색 프레임을 추가하거나 검은색 막대를 추가합니다. iPhone 또는 Android에서 예시를 확인하고 자르지 않는 단계를 따르세요." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://simpleborder.app/ko/black-photo-border.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/how-to/black-bars-example.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            background: linear-gradient(90deg, rgba(126, 231, 135, .12), rgba(11, 11, 12, .75));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, .2), rgba(11, 11, 12, .7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy,
+        .subtitle {
+            color: var(--muted);
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store {
+            margin-top: 18px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(30px, 6vw, 48px);
+            line-height: 1.12;
+            letter-spacing: -.5px;
+        }
+
+        .subtitle {
+            margin: 0 0 22px;
+            font-size: 17px;
+        }
+
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 22px;
+        }
+
+        .section h3 {
+            margin: 20px 0 8px;
+            font-size: 18px;
+        }
+
+        .section p {
+            margin: 0 0 12px;
+        }
+
+        .section ol,
+        .section ul {
+            margin: 0 0 12px 20px;
+            padding: 0;
+        }
+
+        .section li {
+            margin: 8px 0;
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .guide-image {
+            display: block;
+            width: min(100%, 340px);
+            height: auto;
+            max-height: 620px;
+            margin: 18px auto;
+            object-fit: cover;
+            object-position: top;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .comparison-grid figure {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .comparison-grid img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .comparison-grid figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+        }
+
+        .comparison-grid strong {
+            display: block;
+            color: var(--fg);
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-item h3,
+        .faq-item p {
+            margin: 0 0 6px;
+        }
+
+        .bottom-cta {
+            text-align: center;
+        }
+
+        .bottom-cta .store-links {
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 40px 0 16px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .wrap {
+                padding: 20px;
+            }
+
+            .comparison-grid {
+                gap: 10px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "사진에 검은색 테두리나 검은색 막대를 추가하는 방법",
+  "description": "자르지 않고 사진에 검은색 테두리, 검은색 프레임 또는 검은색 막대를 추가하기 위한 단계별 지침입니다.",
+  "dateModified": "2026-11-29",
+  "image": "https://simpleborder.app/i/how-to/black-border-color-picker.jpg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone 이나 안드로이드폰"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "사진 열기",
+      "text": "Simple Border 열고 액자에 넣을 사진을 선택하세요."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "가로세로 비율을 선택하세요",
+      "text": "모든 측면의 프레임에 대해 원본을 선택하거나 정사각형, 4:5 또는 9:16을 선택하여 특정 형식에 맞는 검은색 막대를 만듭니다."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "검정색 선택",
+      "text": "색상 선택기를 열고 테두리 색상으로 검정색을 선택합니다."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "테두리 조정",
+      "text": "모든 측면의 테두리에 대한 프레임 크기를 늘립니다. 선택한 화면 비율에 따라 생성된 사용되지 않은 공간에 검은색 막대만 표시하려면 프레임 크기를 0으로 설정하세요."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "사진 내보내기",
+      "text": "완성된 이미지를 저장하거나 공유하세요. Simple Border 원본 구성을 자르지 않고 테두리를 픽셀로 추가합니다."
+    }
+  ],
+  "inLanguage": "ko"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "iPhone 또는 Android에서 사진에 검은색 테두리를 어떻게 추가합니까?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border 에서 사진을 열고, 종횡비를 선택하고, 색상 선택기에서 검정색을 선택하고, 테두리 너비를 조정하고, 이미지를 내보냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사진을 자르지 않고 검은색 막대를 추가하려면 어떻게 해야 합니까?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "필요한 출력 화면비를 선택하고 테두리 색상을 검은색으로 설정하고 프레임 크기를 0으로 설정합니다. Simple Border 사진을 확대하거나 자르는 대신 사용되지 않는 공간만 검은색 막대로 채웁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "검은색 프레임을 추가하면 이미지 품질이 저하되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border 구성을 자르는 대신 사진 주위에 픽셀을 추가합니다. 픽셀 크기를 유지한다고 해서 무손실 파일이 보장되는 것은 아닙니다. 내보내기 형식과 품질 설정은 여전히 저장된 이미지에 영향을 미칩니다. 사진 내보내기 테스트 에서 측정된 크기와 메타데이터를 비교한 다음 배치를 내보내기 전에 저장된 이미지를 전체 크기로 검사하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "비디오에 검은색 테두리를 추가할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예. 동일한 테두리 색상, 종횡비 및 내보내기 워크플로가 지원되는 비디오에서 작동합니다."
+      }
+    }
+  ],
+  "inLanguage": "ko"
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-add-black-borders-to-photos.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/schwarze-fotoraender.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/anadir-bordes-negros-fotos.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/ajouter-bordures-noires-photo.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/photo-par-kala-border.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/black-photo-border.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/black-photo-border.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/adicionar-bordas-pretas-fotos.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/sort-kant-om-foto.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/tambah-bingkai-hitam-foto.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/aggiungere-bordi-neri-foto.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/zwarte-rand-om-foto.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/dodaj-czarna-ramke-do-zdjecia.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/lagg-till-svart-ram-pa-foto.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-add-black-borders-to-photos.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/ko/ios-updates.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">9.0.0의 새로운 기능</span> <span class="promo-copy">iPhone 및 iPad 에서 이중 테두리가 있는 사진 및 비디오 프레임을 만듭니다.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="홈으로" href="/ko/"><img alt="Simple Border 앱 아이콘" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/ko/">Simple Border</a></div>
+</div>
+<nav aria-label="Simple Border 다운로드" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="App Store에서 다운로드"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Google Play에서 다운로드"/>
+</a>
+</nav>
+</header>
+<main>
+<h1 class="page-title">사진에 검은 테두리나 검은 여백을 넣는 방법</h1>
+<p class="subtitle" id="quick-answer-title">iPhone 또는 Android의 경우 Simple Border 에서 사진을 열고 색상 선택기에서 검정색을 선택합니다. 프레임 크기를 늘려 네 측면 모두에 검은색을 추가합니다. 풍경 사진 위와 아래에 막대를 추가하려면 정사각형 캔버스를 선택하고 프레임 크기를 0으로 설정하세요.</p>
+<section aria-label="동일한 사진에 두 개의 검은색 테두리 설정" id="border-vs-bars">
+<div class="comparison-grid">
+<figure>
+<img alt="네 면 모두 검은 공간이 있는 정사각형 캔버스에 담긴 해안 사진" height="1280" src="/i/how-to/black-frame-example.jpg" width="1280"/>
+<figcaption><strong>네 면 모두 검은색 프레임 정사각형을</strong> 선택하고 왼쪽과 오른쪽에도 검은색이 표시될 때까지 프레임 크기를 늘립니다.</figcaption>
+</figure>
+<figure>
+<img alt="동일한 해안이 왼쪽과 오른쪽 가장자리까지 확장되며 위와 아래에 검은색 막대가 있습니다." height="1280" src="/i/how-to/black-bars-example.jpg" width="1280"/>
+<figcaption><strong>위와 아래의 검은색 막대</strong> 정사각형을 선택하고 프레임 크기를 0으로 유지합니다. 사진의 전체 너비가 캔버스를 채웁니다.</figcaption>
+</figure>
+</div>
+<p id="choose-black-border">사진의 원래 모양을 유지하려면 <strong>원본</strong> 선택하고 프레임 크기를 늘립니다. 초상화 옆에 있는 막대의 경우 더 넓은 캔버스를 선택하고 크기를 <strong>0</strong> 으로 유지합니다. 캔버스와 사진의 모양이 같은 경우 막대를 넣을 공간이 없습니다.</p>
+<div aria-label="Simple Border 다운로드" class="store-links intro-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-intro" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="App Store에서 다운로드"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-intro" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Google Play에서 다운로드"/>
+</a>
+</div>
+</section>
+<section aria-labelledby="black-border-steps" class="section">
+<h2 id="black-border-steps">Simple Border 로 검은색 테두리 추가</h2>
+<ol>
+<li><strong>사진을 엽니다.</strong> Simple Border 시작하고 프레임에 추가할 사진이나 비디오를 선택하세요.</li>
+<li><strong>종횡비를 선택하세요.</strong> 모든 측면의 프레임에는 원본을 사용하고 사진이 특정 형식에 맞춰야 하는 경우 정사각형, 4:5 또는 9:16을 선택합니다.</li>
+<li><strong>검정색을 선택하세요.</strong> 색상 선택기를 열고 단색 테두리로 검은색을 선택합니다.</li>
+<li><strong>프레임 크기를 설정합니다.</strong> 모든 면에 검은색 테두리가 생기도록 늘리세요. 선택한 화면 비율에 따라 생성된 사용되지 않은 공간에 검은색 막대만 표시하려면 <strong>0</strong> 으로 설정하세요.</li>
+<li><strong>내보내다.</strong> 완성된 이미지를 저장하거나 직접 공유해보세요. 앱은 원본 사진을 자르는 대신 테두리를 픽셀로 추가합니다.</li>
+</ol>
+<p>안드로이드를 사용하시나요? <a href="/ko/android-photo-border.html#android-saved-exports">저장된 사진과 비디오를 찾을 수 있는 위치를</a> 포함하여 <a href="/ko/android-photo-border.html">Android 사진 테두리 가이드를</a> 따르세요.</p>
+<img alt="풍경 사진 주위의 검은색 막대를 미리 보면서 Simple Border 에서 검은색 선택" class="guide-image" height="1280" loading="lazy" src="/i/how-to/black-border-color-picker.jpg" width="591"/>
+</section>
+<section aria-labelledby="aspect-ratio" class="section">
+<h2 id="aspect-ratio">올바른 형식을 선택하세요</h2>
+<ul>
+<li><strong>원본:</strong> 사진의 모양을 변경하지 않고 균일한 검정색 프레임을 추가합니다.</li>
+<li><strong>정사각형(1:1):</strong> 정사각형 소셜 게시물과 일관된 캐러셀 크기에 유용합니다.</li>
+<li><strong>세로(4:5):</strong> Instagram 피드에서 세로 공간을 더 많이 채웁니다.</li>
+<li><strong>수직(9:16):</strong> 스토리, 릴 및 기타 전체 화면 배치를 위해 가로 또는 정사각형 미디어를 준비합니다.</li>
+</ul>
+<p>검은색 막대의 경우 대상 비율을 선택하고 프레임 크기를 <strong>0</strong> 으로 설정합니다. Simple Border 이미지를 확대하는 대신 사용되지 않는 캔버스를 검은색으로 채워 중요한 세부 정보가 프레임에 유지되도록 합니다.</p>
+</section>
+<section aria-labelledby="other-styles" class="section">
+<h2 id="other-styles">제안된 색상 및 흐린 테두리</h2>
+<p>검정색만이 유일한 선택은 아닙니다. 색상 선택기는 사진에 이미 표시된 색상을 제안할 수 있으므로 테두리가 이미지와 연결된 느낌을 줍니다. 빈 공간이 사진의 연장선처럼 느껴지도록 하려면 단색에서 부드럽게 흐린 테두리로 전환할 수도 있습니다.</p>
+<p>일관된 갤러리 또는 포트폴리오를 위해 세트 전체에 동일한 검정색 실선 테두리를 사용하십시오. 스토리나 비디오의 경우 블러를 사용하면 잘림을 피하면서도 몰입도가 더 높아질 수 있습니다.</p>
+</section>
+<section aria-labelledby="black-border-faq" class="section">
+<h2 id="black-border-faq">자주 묻는 질문</h2>
+<div class="faq-item">
+<h3>iPhone 또는 Android에서 사진에 검은색 테두리를 어떻게 추가합니까?</h3>
+<p>Simple Border 에서 사진을 열고, 종횡비를 선택하고, 색상 선택기에서 검정색을 선택하고, 테두리 너비를 조정하고, 이미지를 내보냅니다.</p>
+</div>
+<div class="faq-item">
+<h3>사진을 자르지 않고 검은색 막대를 추가하려면 어떻게 해야 합니까?</h3>
+<p>필요한 출력 화면비를 선택하고 테두리 색상을 검은색으로 설정하고 프레임 크기를 0으로 설정합니다. Simple Border 사진을 확대하거나 자르는 대신 사용되지 않는 공간만 검은색 막대로 채웁니다.</p>
+</div>
+<div class="faq-item">
+<h3>검은색 프레임을 추가하면 이미지 품질이 저하되나요?</h3>
+<p>Simple Border 구성을 자르는 대신 사진 주위에 픽셀을 추가합니다. 픽셀 크기를 유지한다고 해서 무손실 파일이 보장되는 것은 아닙니다. 내보내기 형식과 품질 설정은 여전히 저장된 이미지에 영향을 미칩니다. <a href="/ko/white-border-apps.html#methodology">사진 내보내기 테스트</a> 에서 측정된 크기와 메타데이터를 비교한 다음 배치를 내보내기 전에 저장된 이미지를 전체 크기로 검사하세요.</p>
+</div>
+<div class="faq-item">
+<h3>비디오에 검은색 테두리를 추가할 수 있나요?</h3>
+<p>예. 동일한 테두리 색상, 종횡비 및 내보내기 워크플로가 지원되는 비디오에서 작동합니다.</p>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">관련 가이드</h2>
+<p>일반적인 iPhone 작업 흐름에 대해서는 <a href="/ko/iphone-photo-border.html">iPhone 에서 사진에 테두리를 추가하는 방법을</a> 읽어보세요. 게시물을 준비하는 경우 <a href="/ko/instagram-photo-no-crop.html">Instagram 형식 가이드</a> 에서 크기를 비교하거나 <a href="/ko/instagram-carousel-iphone.html">캐러셀 가이드</a> 로 여러 이미지를 준비하세요. 흰색 프레임 및 내보내기 비교는 <a href="/ko/white-border-apps.html">6가지 흰색 테두리 앱 비교를</a> 참조하세요.</p>
+</section>
+<section aria-labelledby="try-simple-border" class="section bottom-cta">
+<h2 id="try-simple-border">자르지 않고 검은색 테두리 추가</h2>
+<p>Simple Border 다운로드하고 검은색을 선택한 다음 몇 번의 탭만으로 깨끗한 액자 사진을 내보낼 수 있습니다.</p>
+<div aria-label="Simple Border 다운로드" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-bottom" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="App Store에서 다운로드"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-bottom" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Google Play에서 다운로드"/>
+</a>
+</div>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/ko/">Simple Border</a> · 모든 권리 보유.</div>
+<nav aria-label="하단 메뉴"><a href="/ko/#guides">가이드</a> <a href="/ko/ios-updates.html">업데이트 내역</a> <a href="mailto:support+simpleborder@sneawo.com">지원</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">개인정보 처리방침</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">이용약관</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="언어"><details><summary>언어 · 한국어</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-add-black-borders-to-photos.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/schwarze-fotoraender.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/anadir-bordes-negros-fotos.html">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/ajouter-bordures-noires-photo.html">Français</a></li>
+<li><a lang="hi" hreflang="hi" href="/hi/photo-par-kala-border.html">हिन्दी</a></li>
+<li><a lang="ja" hreflang="ja" href="/ja/black-photo-border.html">日本語</a></li>
+<li><span lang="ko" aria-current="page">한국어</span></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/adicionar-bordas-pretas-fotos.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/sort-kant-om-foto.html">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/tambah-bingkai-hitam-foto.html">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/aggiungere-bordi-neri-foto.html">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/zwarte-rand-om-foto.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/dodaj-czarna-ramke-do-zdjecia.html">Polski</a></li>
+<li><a lang="sv" hreflang="sv" href="/sv/lagg-till-svart-ram-pa-foto.html">Svenska</a></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

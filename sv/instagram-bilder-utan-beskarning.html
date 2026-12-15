@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Anpassa foton för Instagram utan att beskära dem – Simple Border</title>
+<meta content="Anpassa foton för Instagram utan att beskära dem. Jämför exempel i 1:1, 4:5, 3:4 och 9:16." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/sv/instagram-bilder-utan-beskarning.html" rel="canonical"/>
+<meta content="Anpassa foton för Instagram utan att beskära dem" property="og:title"/>
+<meta content="Anpassa foton för Instagram utan att beskära dem. Jämför exempel i 1:1, 4:5, 3:4 och 9:16." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://simpleborder.app/sv/instagram-bilder-utan-beskarning.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(26px, 5vw, 44px);
+            letter-spacing: -.4px;
+            line-height: 1.12;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 17px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .format-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .format-card,
+        .choice-card {
+            border: 1px solid var(--border);
+            background: #101014;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .format-preview {
+            height: 132px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 12px;
+        }
+
+        .ratio-shape {
+            display: grid;
+            place-items: center;
+            border: 2px solid rgba(126, 231, 135, .8);
+            background: linear-gradient(145deg, #24242a, #101014);
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .ratio-square {
+            width: 96px;
+            height: 96px;
+        }
+
+        .ratio-portrait {
+            width: 84px;
+            height: 105px;
+        }
+
+        .ratio-photo {
+            width: 84px;
+            height: 112px;
+        }
+
+        .ratio-story {
+            width: 70px;
+            height: 124px;
+        }
+
+        .format-card h3,
+        .choice-card h3 {
+            margin-top: 0;
+        }
+
+        .format-card p,
+        .choice-card p {
+            color: var(--muted);
+        }
+
+        .format-dims {
+            color: var(--accent) !important;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 0 6px !important;
+            letter-spacing: .2px;
+        }
+
+        .example-grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .example-card {
+            margin: 0;
+        }
+
+        .example-card img {
+            width: 100%;
+            display: block;
+            border: 1px solid var(--border);
+            background: #111;
+        }
+
+        .example-card figcaption {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .step-image {
+            margin: 14px 0 4px;
+            text-align: center;
+        }
+
+        .step-image img {
+            width: 100%;
+            max-width: 320px;
+            display: inline-block;
+            border: 1px solid var(--border);
+            background: #111;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .faq {
+            margin-top: 16px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 820px) {
+            .format-grid,
+            .example-grid,
+            .choice-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+
+            .format-preview {
+                height: 118px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Hur man formaterar bilder för Instagram utan att beskära",
+  "dateModified": "2026-10-26",
+  "description": "Steg-för-steg-instruktioner för att formatera bilder för Instagram med Simple Border utan att beskära viktiga delar av bilden.",
+  "image": "https://simpleborder.app/i/how-to/ig-white-border.jpg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone eller Android-telefon"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Välj ditt foto eller video",
+      "text": "Öppna Simple Border och välj bilden eller videon du vill förbereda för Instagram ."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Välj ett Instagram format",
+      "text": "Välj kvadrat, 4:5 , 3:4 eller 9:16 beroende på var du vill posta."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Välj kantstil",
+      "text": "Använd en enfärgad ram eller en mjuk suddig ram för att fylla det tomma utrymmet utan att beskära bilden."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Exportera och posta",
+      "text": "Spara resultatet och ladda upp det till Instagram med hela bilden fortfarande synlig."
+    }
+  ],
+  "inLanguage": "sv"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hur stoppar jag Instagram från att beskära mitt foto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lägg bilden i ett format som Instagram kan visa. Simple Border lägger till utrymme runt bilden istället för att skära in i den."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kommer att lägga till en ram minska bildkvaliteten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border lägger till pixlar runt originalbilden och är byggd för att hålla exporten skarp."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vilket format ska jag använda för en karusell?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Använd ett format för varje bild. Square är enkelt för blandade bilder, medan 4:5 ger mer vertikalt utrymme i flödet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hur lägger jag upp ett landskapsfoto med suddiga staplar upptill och nedtill?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Öppna landskapsfotot i Simple Border , välj en högre duk som kvadratisk ( 1:1 ) eller 4:5 och välj en mjuk suddig kant. Det tillagda utrymmet ovanför och under använder en suddig version av fotot medan hela kompositionen förblir synlig. Välj 9:16 för en berättelse. Kontrollera förhandsgranskningen, exportera den inramade bilden och ladda upp den sparade filen till Instagram ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ska jag använda vita kanter eller suddiga kanter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Använd vitt eller svart för en ren gallerilook. Använd mjuk oskärpa när du vill att det tomma utrymmet ska kännas som en del av bilden."
+      }
+    }
+  ],
+  "inLanguage": "sv"
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-format-images-for-instagram-without-cropping.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/instagram-bilder-ohne-zuschnitt.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/imagenes-para-instagram-sin-recortar.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/photos-instagram-sans-recadrage.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/bina-crop-instagram-photo.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/instagram-no-crop.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/instagram-photo-no-crop.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/fotos-instagram-sem-corte.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/instagram-fotos-uden-beskaering.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/foto-instagram-tanpa-potong.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/foto-instagram-senza-ritaglio.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/instagram-fotos-zonder-bijsnijden.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/zdjecia-na-instagram-bez-kadrowania.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/instagram-bilder-utan-beskarning.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-format-images-for-instagram-without-cropping.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/sv/nyheter-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Nytt i 9.0.0</span> <span class="promo-copy">Rama in foton och videor med en dubbel ram på iPhone och iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Till startsidan" href="/sv/"><img alt="Appikon för Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/sv/">Simple Border</a></div>
+</div>
+<nav aria-label="Hämta Simple Border" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="instagram-format-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-instagram-formats&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Hämta i App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="instagram-format-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Hämta på Google Play"/>
+</a>
+</nav>
+</header>
+<main>
+<h1 class="page-title">Anpassa foton för Instagram utan att beskära dem</h1>
+<p class="subtitle">Välj rätt form, håll hela fotot synligt och exportera ett rent inlägg från Simple Border.</p>
+<section class="intro">
+<p>Instagram fungerar bäst när din bild redan passar den plats du vill lägga upp den. Om formen är för bred eller för hög kan Instagram beskära den. Simple Border löser det genom att lägga till utrymme runt fotot, så att hela bilden förblir synlig.</p>
+</section>
+<section aria-labelledby="pick-format" class="section">
+<h2 id="pick-format">Välj format</h2>
+<p>Börja med var bilden kommer att visas. Det här är de praktiska val som de flesta behöver.</p>
+<div class="format-grid">
+<article class="format-card">
+<div aria-hidden="true" class="format-preview">
+<div class="ratio-shape ratio-square">1:1</div>
+</div>
+<h3>1:1 kvadrat</h3>
+<p class="format-dims">1080 × 1080 px</p>
+<p>Klassiskt rutmönster. Bra när du har blandat porträtt- och landskapsbilder i en uppsättning.</p>
+</article>
+<article class="format-card">
+<div aria-hidden="true" class="format-preview">
+<div class="ratio-shape ratio-portrait">4:5</div>
+</div>
+<h3>4:5 porträtt</h3>
+<p class="format-dims">1080 × 1350 px</p>
+<p>En säker feed-standard. Det ger bilden mer vertikalt utrymme utan att kännas överdimensionerad.</p>
+</article>
+<article class="format-card">
+<div aria-hidden="true" class="format-preview">
+<div class="ratio-shape ratio-photo">3:4</div>
+</div>
+<h3>3:4 Foto</h3>
+<p class="format-dims">1080 × 1440 px</p>
+<p>En hög porträttform som passar bra i fodret och på profilgaller. Den matchar ett iPhone foto som tagits upprätt – kameran tar 4:3 som standard, vilket hålls vertikalt i 3:4 – så att hela bilden passar utan beskärning.</p>
+</article>
+<article class="format-card">
+<div aria-hidden="true" class="format-preview">
+<div class="ratio-shape ratio-story">9:16</div>
+</div>
+<h3>9:16 Story/Reel</h3>
+<p class="format-dims">1080 × 1920 px</p>
+<p>Fyller den vertikala skärmen för Stories, Reels-omslag och delning i full höjd.</p>
+</article>
+</div>
+<p><small>Dessa är vanligtvis rekommenderade storlekar för varje form. Simple Border förminskar aldrig ditt foto – det lägger till kanten med din bilds fulla upplösning, så exporten är vanligtvis större än dessa siffror och förblir skarp. Många fotografer tycker också att inlägg från en dator på instagram.com bevarar lite mer detaljer än telefonappen. Se <a href="https://www.facebook.com/help/instagram/1631821640426723" rel="noopener" target="_blank">Instagram Hjälp</a> för de officiella gränserna.</small></p>
+</section>
+<section aria-labelledby="showcases" class="section">
+<h2 id="showcases">Varför lägga till en kant i stället för att beskära fotot?</h2>
+<p>Tvinga ett foto att fylla ramen och Instagram måste klippa något. En bård håller hela skottet.</p>
+<div class="example-grid">
+<figure class="example-card">
+<img alt="Högt foto som fyller ramen med botten av scenen avskuren" loading="lazy" src="/i/how-to/ig-no-border-top.jpg"/>
+<figcaption>Fyll ramen och du behåller toppen – men matdisken är avskuren.</figcaption>
+</figure>
+<figure class="example-card">
+<img alt="Samma foto inramad lägre så att toppen av scenen beskärs bort" loading="lazy" src="/i/how-to/ig-no-border-bottom.jpg"/>
+<figcaption>Flytta ner den för att spara räknaren och nu tappar toppen istället.</figcaption>
+</figure>
+<figure class="example-card">
+<img alt="Samma foto med en vit ram så att hela bilden förblir synlig" loading="lazy" src="/i/how-to/ig-white-border.jpg"/>
+<figcaption>Lägg till en vit ram så passar hela fotot – inget beskuret.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="steps" class="section">
+<h2 id="steps">Formatera ett foto i Simple Border</h2>
+<ol>
+<li><strong>Välj ett foto eller en video</strong> <br/> Öppna Simple Border och välj det media du vill lägga upp.</li>
+<li><strong>Välj ett Instagram format</strong> <br/> Använd kvadratisk, 4:5, 3:4 eller 9:16 beroende på inlägget.</li>
+<li><strong>Välj hel eller suddig ram</strong> <br/> Använd vit, svart, en anpassad färg eller den mjuka suddiga kanten när du vill att det extra utrymmet ska smälta in.</li>
+<li><strong>Exportera och publicera</strong> <br/> Spara resultatet och ladda sedan upp det till Instagram med hela bilden fortfarande synlig.</li>
+</ol>
+</section>
+<section aria-labelledby="which-format" class="section">
+<h2 id="which-format">Vilket format ska jag använda?</h2>
+<div class="choice-grid">
+<article class="choice-card">
+<h3>Enstaka flödesfoto</h3>
+<p>Använd 4:5 när du vill ha mer skärmutrymme. Använd kvadrat när kompositionen redan är balanserad.</p>
+</article>
+<article class="choice-card">
+<h3>Karusell</h3>
+<p>Använd ett format för varje bild. Square är lättast för blandade former; 4:5 känns mer uppslukande.</p>
+</article>
+<article class="choice-card">
+<h3>Landskapsfoto</h3>
+<p>Använd kvadratisk eller 4:5 med kanter om beskärning skulle ta bort viktiga delar av scenen. <a href="#landscape-blurred-bars">Använd suddiga staplar för en mjuk bakgrund</a>.</p>
+</article>
+<article class="choice-card">
+<h3>Porträttfoto</h3>
+<p>Prova 3:4 först om det matchar kamerafotot. Använd 4:5 när du vill ha en välbekant foderform.</p>
+</article>
+<article class="choice-card">
+<h3>Berättelser och rullar</h3>
+<p>Använd 9:16. Lägg till en suddig ram om originalfotot inte är tillräckligt högt.</p>
+</article>
+<article class="choice-card">
+<h3>Rent galleriutseende</h3>
+<p>Använd vita kanter eller följ den <a href="/sv/lagg-till-svart-ram-pa-foto.html">svarta kantguiden</a> och behåll sedan samma tjocklek över en uppsättning.</p>
+</article>
+</div>
+</section>
+<section aria-labelledby="faq" class="section">
+<h2 id="faq">FAQ</h2>
+<div class="faq">
+<div class="faq-item">
+<h3>Hur stoppar jag Instagram från att beskära mitt foto?</h3>
+<p>Lägg bilden i ett format som Instagram kan visa. Simple Border lägger till utrymme runt bilden istället för att skära in i den.</p>
+</div>
+<div class="faq-item">
+<h3>Kommer att lägga till en ram minska bildkvaliteten?</h3>
+<p>Simple Border lägger till pixlar runt originalbilden och är byggd för att hålla exporten skarp.</p>
+</div>
+<div class="faq-item">
+<h3>Vilket format ska jag använda för en karusell?</h3>
+<p>Använd ett format för varje bild. Square är enkelt för blandade bilder, medan 4:5 ger mer vertikalt utrymme i flödet.</p>
+</div>
+<div class="faq-item">
+<h3 id="landscape-blurred-bars">Hur lägger jag upp ett landskapsfoto med suddiga staplar upptill och nedtill?</h3>
+<p>Öppna landskapsfotot i Simple Border, välj en högre duk som kvadratisk ( 1:1 ) eller 4:5 och välj en mjuk suddig kant. Det tillagda utrymmet ovanför och under använder en suddig version av fotot medan hela kompositionen förblir synlig. Välj 9:16 för en berättelse. Kontrollera förhandsgranskningen, exportera den inramade bilden och ladda upp den sparade filen till Instagram.</p>
+</div>
+<div class="faq-item">
+<h3>Ska jag använda vita kanter eller suddiga kanter?</h3>
+<p>Använd vitt eller svart för en ren gallerilook. Använd mjuk oskärpa när du vill att det tomma utrymmet ska kännas som en del av bilden.</p>
+</div>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Relaterade guider</h2>
+<p>Förbereder du ett fullständigt inlägg? Läs <a href="/sv/instagram-karusell-iphone.html">Instagram karusellguiden</a>. Vill du lägga till en fotokant? Börja med <a href="/sv/lagg-till-ram-pa-foto-iphone.html">fotokantguiden</a>. För en mörk galleriram, se <a href="/sv/lagg-till-svart-ram-pa-foto.html">hur du lägger till svarta kanter eller svarta fält</a>.</p>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/sv/">Simple Border</a> · Alla rättigheter reserverade.</div>
+<nav aria-label="Navigering i sidfoten"><a href="/sv/#guides">Guider</a> <a href="/sv/nyheter-ios.html">Nyheter</a> <a href="mailto:support+simpleborder@sneawo.com">Support</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Integritet</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Användarvillkor</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="Språk"><details><summary>Språk · Svenska</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-format-images-for-instagram-without-cropping.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/instagram-bilder-ohne-zuschnitt.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/imagenes-para-instagram-sin-recortar.html">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/photos-instagram-sans-recadrage.html">Français</a></li>
+<li><a lang="hi" hreflang="hi" href="/hi/bina-crop-instagram-photo.html">हिन्दी</a></li>
+<li><a lang="ja" hreflang="ja" href="/ja/instagram-no-crop.html">日本語</a></li>
+<li><a lang="ko" hreflang="ko" href="/ko/instagram-photo-no-crop.html">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/fotos-instagram-sem-corte.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/instagram-fotos-uden-beskaering.html">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/foto-instagram-tanpa-potong.html">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/foto-instagram-senza-ritaglio.html">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/instagram-fotos-zonder-bijsnijden.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/zdjecia-na-instagram-bez-kadrowania.html">Polski</a></li>
+<li><span lang="sv" aria-current="page">Svenska</span></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

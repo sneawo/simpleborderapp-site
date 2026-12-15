@@ -1,7 +1,20 @@
 {
   "origin": "https://simpleborder.app",
   "release": [
-    "en"
+    "en",
+    "de",
+    "es",
+    "fr",
+    "hi",
+    "ja",
+    "ko",
+    "pt-BR",
+    "da",
+    "id",
+    "it",
+    "nl",
+    "pl",
+    "sv"
   ],
   "locales": {
     "en": {
@@ -16,7 +29,7 @@
     "de": {
       "label": "Deutsch",
       "switchLabel": "Sprache",
-      "state": "draft",
+      "state": "released",
       "appUi": [
         "ios",
         "android"
@@ -25,7 +38,7 @@
     "es": {
       "label": "Español",
       "switchLabel": "Idioma",
-      "state": "draft",
+      "state": "released",
       "appUi": [
         "ios",
         "android"
@@ -34,7 +47,7 @@
     "fr": {
       "label": "Français",
       "switchLabel": "Langue",
-      "state": "draft",
+      "state": "released",
       "appUi": [
         "ios",
         "android"
@@ -43,7 +56,7 @@
     "hi": {
       "label": "हिन्दी",
       "switchLabel": "भाषा",
-      "state": "draft",
+      "state": "released",
       "appUi": [
         "ios",
         "android"
@@ -52,7 +65,7 @@
     "ja": {
       "label": "日本語",
       "switchLabel": "言語",
-      "state": "draft",
+      "state": "released",
       "appUi": [
         "ios",
         "android"
@@ -61,7 +74,7 @@
     "ko": {
       "label": "한국어",
       "switchLabel": "언어",
-      "state": "draft",
+      "state": "released",
       "appUi": [
         "ios",
         "android"
@@ -70,7 +83,7 @@
     "pt-BR": {
       "label": "Português (Brasil)",
       "switchLabel": "Idioma",
-      "state": "draft",
+      "state": "released",
       "appUi": [
         "ios",
         "android"
@@ -79,7 +92,7 @@
     "da": {
       "label": "Dansk",
       "switchLabel": "Sprog",
-      "state": "draft",
+      "state": "released",
       "appUi": [
         "ios"
       ]
@@ -87,7 +100,7 @@
     "id": {
       "label": "Bahasa Indonesia",
       "switchLabel": "Bahasa",
-      "state": "draft",
+      "state": "released",
       "appUi": [
         "android"
       ]
@@ -95,7 +108,7 @@
     "it": {
       "label": "Italiano",
       "switchLabel": "Lingua",
-      "state": "draft",
+      "state": "released",
       "appUi": [
         "ios"
       ]
@@ -103,7 +116,7 @@
     "nl": {
       "label": "Nederlands",
       "switchLabel": "Taal",
-      "state": "draft",
+      "state": "released",
       "appUi": [
         "ios"
       ]
@@ -111,7 +124,7 @@
     "pl": {
       "label": "Polski",
       "switchLabel": "Język",
-      "state": "draft",
+      "state": "released",
       "appUi": [
         "ios"
       ]
@@ -119,7 +132,7 @@
     "sv": {
       "label": "Svenska",
       "switchLabel": "Språk",
-      "state": "draft",
+      "state": "released",
       "appUi": [
         "ios"
       ]

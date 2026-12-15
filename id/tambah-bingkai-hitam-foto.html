@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Cara menambahkan bingkai atau bilah hitam pada foto – Simple Border</title>
+<meta content="Tambahkan bingkai hitam atau bilah hitam tanpa memotong foto. Lihat contoh kedua pengaturan di Simple Border." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/id/tambah-bingkai-hitam-foto.html" rel="canonical"/>
+<meta content="Cara menambahkan bingkai atau bilah hitam pada foto" property="og:title"/>
+<meta content="Tambahkan bingkai hitam atau bilah hitam tanpa memotong foto. Lihat contoh kedua pengaturan di Simple Border." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://simpleborder.app/id/tambah-bingkai-hitam-foto.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/how-to/black-bars-example.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            background: linear-gradient(90deg, rgba(126, 231, 135, .12), rgba(11, 11, 12, .75));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, .2), rgba(11, 11, 12, .7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy,
+        .subtitle {
+            color: var(--muted);
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store {
+            margin-top: 18px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(30px, 6vw, 48px);
+            line-height: 1.12;
+            letter-spacing: -.5px;
+        }
+
+        .subtitle {
+            margin: 0 0 22px;
+            font-size: 17px;
+        }
+
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 22px;
+        }
+
+        .section h3 {
+            margin: 20px 0 8px;
+            font-size: 18px;
+        }
+
+        .section p {
+            margin: 0 0 12px;
+        }
+
+        .section ol,
+        .section ul {
+            margin: 0 0 12px 20px;
+            padding: 0;
+        }
+
+        .section li {
+            margin: 8px 0;
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .guide-image {
+            display: block;
+            width: min(100%, 340px);
+            height: auto;
+            max-height: 620px;
+            margin: 18px auto;
+            object-fit: cover;
+            object-position: top;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .comparison-grid figure {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .comparison-grid img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .comparison-grid figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+        }
+
+        .comparison-grid strong {
+            display: block;
+            color: var(--fg);
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-item h3,
+        .faq-item p {
+            margin: 0 0 6px;
+        }
+
+        .bottom-cta {
+            text-align: center;
+        }
+
+        .bottom-cta .store-links {
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 40px 0 16px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .wrap {
+                padding: 20px;
+            }
+
+            .comparison-grid {
+                gap: 10px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Bagaimana cara menambahkan garis tepi hitam atau garis hitam pada foto",
+  "description": "Petunjuk langkah demi langkah untuk menambahkan batas hitam, bingkai hitam, atau bilah hitam ke foto tanpa memotong.",
+  "dateModified": "2026-11-29",
+  "image": "https://simpleborder.app/i/how-to/black-border-color-picker.jpg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone atau ponsel Android"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Buka foto",
+      "text": "Buka Simple Border dan pilih foto yang ingin Anda bingkai."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Pilih rasio aspek",
+      "text": "Pilih Asli untuk bingkai di setiap sisi, atau pilih persegi, 4:5 , atau 9:16 untuk membuat bilah hitam yang sesuai dengan format tertentu."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Pilih hitam",
+      "text": "Buka pemilih warna dan pilih hitam sebagai warna tepi."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Sesuaikan bingkai",
+      "text": "Tingkatkan ukuran bingkai untuk batas di setiap sisi. Atur ukuran bingkai ke 0 bila Anda hanya ingin bilah hitam di ruang yang tidak terpakai dibuat oleh rasio aspek yang dipilih."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Ekspor foto",
+      "text": "Simpan atau bagikan gambar yang sudah selesai. Simple Border menambahkan batas sebagai piksel tanpa memotong komposisi aslinya."
+    }
+  ],
+  "inLanguage": "id"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bagaimana cara menambahkan bingkai hitam pada foto di iPhone atau Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Buka foto di Simple Border , pilih rasio aspek, pilih hitam di pemilih warna, sesuaikan lebar tepi, dan ekspor gambar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bagaimana cara menambahkan bilah hitam tanpa memotong foto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pilih rasio aspek keluaran yang Anda perlukan, atur warna tepi menjadi hitam, dan atur ukuran bingkai menjadi 0. Simple Border hanya mengisi ruang yang tidak terpakai dengan bilah hitam alih-alih memperbesar atau memotong foto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apakah menambahkan bingkai hitam mengurangi kualitas gambar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border menambahkan piksel di sekitar foto daripada memotong komposisinya. Mempertahankan dimensi piksel tidak menjamin file lossless: format ekspor dan pengaturan kualitas masih memengaruhi gambar yang disimpan. Bandingkan dimensi terukur dan metadata dalam pengujian ekspor foto kami, lalu periksa gambar yang disimpan dalam ukuran penuh sebelum mengekspor kumpulan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bisakah saya menambahkan bingkai hitam ke video?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ya. Warna batas, rasio aspek, dan alur kerja ekspor yang sama berfungsi dengan video yang didukung."
+      }
+    }
+  ],
+  "inLanguage": "id"
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-add-black-borders-to-photos.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/schwarze-fotoraender.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/anadir-bordes-negros-fotos.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/ajouter-bordures-noires-photo.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/photo-par-kala-border.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/black-photo-border.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/black-photo-border.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/adicionar-bordas-pretas-fotos.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/sort-kant-om-foto.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/tambah-bingkai-hitam-foto.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/aggiungere-bordi-neri-foto.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/zwarte-rand-om-foto.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/dodaj-czarna-ramke-do-zdjecia.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/lagg-till-svart-ram-pa-foto.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-add-black-borders-to-photos.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/id/pembaruan-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Baru di 9.0.0</span> <span class="promo-copy">Tambahkan bingkai ganda pada foto dan video di iPhone dan iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Ke beranda" href="/id/"><img alt="Ikon aplikasi Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/id/">Simple Border</a></div>
+</div>
+<nav aria-label="Unduh Simple Border" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Unduh di App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Unduh di Google Play"/>
+</a>
+</nav>
+</header>
+<main>
+<h1 class="page-title">Cara menambahkan bingkai atau bilah hitam pada foto</h1>
+<p class="subtitle" id="quick-answer-title">Di iPhone atau Android, buka foto Anda di Simple Border dan pilih hitam di pemilih warna. Tingkatkan ukuran bingkai untuk menambahkan warna hitam di keempat sisinya. Untuk menambahkan bilah di atas dan di bawah foto lanskap, pilih kanvas persegi dan atur ukuran bingkai ke 0.</p>
+<section aria-label="Dua pengaturan batas hitam pada foto yang sama" id="border-vs-bars">
+<div class="comparison-grid">
+<figure>
+<img alt="Foto pantai di atas kanvas persegi dengan ruang hitam di keempat sisinya" height="1280" src="/i/how-to/black-frame-example.jpg" width="1280"/>
+<figcaption><strong>Bingkai hitam di keempat sisi</strong> Pilih Kotak dan tingkatkan ukuran bingkai hingga hitam juga terlihat di kiri dan kanan.</figcaption>
+</figure>
+<figure>
+<img alt="Pantai yang sama memanjang ke tepi kiri dan kanan, dengan garis hitam di atas dan bawah" height="1280" src="/i/how-to/black-bars-example.jpg" width="1280"/>
+<figcaption><strong>Bilah hitam di atas dan di bawah</strong> Pilih Kotak dan biarkan ukuran bingkai 0. Lebar penuh foto memenuhi kanvas.</figcaption>
+</figure>
+</div>
+<p id="choose-black-border">Untuk mempertahankan bentuk asli foto, pilih <strong>Original</strong> dan perbesar ukuran bingkai. Untuk bilah di samping potret, pilih kanvas yang lebih lebar dan biarkan ukurannya <strong>0</strong>. Jika kanvas dan foto memiliki bentuk yang sama, tidak ada ruang untuk palang.</p>
+<div aria-label="Unduh Simple Border" class="store-links intro-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-intro" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Unduh di App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-intro" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Unduh di Google Play"/>
+</a>
+</div>
+</section>
+<section aria-labelledby="black-border-steps" class="section">
+<h2 id="black-border-steps">Tambahkan bingkai hitam dengan Simple Border</h2>
+<ol>
+<li><strong>Buka foto.</strong> Mulai Simple Border dan pilih foto atau video yang ingin Anda bingkai.</li>
+<li><strong>Pilih rasio aspek.</strong> Gunakan Asli untuk bingkai di setiap sisi, atau pilih persegi, 4:5, atau 9:16 bila foto perlu disesuaikan dengan format tertentu.</li>
+<li><strong>Pilih hitam.</strong> Buka pemilih warna dan pilih hitam untuk batas padat.</li>
+<li><strong>Atur ukuran bingkai.</strong> Tingkatkan itu untuk bingkai hitam di setiap sisi. Setel ke <strong>0</strong> bila Anda hanya ingin bilah hitam di ruang tidak terpakai yang dibuat oleh rasio aspek yang dipilih.</li>
+<li><strong>Ekspor.</strong> Simpan gambar yang sudah jadi atau bagikan secara langsung. Aplikasi ini menambahkan batas sebagai piksel alih-alih memotong foto aslinya.</li>
+</ol>
+<p>Menggunakan Android? Ikuti <a href="/id/tambah-bingkai-foto-android.html">panduan bingkai foto Android</a>, termasuk <a href="/id/tambah-bingkai-foto-android.html#android-saved-exports">di mana menemukan foto dan video yang disimpan</a>.</p>
+<img alt="Memilih warna hitam di Simple Border sambil melihat pratinjau bilah hitam di sekitar foto lanskap" class="guide-image" height="1280" loading="lazy" src="/i/how-to/black-border-color-picker.jpg" width="591"/>
+</section>
+<section aria-labelledby="aspect-ratio" class="section">
+<h2 id="aspect-ratio">Pilih format yang tepat</h2>
+<ul>
+<li><strong>Asli:</strong> menambahkan bingkai hitam seragam tanpa mengubah bentuk foto.</li>
+<li><strong>Kotak ( 1:1 ):</strong> berguna untuk postingan sosial persegi dan dimensi carousel yang konsisten.</li>
+<li><strong>Potret ( 4:5 ):</strong> mengisi lebih banyak ruang vertikal di feed Instagram.</li>
+<li><strong>Vertikal ( 9:16 ):</strong> menyiapkan media lanskap atau persegi untuk Stories, Reel, dan penempatan layar penuh lainnya.</li>
+</ul>
+<p>Untuk bilah hitam, pilih rasio target dan atur ukuran bingkai ke <strong>0</strong>. Simple Border mengisi kanvas yang tidak terpakai dengan warna hitam alih-alih memperbesar gambar, sehingga detail penting tetap berada dalam bingkai.</p>
+</section>
+<section aria-labelledby="other-styles" class="section">
+<h2 id="other-styles">Warna yang disarankan dan batas buram</h2>
+<p>Hitam bukanlah satu-satunya pilihan. Pemilih warna dapat menyarankan warna yang sudah muncul di foto Anda, sehingga membantu batasnya terasa terhubung dengan gambar. Anda juga dapat beralih dari warna solid ke batas buram lembut jika Anda ingin ruang kosong terasa seperti perpanjangan foto.</p>
+<p>Untuk galeri atau portofolio yang konsisten, gunakan bingkai hitam pekat yang sama di seluruh rangkaian. Untuk Stories atau video, keburaman bisa terasa lebih imersif namun tetap menghindari pemotongan.</p>
+</section>
+<section aria-labelledby="black-border-faq" class="section">
+<h2 id="black-border-faq">Pertanyaan yang sering diajukan</h2>
+<div class="faq-item">
+<h3>Bagaimana cara menambahkan bingkai hitam pada foto di iPhone atau Android?</h3>
+<p>Buka foto di Simple Border, pilih rasio aspek, pilih hitam di pemilih warna, sesuaikan lebar tepi, dan ekspor gambar.</p>
+</div>
+<div class="faq-item">
+<h3>Bagaimana cara menambahkan bilah hitam tanpa memotong foto?</h3>
+<p>Pilih rasio aspek keluaran yang Anda perlukan, atur warna tepi menjadi hitam, dan atur ukuran bingkai menjadi 0. Simple Border hanya mengisi ruang yang tidak terpakai dengan bilah hitam alih-alih memperbesar atau memotong foto.</p>
+</div>
+<div class="faq-item">
+<h3>Apakah menambahkan bingkai hitam mengurangi kualitas gambar?</h3>
+<p>Simple Border menambahkan piksel di sekitar foto daripada memotong komposisinya. Mempertahankan dimensi piksel tidak menjamin file lossless: format ekspor dan pengaturan kualitas masih memengaruhi gambar yang disimpan. Bandingkan dimensi terukur dan metadata dalam <a href="/id/aplikasi-bingkai-putih.html#methodology">pengujian ekspor foto</a> kami, lalu periksa gambar yang disimpan dalam ukuran penuh sebelum mengekspor kumpulan.</p>
+</div>
+<div class="faq-item">
+<h3>Bisakah saya menambahkan bingkai hitam ke video?</h3>
+<p>Ya. Warna batas, rasio aspek, dan alur kerja ekspor yang sama berfungsi dengan video yang didukung.</p>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Panduan terkait</h2>
+<p>Untuk alur kerja iPhone secara umum, baca <a href="/id/tambah-bingkai-foto-iphone.html">cara menambahkan batas pada foto di iPhone</a>. Jika Anda menyiapkan postingan, bandingkan ukuran di <a href="/id/foto-instagram-tanpa-potong.html">panduan format Instagram</a> atau siapkan beberapa gambar dengan <a href="/id/carousel-instagram-iphone.html">panduan carousel</a>. Untuk perbandingan bingkai putih dan ekspor, lihat <a href="/id/aplikasi-bingkai-putih.html">enam aplikasi tepi putih yang dibandingkan</a>.</p>
+</section>
+<section aria-labelledby="try-simple-border" class="section bottom-cta">
+<h2 id="try-simple-border">Tambahkan bingkai hitam tanpa memotong</h2>
+<p>Unduh Simple Border, pilih hitam, dan ekspor foto berbingkai bersih dalam beberapa ketukan.</p>
+<div aria-label="Unduh Simple Border" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-bottom" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Unduh di App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-bottom" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Unduh di Google Play"/>
+</a>
+</div>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/id/">Simple Border</a> · Hak cipta dilindungi undang-undang.</div>
+<nav aria-label="Navigasi bagian bawah halaman"><a href="/id/#guides">Panduan</a> <a href="/id/pembaruan-ios.html">Pembaruan</a> <a href="mailto:support+simpleborder@sneawo.com">Bantuan</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Privasi</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Ketentuan Penggunaan</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="Bahasa"><details><summary>Bahasa · Bahasa Indonesia</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-add-black-borders-to-photos.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/schwarze-fotoraender.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/anadir-bordes-negros-fotos.html">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/ajouter-bordures-noires-photo.html">Français</a></li>
+<li><a lang="hi" hreflang="hi" href="/hi/photo-par-kala-border.html">हिन्दी</a></li>
+<li><a lang="ja" hreflang="ja" href="/ja/black-photo-border.html">日本語</a></li>
+<li><a lang="ko" hreflang="ko" href="/ko/black-photo-border.html">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/adicionar-bordas-pretas-fotos.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/sort-kant-om-foto.html">Dansk</a></li>
+<li><span lang="id" aria-current="page">Bahasa Indonesia</span></li>
+<li><a lang="it" hreflang="it" href="/it/aggiungere-bordi-neri-foto.html">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/zwarte-rand-om-foto.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/dodaj-czarna-ramke-do-zdjecia.html">Polski</a></li>
+<li><a lang="sv" hreflang="sv" href="/sv/lagg-till-svart-ram-pa-foto.html">Svenska</a></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

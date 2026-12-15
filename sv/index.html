@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Ramar för foton och videor på iPhone och Android – Simple Border</title>
+<meta content="Lägg till vita, svarta, färgade eller oskarpa ramar utan att beskära foton och videor. Simple Border finns för iPhone, iPad, Mac och Android." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/sv/" rel="canonical"/>
+<meta content="Ramar för foton och videor på iPhone och Android" property="og:title"/>
+<meta content="Lägg till vita, svarta, färgade eller oskarpa ramar utan att beskära foton och videor. Simple Border finns för iPhone, iPad, Mac och Android." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://simpleborder.app/sv/" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<!-- Smart App Banner (iOS Safari) -->
+<meta content="app-id=6451375021, affiliate-data=pt=124097192&amp;ct=website-home&amp;mt=8" name="apple-itunes-app"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 32px;
+            align-items: start;
+            padding: 40px 0 24px;
+        }
+
+        .hero h2 {
+            font-size: clamp(28px, 6vw, 56px);
+            line-height: 1.1;
+            margin: 0 0 16px;
+            letter-spacing: -.5px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            margin-top: 0;
+            font-size: 18px;
+        }
+
+        .badges {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .hero-store .store-badge img {
+            height: 54px;
+        }
+
+        .hero-store {
+            margin-top: 24px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .hero-gallery {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            display: grid;
+            gap: 12px;
+            align-content: start;
+        }
+
+        .card::before {
+            content: "";
+            display: block;
+            width: 32px;
+            height: 3px;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .shot {
+            border-radius: 0;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            background: #201d24;
+            aspect-ratio: 4 / 5;
+            display: grid;
+            place-items: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .shot.square {
+            aspect-ratio: 1 / 1;
+        }
+
+        .shot img,
+        .shot video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-gallery.single {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-demo {
+            aspect-ratio: auto;
+            height: auto;
+            max-height: 382px;
+            overflow: visible;
+        }
+
+        .hero-demo video {
+            width: 100%;
+            height: auto;
+            max-height: 382px;
+            object-fit: contain;
+        }
+
+        .examples {
+            margin: 48px 0;
+        }
+
+        .examples p {
+            margin: 4px 0 20px;
+            color: var(--muted);
+        }
+
+        .examples .hero-gallery {
+            align-items: center;
+        }
+
+        .features {
+            margin: 26px 0;
+        }
+
+        .features .card::before {
+            display: none;
+        }
+
+        .features .card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-icon {
+            flex: none;
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            color: var(--accent);
+        }
+
+        .features ul {
+            margin: 0;
+            padding-left: 16px;
+            color: var(--muted);
+        }
+
+        .black-border-section {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(240px, .85fr);
+            gap: 32px;
+            align-items: center;
+            margin: 48px 0;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: linear-gradient(135deg, #151517, #101014);
+        }
+
+        .black-border-section h2 {
+            margin: 0 0 12px;
+            font-size: clamp(24px, 4vw, 36px);
+            line-height: 1.2;
+        }
+
+        .black-border-section p {
+            margin: 0 0 14px;
+            color: var(--muted);
+        }
+
+        .black-border-guide-link {
+            display: inline-block;
+            margin-top: 4px;
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .black-border-visual {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .black-border-visual figure {
+            margin: 0;
+        }
+
+        .black-border-visual img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1;
+            object-fit: contain;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, .35);
+        }
+
+        .black-border-visual figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .faq-section {
+            margin: 48px 0;
+        }
+
+        .faq-section h2 {
+            margin: 0 0 20px;
+            font-size: 24px;
+        }
+
+        .faq-section details {
+            border-top: 1px solid var(--border);
+            padding: 16px 0;
+        }
+
+        .faq-section details:last-child {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            color: var(--fg);
+            font-weight: 700;
+        }
+
+        .faq-section details p {
+            margin: 10px 0 0;
+            color: var(--muted);
+        }
+
+        .reviews {
+            margin: 42px 0;
+        }
+
+        .reviews h3 {
+            margin: 0 0 20px;
+            font-size: 20px;
+        }
+
+        .reviews-subtitle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: -10px 0 26px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            align-items: start;
+        }
+
+        .review-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            display: grid;
+            gap: 12px;
+            align-content: start;
+        }
+
+        .review-stars {
+            color: #f7c948;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        .review-title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--fg);
+        }
+
+        .review-body {
+            margin: 0;
+            color: var(--fg);
+            font-size: 16px;
+            line-height: 1.55;
+        }
+
+        .review-body a {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .guides {
+            margin: 44px 0;
+        }
+
+        .guides h3 {
+            margin: 0 0 20px;
+            font-size: 20px;
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .guide-card {
+            display: block;
+            border: 1px solid var(--border);
+            background: #101014;
+            border-radius: 8px;
+            padding: 18px;
+            transition: border-color .15s ease, transform .15s ease;
+        }
+
+        .guide-card:hover {
+            border-color: rgba(126, 231, 135, .7);
+            transform: translateY(-2px);
+        }
+
+        .guide-card h4 {
+            margin: 0 0 8px;
+            font-size: 18px;
+        }
+
+        .guide-card p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* horizontal scroll gallery */
+        .shots-wrap {
+            position: relative;
+        }
+
+        .shots-scroll {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(240px, 360px);
+            gap: 12px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding-bottom: 6px;
+            scrollbar-width: thin;
+        }
+
+        .shots-item {
+            scroll-snap-align: start;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            background: #0f0f12;
+            aspect-ratio: 9 / 19.5;
+            display: grid;
+        }
+
+        .shots-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .shots-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 999px;
+            background: #0e0e11cc;
+            border: 1px solid var(--border);
+            color: var(--fg);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+
+        .shots-arrow:hover {
+            transform: translateY(-50%) scale(1.06);
+            transition: transform .15s ease;
+        }
+
+        .shots-arrow.left {
+            left: 0;
+            transform: translate(-60%, -50%);
+        }
+
+        .shots-arrow.right {
+            right: 0;
+            transform: translate(60%, -50%);
+        }
+
+        .shots-arrow svg {
+            width: 26px;
+            height: 26px;
+            stroke: #f5f5f7;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: #101014;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .rating-stars {
+            display: inline-flex;
+            gap: 2px;
+            color: #f7c948;
+        }
+
+        .rating-stars svg {
+            width: 13.5px;
+            height: 12px;
+            fill: currentColor;
+        }
+
+        @media (max-width: 880px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .black-border-section {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .guide-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-store,
+            .badges {
+                justify-content: center;
+            }
+
+            .features .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .shots-scroll {
+                grid-auto-columns: minmax(200px, 1fr);
+            }
+
+            .shots-arrow.left,
+            .shots-arrow.right {
+                transform: translateY(-50%);
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Simple Border - No Crop",
+  "operatingSystem": "iOS, iPadOS, macOS, Android",
+  "applicationCategory": "Photo & Video",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.6",
+    "ratingCount": "559"
+  },
+  "url": "https://apps.apple.com/app/id6451375021"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hur lägger jag till en svart ram eller svarta fält till ett foto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Välj ett foto i Simple Border , välj ett bildförhållande och ställ in kantfärgen på svart. Öka ramstorleken för en kant på varje sida, eller ställ in ramstorleken till 0 när du bara vill ha svarta fält i det oanvända utrymmet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hur lägger jag till ramar på foton på iPhone ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Installera Simple Border , välj ett foto, välj ett bildförhållande, justera kantstorleken och färgen och exportera bilden i full storlek utan att beskära."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hur använder jag Simple Border med Siri?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "På iPhone eller iPad säg: Rama in mitt senaste foto med Simple Border Appen tillämpar din senaste kantstil på ditt senaste foto och öppnar delningsarket, redo för Instagram eller en annan app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan jag lägga till ramar till videor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, Simple Border stöder videor. Du kan lägga till kanter till stående eller liggande videor och exportera dem redo för Instagram Reels eller TikTok ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan jag behålla HDR när jag lägger till ramar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. På iOS och macOS bevarar Simple Border HDR höjdpunkter i foton och videor som stöds när du lägger till ramar. För att exportera i SDR trycker du på HDR pillret i redigeraren eller aktiverar Spara alltid som SDR i Inställningar. HDR utseendet beror på skärmen och appen som används för att visa exporten."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Försämrar appen bildkvaliteten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nej, Simple Border bevarar den ursprungliga upplösningen för både foton och videor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Är Simple Border gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Appen är gratis att ladda ner med valfria premiumfunktioner tillgängliga via prenumeration eller livstidsköp."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Varför använda kanter istället för att beskära?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kantlinjer låter dig visa hela din bild eller videokomposition utan att klippa bort något, vilket gör inläggen renare och mer konsekventa på Instagram eller TikTok ."
+      }
+    }
+  ],
+  "inLanguage": "sv"
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/sv/nyheter-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Nytt i 9.0.0</span> <span class="promo-copy">Rama in foton och videor med en dubbel ram på iPhone och iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<img alt="Appikon för Simple Border" class="logo" src="/i/icon.png"/>
+<div class="brand-title">Simple Border</div>
+</div>
+</header>
+<section class="hero">
+<div>
+<h1>Ramar för foton och videor på iPhone och Android</h1>
+<p>Välj en vit, svart, färgad eller oskarp ram. Anpassa formatet och behåll hela fotot eller videon.</p>
+<div class="store-links hero-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="hero" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-home&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Hämta i App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="hero" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Hämta på Google Play"/>
+</a>
+</div>
+<div class="badges">
+<span class="pill">
+<span aria-label="4,6 av 5 stjärnor" class="rating-stars" role="img">
+<svg aria-hidden="true"><use href="/i/icons.svg#star"></use></svg>
+<svg aria-hidden="true"><use href="/i/icons.svg#star"></use></svg>
+<svg aria-hidden="true"><use href="/i/icons.svg#star"></use></svg>
+<svg aria-hidden="true"><use href="/i/icons.svg#star"></use></svg>
+<svg aria-hidden="true"><use href="/i/icons.svg#star-half-stroke"></use></svg>
+</span><span aria-hidden="true">·</span> <span>555+ App Store -betyg</span></span>
+</div>
+</div>
+<div class="grid hero-gallery single">
+<div class="shot hero-demo">
+<video aria-label="Simple Border i användning" autoplay="" loop="" muted="" playsinline="" preload="metadata" src="/i/demo.mp4">Din webbläsare stöder inte videotaggen.</video>
+</div>
+</div>
+</section>
+<section class="features" id="features">
+<div class="grid">
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#crop"></use></svg> <span>Inramning utan beskärning</span></h3>
+<p>Välj bildformat som kvadrat, 4:5, 3:4, 9:16 och mer. Kanter läggs till som pixlar, så att originalbilden förblir skarp.</p>
+</div>
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#double-border"></use></svg> <span>Dubbla kanter</span></h3>
+<p>På iPhone och iPad kopplar du två färger och ställer in bredden på varje kant för att ge foton och videor en ram i galleristil. <a href="/sv/nyheter-ios.html#double-border-example">Se ett exempel</a>.</p>
+</div>
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#star"></use></svg> <span>HDR höjdpunkter bevarade</span></h3>
+<p>Behåll full upplösning och bevara ljusa HDR höjdpunkter när du lägger till ramar på foton och videor som stöds på iOS och macOS. Välj SDR när du vill.</p>
+</div>
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#bolt"></use></svg> <span>Snabbt arbetsflöde</span></h3>
+<p>Be Siri att rama in och dela ditt senaste foto, eller använd genvägar, automatiseringar och åtgärdsknappen med din senaste kantstil.</p>
+</div>
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#palette"></use></svg> <span>Anpassade färger</span></h3>
+<p>Matcha ramar till din bild eller ditt varumärke med en inbyggd färgväljare.</p>
+</div>
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#wind"></use></svg> <span>Mjuk suddig kant</span></h3>
+<p>Fyll kanten runt ditt foto eller video med en mjuk oskärpa av bilden istället för en enfärgad färg – en filmisk look utan beskärning och full kvalitet.</p>
+</div>
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#sliders"></use></svg> <span>Finjustera exporten</span></h3>
+<p>Välj din exportkvalitet, välj ett ljust eller mörkt apptema och justera vattenstämpelns opacitet – anpassa varje export efter smak.</p>
+</div>
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#layer-group"></use></svg> <span>Batchexport (Premium)</span></h3>
+<p>Dela upp till 10 bilder eller videor på en gång med Premium, inklusive en engångs-livstidslicens.</p>
+</div>
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#shield-halved"></use></svg> <span>Sekretessvänlig</span></h3>
+<p>Inget konto behövs. Dina redigeringar finns kvar på enheten.</p>
+</div>
+</div>
+</section>
+<section class="examples" id="examples">
+<h3>Exempel på export</h3>
+<div class="grid hero-gallery">
+<div class="shot">
+<img alt="Simple Border inramad på 4 gånger 5" loading="lazy" src="/i/examples/1.jpeg"/>
+</div>
+<div class="shot square">
+<img alt="Simple Border inramad med 1 och 1" loading="lazy" src="/i/examples/2.jpeg"/>
+</div>
+</div>
+</section>
+<section aria-labelledby="black-border-title" class="black-border-section">
+<div>
+<h2 id="black-border-title">Lägg till en svart ram eller svarta fält till valfritt foto</h2>
+<p>Simple Border lägger till svart utrymme runt ditt foto istället för att täcka eller beskära det. Välj kvadrat, 4:5, 9:16 eller ett annat bildförhållande och ställ in kantfärgen på svart. Öka ramstorleken för en kant på varje sida, eller ställ in ramstorleken till <strong>0</strong> när du bara vill ha svarta fält ovanför och under ett landskapsfoto eller på sidorna av ett porträttfoto.</p>
+<p>Kanter läggs till som pixlar, så att hela kompositionen och originalupplösningen förblir intakta. Föredrar ett annat utseende? Använd en av de föreslagna färgerna från ditt foto eller ersätt den heldragna kanten med en mjuk oskärpa.</p><a class="black-border-guide-link" href="/sv/lagg-till-svart-ram-pa-foto.html">Se hur du lägger till en svart ram steg för steg →</a></div>
+<div class="black-border-visual">
+<figure>
+<img alt="Kustlandskap med svart utrymme på alla fyra sidor av en fyrkantig duk" height="1280" loading="lazy" src="/i/how-to/black-frame-example.jpg" width="1280"/>
+<figcaption>Svart ram</figcaption>
+</figure>
+<figure>
+<img alt="Landskapsfoto inpassat i en fyrkant med svarta fält över och under" height="1280" loading="lazy" src="/i/how-to/black-bars-example.jpg" width="1280"/>
+<figcaption>Svarta staplar · ramstorlek 0</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="guides-title" class="guides" id="guides">
+<h3 id="guides-title">Guider</h3>
+<div class="guide-grid">
+<a class="guide-card" href="/sv/instagram-bilder-utan-beskarning.html">
+<h4>Hur man formaterar bilder för Instagram utan att beskära</h4>
+<p>Jämför kvadratiska, 4:5, 3:4 och 9:16 format och exportera sedan ett rent inlägg med kanter eller mjuk oskärpa.</p>
+</a>
+<a class="guide-card" href="/sv/lagg-till-ram-pa-foto-iphone.html">
+<h4>Hur man lägger till ramar till foton på iPhone</h4>
+<p>Ett snabbt arbetsflöde utan beskärning för att lägga till rena vita, svarta eller anpassade kanter samtidigt som du behåller full bildupplösning.</p>
+</a>
+<a class="guide-card" href="/sv/lagg-till-ram-pa-foto-android.html">
+<h4>Hur man lägger till ramar till foton på Android</h4>
+<p>Följ Android-redigeraren med skärmdumpar, välj en ram och färg, spara eller dela sedan och hitta dina exporterade filer.</p>
+</a>
+<a class="guide-card" href="/sv/instagram-karusell-iphone.html">
+<h4>Hur man förbereder Instagram karusellbilder på iPhone</h4>
+<p>Få blandade fotostorlekar att passa en kvadratisk eller 4:5 karuselllayout utan att beskära viktiga delar av varje bild.</p>
+</a>
+<a class="guide-card" href="/sv/lagg-till-svart-ram-pa-foto.html">
+<h4>Hur man lägger till en svart ram eller svarta fält till ett foto</h4>
+<p>Skapa en ren svart ram utan att beskära, behåll den ursprungliga upplösningen och exportera för alla sociala format.</p>
+</a>
+<a class="guide-card" href="/sv/fotoramar-utan-att-forlora-hdr-exif.html">
+<h4>Lägg till ramar samtidigt som du behåller HDR och kamerametadata</h4>
+<p>Använd HDR exportkontrollerna på iPhone eller Mac, kontrollera EXIF detaljer och jämför en riktig fotoexport.</p>
+</a>
+<a class="guide-card" href="/sv/basta-appar-for-vita-fotoramar.html">
+<h4>Jämför sex appar för vita ramar</h4>
+<p>Se uppmätta fotoexportdimensioner och metadataresultat och välj sedan ett arbetsflöde för dina foton och videor.</p>
+</a>
+</div>
+</section>
+<section aria-label="Recensioner i App Store" class="reviews">
+<h3>5★ från kreatörer som du</h3>
+<p class="reviews-subtitle">
+<span aria-label="4,6 av 5 stjärnor" class="rating-stars" role="img">
+<svg aria-hidden="true"><use href="/i/icons.svg#star"></use></svg>
+<svg aria-hidden="true"><use href="/i/icons.svg#star"></use></svg>
+<svg aria-hidden="true"><use href="/i/icons.svg#star"></use></svg>
+<svg aria-hidden="true"><use href="/i/icons.svg#star"></use></svg>
+<svg aria-hidden="true"><use href="/i/icons.svg#star-half-stroke"></use></svg>
+</span><span aria-hidden="true">·</span> <span>555+ betyg</span></p>
+<div class="reviews-grid">
+<article class="review-card">
+<span aria-label="Betyg 5 av 5" class="review-stars">★★★★★</span>
+<h4 class="review-title">Fantastisk app!</h4>
+<p class="review-body">"Precis vad jag letade efter. För 4x6-utskrifter behövde jag en app som korrekt visar mina iPhone fotografier i en 4x6-mall. Den här appen till räddningen! Rimligt prissatt också..." <a href="https://apps.apple.com/app/apple-store/id6451375021?see-all=reviews&amp;pt=124097192&amp;ct=website-home&amp;mt=8" rel="noopener" target="_blank">Läs hela recensionen →</a></p>
+</article>
+<article class="review-card">
+<span aria-label="Betyg 5 av 5" class="review-stars">★★★★★</span>
+<h4 class="review-title">Precis vad jag ville</h4>
+<p class="review-body">"Ett program som jag snabbt och enkelt skulle kunna använda för att lägga till en enkel svart eller vit ram till mina bilder med en viss upplösning. Till skillnad från de flesta andra appar verkar bilderna inte tappa upplösning och kanterna läggs till som ytterligare pixlar. Särskilt viktigt för fotografer och högupplösta marknadsföringstillgångar."</p>
+</article>
+<article class="review-card">
+<span aria-label="Betyg 5 av 5" class="review-stars">★★★★★</span>
+<h4 class="review-title">Perfekt Border App för fotografer</h4>
+<p class="review-body">"Om du vill ha enkla rena ramar på dina foton eller video utan beskärning, allt i ett effektivt arbetsflöde, så är det här. Jag betalade för livstidslicensen - helt värt det."</p>
+</article>
+</div>
+<p>App Store-recensionerna har översatts från engelska.</p></section>
+<section class="features">
+<h3>Hur det ser ut</h3>
+<div class="shots-wrap">
+<button aria-label="Rulla åt vänster" class="shots-arrow left" data-dir="-1" type="button">
+<svg aria-hidden="true" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 6L9 12L15 18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<div class="shots-scroll" id="shotsScroll">
+<div class="shots-item"><img alt="Appens skärmdump 1" loading="lazy" src="/i/screenshots/1.jpeg"/></div>
+<div class="shots-item"><img alt="App skärmdump 2" loading="lazy" src="/i/screenshots/2.jpeg"/></div>
+<div class="shots-item"><img alt="App skärmdump 3" loading="lazy" src="/i/screenshots/3.jpeg"/></div>
+<div class="shots-item"><img alt="App skärmdump 4" loading="lazy" src="/i/screenshots/4.jpeg"/></div>
+<div class="shots-item"><img alt="Appens skärmdump 5" loading="lazy" src="/i/screenshots/5.jpeg"/></div>
+<div class="shots-item"><img alt="Appens skärmdump 6" loading="lazy" src="/i/screenshots/6.jpeg"/></div>
+<div class="shots-item"><img alt="Appens skärmdump 7" loading="lazy" src="/i/screenshots/7.jpeg"/></div>
+<div class="shots-item"><img alt="Appens skärmdump 8" loading="lazy" src="/i/screenshots/8.jpeg"/></div>
+</div>
+<button aria-label="Rulla åt höger" class="shots-arrow right" data-dir="1" type="button">
+<svg aria-hidden="true" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 6L15 12L9 18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</section>
+<section aria-labelledby="faq-title" class="faq-section">
+<h2 id="faq-title">Vanliga frågor</h2>
+<details>
+<summary>Hur lägger jag till en svart ram eller svarta fält till ett foto?</summary>
+<p>Välj ett foto i Simple Border, välj ett bildförhållande och ställ in kantfärgen på svart. Öka ramstorleken för en kant på varje sida, eller ställ in ramstorleken till 0 när du bara vill ha svarta fält i det oanvända utrymmet.</p>
+</details>
+<details>
+<summary>Hur lägger jag till ramar på foton på iPhone ?</summary>
+<p>Installera Simple Border, välj ett foto, välj ett bildförhållande, justera kantstorleken och färgen och exportera bilden i full storlek utan att beskära.</p>
+</details>
+<details>
+<summary>Hur använder jag Simple Border med Siri?</summary>
+<p>På iPhone eller iPad säg:<q>Rama in mitt senaste foto med Simple Border</q> Appen tillämpar din senaste kantstil på ditt senaste foto och öppnar delningsarket, redo för Instagram eller en annan app.</p>
+</details>
+<details>
+<summary>Kan jag lägga till ramar till videor?</summary>
+<p>Ja, Simple Border stöder videor. Du kan lägga till kanter till stående eller liggande videor och exportera dem redo för Instagram Reels eller TikTok.</p>
+</details>
+<details>
+<summary>Kan jag behålla HDR när jag lägger till ramar?</summary>
+<p>Ja. På iOS och macOS bevarar Simple Border HDR höjdpunkter i foton och videor som stöds när du lägger till ramar. För att exportera i SDR trycker du på HDR pillret i redigeraren eller aktiverar <q>Spara alltid som SDR</q> i Inställningar. HDR utseendet beror på skärmen och appen som används för att visa exporten.</p>
+</details>
+<details>
+<summary>Försämrar appen bildkvaliteten?</summary>
+<p>Nej, Simple Border bevarar den ursprungliga upplösningen för både foton och videor.</p>
+</details>
+<details>
+<summary>Är Simple Border gratis?</summary>
+<p>Appen är gratis att ladda ner med valfria premiumfunktioner tillgängliga via prenumeration eller livstidsköp.</p>
+</details>
+<details>
+<summary>Varför använda kanter istället för att beskära?</summary>
+<p>Kantlinjer låter dig visa hela din bild eller videokomposition utan att klippa bort något, vilket gör inläggen renare och mer konsekventa på Instagram eller TikTok.</p>
+</details>
+</section>
+<footer>
+<div>© <span id="year"></span> Simple Border · Alla rättigheter reserverade.</div>
+<nav aria-label="Navigering i sidfoten"><a href="/sv/#guides">Guider</a> <a href="/sv/nyheter-ios.html">Nyheter</a> <a href="mailto:support+simpleborder@sneawo.com">Support</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Integritet</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Användarvillkor</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="Språk"><details><summary>Språk · Svenska</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/">Français</a></li>
+<li><a lang="hi" hreflang="hi" href="/hi/">हिन्दी</a></li>
+<li><a lang="ja" hreflang="ja" href="/ja/">日本語</a></li>
+<li><a lang="ko" hreflang="ko" href="/ko/">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/">Polski</a></li>
+<li><span lang="sv" aria-current="page">Svenska</span></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        // screenshots horizontal scroll controls
+        (function () {
+            const scroller = document.getElementById('shotsScroll');
+            if (!scroller) return;
+            const buttons = document.querySelectorAll('.shots-arrow');
+            const getStep = () => Math.max(240, Math.min(480, scroller.clientWidth * 0.8));
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const dir = parseInt(btn.getAttribute('data-dir') || '1', 10);
+                    scroller.scrollBy({ left: dir * getStep(), behavior: 'smooth' });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

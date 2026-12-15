@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Android에서 사진에 테두리를 추가하는 방법 – Simple Border</title>
+<meta content="자르지 않고도 Android 사진에 단일 또는 이중 테두리를 추가할 수 있습니다. 실제 스크린샷을 따라하고, 각 테두리의 너비와 색상을 설정하고, 사진을 저장하거나 공유하세요." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/ko/android-photo-border.html" rel="canonical"/>
+<meta content="Android에서 사진에 테두리를 추가하는 방법" property="og:title"/>
+<meta content="별도의 너비와 색상이 있는 이중 테두리를 포함하여 Android 편집기를 단계별로 따르세요. 실제 스크린샷이 포함되어 있으며 저장된 내보내기를 찾는 데 도움이 됩니다." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-11-16" property="article:published_time"/>
+<meta content="2026-12-07" property="article:modified_time"/>
+<meta content="https://simpleborder.app/ko/android-photo-border.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .intro .quick-answer {
+            padding: 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(126, 231, 135, .07);
+            color: var(--fg);
+        }
+
+        .intro a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .faq {
+            margin-top: 24px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+
+        .platform-switch {
+            display: inline-flex;
+            gap: 4px;
+            margin: 16px 0 4px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #111;
+        }
+        .platform-switch a {
+            padding: 9px 14px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .platform-switch a[aria-current="page"] {
+            background: var(--accent);
+            color: #041a08;
+        }
+        .platform-switch a:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+        }
+
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        [id] { scroll-margin-top: 24px; }
+        .intro { max-width: 74ch; }
+        .updated { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+        .guide-nav { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 24px 0 32px; }
+        .guide-nav a { text-decoration: underline; text-underline-offset: 4px; }
+        .walkthrough { margin: 40px 0; }
+        .step-row { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: center; padding: 36px 0; border-top: 1px solid var(--border); }
+        .step-copy { max-width: 52ch; }
+        .step-copy h2 { font-size: 24px; line-height: 1.3; margin: 0 0 18px; }
+        .step-copy h3 { font-size: 19px; margin: 30px 0 8px; }
+        .step-copy p { margin: 0 0 16px; }
+        .step-copy a, .save-section a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .step-copy ol { padding-left: 22px; margin: 20px 0; }
+        .step-copy li { margin: 12px 0; }
+        .step-copy dl { margin: 24px 0; }
+        .step-copy dt { font-weight: 700; margin-top: 14px; }
+        .step-copy dd { color: var(--muted); margin: 2px 0 0; }
+        .screen-figure { margin: 0; width: 100%; }
+        .screen-link { display: block; width: min(100%, 360px); margin: 0 auto; padding: 5px; border: 1px solid #58585e; border-radius: 30px; background: #252528; }
+        .screen-link img { display: block; width: 100%; height: auto; border-radius: 24px; }
+        .screen-figure figcaption { max-width: 360px; margin: 14px auto 0; color: var(--muted); font-size: 14px; text-align: center; }
+        .screen-figure figcaption a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .save-section { max-width: 72ch; padding: 28px 0; border-top: 1px solid var(--border); }
+        .save-section h2 { font-size: 24px; margin: 0 0 12px; }
+        .faq-item + .faq-item { margin-top: 28px; }
+        .faq-item p { max-width: 78ch; }
+        .faq-item .release-link { margin-top: 10px; }
+        .section { padding: 24px; }
+        @media (max-width: 760px) {
+            .step-row { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
+            .step-copy { max-width: none; }
+            .screen-figure { max-width: 380px; margin: 0 auto; }
+        }
+        @media (max-width: 400px) {
+            .wrap { padding: 18px; }
+            .section { padding: 18px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .store-badge { transition: none; } }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Android에서 자르지 않고 사진에 테두리를 추가하는 방법",
+    "description": "사진을 선택하고 테두리 모양, 너비, 색상을 설정한 다음 Android에서 Simple Border 사용하여 저장하거나 공유하세요.",
+    "url": "https://simpleborder.app/ko/android-photo-border.html",
+    "datePublished": "2026-11-16",
+    "dateModified": "2026-12-07",
+    "image": "https://simpleborder.app/i/how-to/android-border-editor.webp",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "Simple Border 포함된 Android 휴대전화"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "사진을 선택하세요",
+        "text": "Google Play 에서 Simple Border 설치하고 엽니다. 미디어 선택을 탭한 다음 Android 시스템 선택기에서 사진을 선택합니다.",
+        "url": "https://simpleborder.app/ko/android-photo-border.html#choose-photo"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "프레임 모양을 선택하세요",
+        "text": "정사각형의 경우 1:1, 세로 캔버스의 경우 4:5, 사진의 가로 세로 비율을 유지하려면 원본을 선택합니다. 모든 면에서 동일한 테두리 두께를 원하는 경우에도 선택합니다.",
+        "url": "https://simpleborder.app/ko/android-photo-border.html#choose-format"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "테두리 너비 조정",
+        "text": "중첩된 사각형 버튼이 표시되면 먼저 외부 테두리를 선택하세요. 더 큰 사각형을 선택하면 강조 표시됩니다. 형식 타일 아래의 슬라이더를 이동하여 외부 테두리를 더 좁거나 넓게 만듭니다. 조정하면서 미리보기를 시청하세요.",
+        "url": "https://simpleborder.app/ko/android-photo-border.html#border-width"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "테두리 색상을 선택하세요",
+        "text": "슬라이더 옆에 있는 둥근 색상 컨트롤을 탭하세요. 흰색, 검정색, 추천 색상 또는 사용자 정의 색상을 선택한 다음 패널을 닫습니다.",
+        "url": "https://simpleborder.app/ko/android-photo-border.html#border-color"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "사진 저장 또는 공유",
+        "text": "오른쪽 아래의 아래쪽 화살표인 저장을 누르고 저장 완료 메시지가 표시될 때까지 기다리세요. 게시하기 전에 갤러리에서 저장한 사진을 확인하세요. 다른 앱에 복사본을 보내려면 저장 옆에 점으로 연결된 아이콘인 공유를 누르세요. 갤러리에도 복사본을 남기려면 저장을 누르세요.",
+        "url": "https://simpleborder.app/ko/android-photo-border.html#save-photo"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Android에서 두 번째 테두리가 보이지 않는 이유는 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "안쪽 테두리는 너비가 0이면 보이지 않습니다. 네모가 겹친 버튼으로 안쪽 테두리를 선택하고 너비를 늘린 뒤 바깥쪽 테두리와 다른 색을 고르세요. 버튼이 없으면 톱니바퀴 아이콘으로 설정을 열고 두 번째 테두리를 켜세요. Android용 Simple Border 3.0.0 이상에서 사용할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "테두리를 하나만 남기려면 어떻게 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "안쪽 테두리를 선택하고 너비를 0으로 설정하세요. 설정에서 두 번째 테두리를 끌 수도 있습니다. 바깥쪽 테두리의 너비와 색은 그대로 조정할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Android에 저장된 사진과 동영상은 어디에 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Simple Border 2.1.0에서는 Android 11 이상에서 새로운 사진과 동영상이 Pictures/Simple Border 에 함께 저장됩니다. Android 10에서는 DCIM/Simple Border 살펴보세요. 갤러리나 파일 관리자에서 폴더를 찾으세요. 이전 내보내기는 이전 위치에 유지됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "저장과 공유의 차이는 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "저장은 기기 갤러리에 복사본을 남깁니다. 공유는 다른 앱에 보낼 임시 복사본을 준비합니다. 공유 메뉴를 여는 것만으로는 갤러리에 저장되지 않습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "저장 또는 공유 버튼이 왜 보이지 않나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "톱니바퀴 아이콘으로 설정을 열고 저장 버튼 표시와 공유 버튼 표시를 확인하세요. 두 버튼 중 하나를 숨길 수 있으며 다른 하나는 계속 표시됩니다."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Simple Border",
+        "item": "https://simpleborder.app/ko/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Android 사진 테두리 가이드",
+        "item": "https://simpleborder.app/ko/android-photo-border.html"
+      }
+    ]
+  }
+]
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-add-borders-to-photos-on-android.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/foto-rahmen-android.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/anadir-bordes-fotos-android.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/ajouter-bordure-photo-android.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/android-par-photo-border.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/android-photo-frame.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/android-photo-border.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/adicionar-bordas-fotos-android.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/tilfoej-kant-til-foto-android.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/tambah-bingkai-foto-android.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/aggiungere-bordi-foto-android.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/fotorand-toevoegen-android.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/dodaj-ramke-do-zdjecia-android.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/lagg-till-ram-pa-foto-android.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-add-borders-to-photos-on-android.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="홈으로" href="/ko/"><img alt="Simple Border 앱 아이콘" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/ko/">Simple Border</a></div>
+</div>
+<nav aria-label="Android용 Simple Border 다운로드" class="store-links header-store">
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Google Play에서 다운로드" width="135" height="40"/>
+</a>
+</nav>
+</header>
+<main>
+<nav aria-label="플랫폼별 사진 가이드" class="platform-switch"><a href="/ko/iphone-photo-border.html">iPhone 및 iPad</a> <a aria-current="page" href="/ko/android-photo-border.html">Android</a></nav>
+<h1 class="page-title">Android에서 사진에 테두리를 추가하는 방법</h1>
+<p class="subtitle">흰색 프레임, 검은색 테두리 또는 사진의 색상입니다. 전체 구성을 유지하세요.</p>
+<p class="updated"><time datetime="2026-12-07">2026년 12월 7일</time> 업데이트됨</p>
+<section aria-label="간단한 안내" class="intro">
+<p class="quick-answer">Simple Border 에서 사진을 열고 프레임 모양을 선택한 다음 테두리 너비와 색상을 조정합니다. <strong>저장</strong> 눌러 Android 기기에 사본을 보관하거나 <strong>공유</strong> 다른 앱으로 보내세요. 테두리는 사진을 자르지 않고도 사진 주위에 공간을 추가합니다.</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-intro" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Google Play에서 다운로드" width="135" height="40"/>
+</a></div>
+</section>
+<nav aria-label="이 페이지의 내용" class="guide-nav"><a href="#choose-photo">사진과 형식 선택</a> <a href="#border-width">너비와 색상 설정</a> <a href="#double-borders">이중 테두리 추가</a> <a href="#save-photo">저장 또는 공유</a> <a href="#android-saved-exports">저장된 파일 찾기</a></nav>
+<div class="walkthrough">
+<section aria-labelledby="choose-photo" class="step-row">
+<div class="step-copy">
+<h2 id="choose-photo">1. 사진을 선택하세요</h2><p><small>실제 앱 화면입니다. 화면 속 버튼 이름은 영어로 표시될 수 있습니다.</small></p>
+<p><a data-umami-event="google-play-download" data-umami-event-location="android-guide-steps" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">Google Play 에서 Simple Border</a> 설치하고 엽니다. <strong>미디어 선택</strong> 탭한 다음 Android 시스템 선택기에서 사진을 선택합니다.</p>
+<h3 id="choose-format">2. 프레임 모양을 선택하세요</h3>
+<p>미리보기 아래의 형식 타일을 사용하세요. 사진은 새 캔버스 안에 맞습니다. 여분의 공간이 경계가 됩니다.</p>
+<dl>
+<dt>1:1 또는 4:5</dt><dd>각각 정사각형 또는 세로 캔버스입니다. 스크린샷에는 4:5가 표시됩니다.</dd>
+<dt>원본</dt><dd>프레임을 추가할 때 사진의 종횡비를 유지하세요.</dd>
+<dt>균일한 여백</dt><dd>모든 면에서 동일한 테두리 두께를 사용합니다. 최종 종횡비는 변경될 수 있습니다.</dd>
+</dl>
+<p>형식 행을 스크롤하여 더 많은 선택 사항을 볼 수 있습니다. 계속 진행하기 전에 미리보기를 사용하여 전체 구성을 확인하세요.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="더 큰 스크린샷 열기: 해안 사진, 흰색 테두리, 4:5 선택, 너비 슬라이더가 8로 설정된 Simple Border Android 편집기" class="screen-link" href="/i/how-to/android-border-editor.webp" rel="noopener" target="_blank">
+<img alt="해안 사진, 흰색 테두리, 4:5 선택, 너비 슬라이더가 8로 설정된 Simple Border Android 편집기" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-border-editor.webp" width="720"/>
+</a>
+<figcaption>4:5가 선택되고 흰색 테두리가 있는 Android 편집기입니다. <a href="/i/how-to/android-border-editor.webp" rel="noopener" target="_blank">더 큰 스크린샷 보기</a></figcaption>
+</figure>
+</section>
+<section aria-labelledby="border-width" class="step-row">
+<div class="step-copy">
+<h2 id="border-width">3. 테두리 너비 조정</h2>
+<p>중첩된 사각형 버튼이 표시되면 먼저 <strong>바깥쪽 테두리</strong> 선택하세요. 더 큰 사각형을 선택하면 강조 표시됩니다. 형식 타일 아래의 슬라이더를 이동하여 외부 테두리를 더 좁거나 넓게 만듭니다. 조정하면서 미리보기를 시청하세요.</p>
+<p>1:1 또는 4:5와 같은 고정된 모양은 사진의 모양이 다를 때 양면에 더 많은 공간을 남겨둘 수 있습니다. 네 면 모두의 두께가 동일하더라도 최종 비율보다 더 중요한 경우 <strong>균일한 여백</strong> 선택합니다.</p>
+<h3 id="border-color">4. 테두리 색상을 선택하세요</h3>
+<p>슬라이더 옆에 있는 둥근 색상 컨트롤을 탭하세요. 흰색, 검정색, 제안 색상을 선택하거나 색상 선택기를 사용하여 사용자 정의 색상을 지정하세요.</p>
+<p>결과에 만족하면 패널을 닫습니다. 두 가지 색상을 사용하려면 <a href="#double-borders">아래 이중 테두리 예를</a> 따르세요. 어두운 프레임이나 막대의 경우 <a href="/ko/black-photo-border.html">검은색 테두리 가이드를</a> 참조하세요.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="더 큰 스크린샷 열기: 고양이 사진, 따뜻한 회색 프레임, 저장된 색상 및 추천 견본이 포함된 Android 테두리 색상 패널" class="screen-link" href="/i/how-to/android-border-color-picker.webp" rel="noopener" target="_blank">
+<img alt="고양이 사진, 따뜻한 회색 프레임, 저장된 색상 및 추천 견본이 포함된 Android 테두리 색상 패널" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-border-color-picker.webp" width="720"/>
+</a>
+<figcaption>제안된 색상을 선택하거나 Android 색상 패널에서 나만의 색상을 만들어보세요. <a href="/i/how-to/android-border-color-picker.webp" rel="noopener" target="_blank">더 큰 스크린샷 보기</a></figcaption>
+</figure>
+</section>
+<section aria-labelledby="save-photo" class="save-section">
+<h2 id="save-photo">5. 사진 저장 또는 공유</h2>
+<p>오른쪽 아래의 아래쪽 화살표인 <strong>저장</strong>을 누르고 <strong>저장 완료</strong> 메시지가 표시될 때까지 기다리세요. 게시하기 전에 갤러리에서 저장한 사진을 확인하세요.</p>
+<p>다른 앱에 복사본을 보내려면 <strong>저장</strong> 옆에 점으로 연결된 아이콘인 <strong>공유</strong>를 누르세요. 갤러리에도 복사본을 남기려면 <strong>저장</strong>을 누르세요. <a href="#android-saved-exports">아래에서 내보내기 폴더를 찾으세요</a>.</p>
+<p>전체 구성을 유지한다고 해서 파일이 무손실이라는 의미는 아닙니다. Android 사진 내보내기는 JPEG입니다. 세밀한 세부 사항이 중요한 경우 저장된 이미지를 전체 크기로 검사하십시오.</p>
+</section>
+</div>
+<section aria-labelledby="double-border-title" class="step-row" id="double-borders">
+<div class="step-copy">
+<h2 id="double-border-title">두 가지 색상으로 이중 테두리 추가</h2>
+<p>Android의 Simple Border 3.0.0 이상에서는 내부 및 외부 테두리에 별도의 너비와 색상 설정이 있습니다. 얇고 어두운 내부 선은 옅은 사진을 더 넓은 흰색 프레임과 분리할 수 있습니다.</p>
+<p>색상 컨트롤 옆에 있는 중첩된 사각형 버튼은 <strong>안쪽 테두리</strong> 와 <strong>바깥쪽 테두리</strong> 사이를 전환합니다. 강조 표시된 사각형은 슬라이더와 색상 컨트롤이 어떤 것을 변경할지 보여줍니다.</p>
+<p>여기에 표시된 목탄색과 흰색 프레임을 만들려면:</p>
+<ol>
+<li>형식 행에서 <strong>균일한 여백</strong> 선택합니다.</li>
+<li>중첩된 사각형 버튼을 탭하여 <strong>안쪽 테두리</strong> 선택합니다. 너비를 <strong>2</strong> 로 설정하고 둥근 색상 컨트롤을 사용하여 어두운 회색을 선택합니다.</li>
+<li><strong>바깥쪽 테두리</strong> 선택하려면 버튼을 다시 탭하세요. 너비를 <strong>9</strong> 로 설정하고 흰색을 선택합니다.</li>
+<li>미리보기를 확인한 다음 <strong>저장</strong> 탭하면 테두리가 있는 사진이 유지됩니다.</li>
+</ol>
+<p>테두리를 독립적으로 조정하거나 스타일 패널에서 <strong>흐림 효과</strong> 선택할 수 있습니다. 비디오에도 동일한 두 개의 테두리 컨트롤을 사용할 수 있습니다. <a href="/ko/android-updates.html#release-3-0-0">Android 3.0.0 출시 노트를</a> 참조하세요.</p>
+<p>프레임이 하나만 보이나요? <a href="#missing-inner-border">내부 너비와 두 번째 테두리 설정을 확인하십시오</a>.</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="더 큰 스크린샷 열기: 잠자는 흰 고양이, 얇은 목탄색 내부 테두리 및 넓은 흰색 외부 테두리가 있는 Android 편집기" class="screen-link" href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">
+<img alt="잠자는 흰 고양이, 얇은 목탄색 내부 테두리 및 넓은 흰색 외부 테두리가 있는 Android 편집기. 균일한 여백이 선택되어 있고 바깥쪽 테두리의 너비는 9입니다." decoding="async" height="1600" loading="lazy" src="/i/how-to/android-double-border-editor.webp" width="720"/>
+</a>
+<figcaption>Android 3.0.0: <strong>균일한 여백</strong> · 안쪽은 짙은 회색에 너비 2, 바깥쪽은 흰색에 너비 9입니다. 바깥쪽 테두리가 선택되어 있습니다. <a href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">더 큰 스크린샷 보기</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="export-help" class="section faq">
+<h2 id="export-help">테두리 설정 및 저장된 내보내기</h2>
+<div class="faq-item">
+<h3 id="missing-inner-border">Android에서 두 번째 테두리가 보이지 않는 이유는 무엇인가요?</h3>
+<p>안쪽 테두리는 너비가 0이면 보이지 않습니다. 네모가 겹친 버튼으로 <strong>안쪽 테두리</strong>를 선택하고 너비를 늘린 뒤 바깥쪽 테두리와 다른 색을 고르세요. 버튼이 없으면 톱니바퀴 아이콘으로 <strong>설정</strong>을 열고 <strong>두 번째 테두리</strong>를 켜세요. Android용 Simple Border 3.0.0 이상에서 사용할 수 있습니다.</p>
+</div>
+<div class="faq-item">
+<h3 id="single-border">테두리를 하나만 남기려면 어떻게 하나요?</h3>
+<p><strong>안쪽 테두리</strong>를 선택하고 너비를 0으로 설정하세요. <strong>설정</strong>에서 <strong>두 번째 테두리</strong>를 끌 수도 있습니다. 바깥쪽 테두리의 너비와 색은 그대로 조정할 수 있습니다.</p>
+</div>
+<div class="faq-item">
+<h3 id="android-saved-exports">Android에 저장된 사진과 동영상은 어디에 있나요?</h3>
+<p>Simple Border 2.1.0에서는 Android 11 이상에서 새로운 사진과 동영상이 Pictures/Simple Border 에 함께 저장됩니다. Android 10에서는 DCIM/Simple Border 살펴보세요. 갤러리나 파일 관리자에서 폴더를 찾으세요. 이전 내보내기는 이전 위치에 유지됩니다.</p>
+<p class="release-link"><a href="/ko/android-updates.html#release-2-1-0">Android 2.1.0에서 변경된 사항</a></p>
+</div>
+<div class="faq-item">
+<h3 id="save-or-share"><strong>저장</strong>과 <strong>공유</strong>의 차이는 무엇인가요?</h3>
+<p><strong>저장</strong>은 기기 갤러리에 복사본을 남깁니다. <strong>공유</strong>는 다른 앱에 보낼 임시 복사본을 준비합니다. 공유 메뉴를 여는 것만으로는 갤러리에 저장되지 않습니다.</p>
+</div>
+<div class="faq-item">
+<h3 id="missing-save"><strong>저장</strong> 또는 <strong>공유</strong> 버튼이 왜 보이지 않나요?</h3>
+<p>톱니바퀴 아이콘으로 <strong>설정</strong>을 열고 <strong>저장 버튼 표시</strong>와 <strong>공유 버튼 표시</strong>를 확인하세요. 두 버튼 중 하나를 숨길 수 있으며 다른 하나는 계속 표시됩니다.</p>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">다음 사진의 스타일을 선택하세요</h2>
+<p>집중적인 다크 프레임 작업 흐름을 위해서는 <a href="/ko/black-photo-border.html">검은색 테두리나 검은색 막대를 추가하는 방법을</a> 읽어보세요. 게시물의 캔버스를 선택하려면 <a href="/ko/instagram-photo-no-crop.html">Instagram 형식 가이드를</a> 참조하세요.</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-bottom" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Google Play에서 다운로드" width="135" height="40"/>
+</a></div>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/ko/">Simple Border</a> · 모든 권리 보유.</div>
+<nav aria-label="하단 메뉴"><a href="/ko/#guides">가이드</a> <a href="/ko/android-updates.html">업데이트 내역</a> <a href="mailto:support+simpleborder@sneawo.com">지원</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">개인정보 처리방침</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">이용약관</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="언어"><details><summary>언어 · 한국어</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-add-borders-to-photos-on-android.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/foto-rahmen-android.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/anadir-bordes-fotos-android.html">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/ajouter-bordure-photo-android.html">Français</a></li>
+<li><a lang="hi" hreflang="hi" href="/hi/android-par-photo-border.html">हिन्दी</a></li>
+<li><a lang="ja" hreflang="ja" href="/ja/android-photo-frame.html">日本語</a></li>
+<li><span lang="ko" aria-current="page">한국어</span></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/adicionar-bordas-fotos-android.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/tilfoej-kant-til-foto-android.html">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/tambah-bingkai-foto-android.html">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/aggiungere-bordi-foto-android.html">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/fotorand-toevoegen-android.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/dodaj-ramke-do-zdjecia-android.html">Polski</a></li>
+<li><a lang="sv" hreflang="sv" href="/sv/lagg-till-ram-pa-foto-android.html">Svenska</a></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

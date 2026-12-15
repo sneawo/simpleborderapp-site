@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Android पर फ़ोटो में बॉर्डर कैसे लगाएँ – Simple Border</title>
+<meta content="Android फ़ोटो में बिना क्रॉप किए सिंगल या डबल बॉर्डर जोड़ें। वास्तविक स्क्रीनशॉट का अनुसरण करें, प्रत्येक बॉर्डर की चौड़ाई और रंग सेट करें, और अपनी फ़ोटो सहेजें या साझा करें।" name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/hi/android-par-photo-border.html" rel="canonical"/>
+<meta content="Android पर फ़ोटो में बॉर्डर कैसे लगाएँ" property="og:title"/>
+<meta content="अलग-अलग चौड़ाई और रंगों के साथ डबल बॉर्डर सहित, एंड्रॉइड एडिटर का चरण दर चरण पालन करें। इसमें वास्तविक स्क्रीनशॉट शामिल हैं और सहेजे गए निर्यात ढूंढने में सहायता मिलती है।" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-11-16" property="article:published_time"/>
+<meta content="2026-12-07" property="article:modified_time"/>
+<meta content="https://simpleborder.app/hi/android-par-photo-border.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .intro .quick-answer {
+            padding: 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(126, 231, 135, .07);
+            color: var(--fg);
+        }
+
+        .intro a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .faq {
+            margin-top: 24px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+
+        .platform-switch {
+            display: inline-flex;
+            gap: 4px;
+            margin: 16px 0 4px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #111;
+        }
+        .platform-switch a {
+            padding: 9px 14px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .platform-switch a[aria-current="page"] {
+            background: var(--accent);
+            color: #041a08;
+        }
+        .platform-switch a:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+        }
+
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        [id] { scroll-margin-top: 24px; }
+        .intro { max-width: 74ch; }
+        .updated { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+        .guide-nav { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 24px 0 32px; }
+        .guide-nav a { text-decoration: underline; text-underline-offset: 4px; }
+        .walkthrough { margin: 40px 0; }
+        .step-row { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: center; padding: 36px 0; border-top: 1px solid var(--border); }
+        .step-copy { max-width: 52ch; }
+        .step-copy h2 { font-size: 24px; line-height: 1.3; margin: 0 0 18px; }
+        .step-copy h3 { font-size: 19px; margin: 30px 0 8px; }
+        .step-copy p { margin: 0 0 16px; }
+        .step-copy a, .save-section a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .step-copy ol { padding-left: 22px; margin: 20px 0; }
+        .step-copy li { margin: 12px 0; }
+        .step-copy dl { margin: 24px 0; }
+        .step-copy dt { font-weight: 700; margin-top: 14px; }
+        .step-copy dd { color: var(--muted); margin: 2px 0 0; }
+        .screen-figure { margin: 0; width: 100%; }
+        .screen-link { display: block; width: min(100%, 360px); margin: 0 auto; padding: 5px; border: 1px solid #58585e; border-radius: 30px; background: #252528; }
+        .screen-link img { display: block; width: 100%; height: auto; border-radius: 24px; }
+        .screen-figure figcaption { max-width: 360px; margin: 14px auto 0; color: var(--muted); font-size: 14px; text-align: center; }
+        .screen-figure figcaption a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .save-section { max-width: 72ch; padding: 28px 0; border-top: 1px solid var(--border); }
+        .save-section h2 { font-size: 24px; margin: 0 0 12px; }
+        .faq-item + .faq-item { margin-top: 28px; }
+        .faq-item p { max-width: 78ch; }
+        .faq-item .release-link { margin-top: 10px; }
+        .section { padding: 24px; }
+        @media (max-width: 760px) {
+            .step-row { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
+            .step-copy { max-width: none; }
+            .screen-figure { max-width: 380px; margin: 0 auto; }
+        }
+        @media (max-width: 400px) {
+            .wrap { padding: 18px; }
+            .section { padding: 18px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .store-badge { transition: none; } }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "एंड्रॉइड पर बिना क्रॉप किए फोटो में बॉर्डर कैसे जोड़ें",
+    "description": "एक फोटो चुनें, उसके बॉर्डर का आकार, चौड़ाई और रंग सेट करें, फिर उसे एंड्रॉइड पर Simple Border के साथ सेव करें या साझा करें।",
+    "url": "https://simpleborder.app/hi/android-par-photo-border.html",
+    "datePublished": "2026-11-16",
+    "dateModified": "2026-12-07",
+    "image": "https://simpleborder.app/i/how-to/android-border-editor.webp",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "Simple Border वाला एंड्रॉइड फोन"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "अपना फ़ोटो चुनें",
+        "text": "Google Play से Simple Border इंस्टॉल करें और इसे खोलें। मीडिया चुनें पर टैप करें, फिर एंड्रॉइड सिस्टम पिकर में अपना फोटो चुनें।",
+        "url": "https://simpleborder.app/hi/android-par-photo-border.html#choose-photo"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "फ़्रेम का आकार चुनें",
+        "text": "वर्ग के लिए 1:1, पोर्ट्रेट कैनवास के लिए 4:5, या फोटो के पहलू अनुपात को बनाए रखने के लिए मूल का चयन करें। तब भी चुनें जब आप हर तरफ समान बॉर्डर मोटाई चाहते हों।",
+        "url": "https://simpleborder.app/hi/android-par-photo-border.html#choose-format"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "सीमा की चौड़ाई समायोजित करें",
+        "text": "यदि नेस्टेड-स्क्वायर बटन दिखाई दे रहा है, तो पहले बाहरी सीमा का चयन करें; चयनित होने पर बड़ा वर्ग हाइलाइट हो जाता है। बाहरी बॉर्डर को संकरा या चौड़ा करने के लिए स्लाइडर को फ़ॉर्मेट टाइल्स के नीचे ले जाएँ। जैसे ही आप इसे समायोजित करें पूर्वावलोकन देखें।",
+        "url": "https://simpleborder.app/hi/android-par-photo-border.html#border-width"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "बॉर्डर का रंग चुनें",
+        "text": "स्लाइडर के बगल में गोल रंग नियंत्रण पर टैप करें। सफ़ेद, काला, सुझाया गया रंग या कस्टम रंग चुनें, फिर पैनल बंद करें।",
+        "url": "https://simpleborder.app/hi/android-par-photo-border.html#border-color"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "अपनी फ़ोटो सहेजें या साझा करें",
+        "text": "नीचे दाईं ओर नीचे की ओर तीर वाले सहेजें बटन पर टैप करें और सहेज लिया गया संदेश आने का इंतज़ार करें। पोस्ट करने से पहले फ़ोटो गैलरी में खोलकर देखें। कॉपी किसी दूसरे ऐप में भेजने के लिए शेयर करें पर टैप करें। यह जुड़े हुए बिंदुओं वाला आइकन सहेजें के पास है। गैलरी में भी कॉपी रखने के लिए सहेजें पर टैप करें।",
+        "url": "https://simpleborder.app/hi/android-par-photo-border.html#save-photo"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Android पर दूसरा बॉर्डर क्यों दिखाई नहीं देता?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "अंदरूनी बॉर्डर की चौड़ाई 0 होने पर वह दिखाई नहीं देता। एक के भीतर एक बने चौकोर वाले बटन से अंदरूनी बॉर्डर चुनें, चौड़ाई बढ़ाएँ और बाहरी बॉर्डर से अलग रंग चुनें। बटन न दिखे तो गियर आइकन से सेटिंग्स खोलकर दूसरा बॉर्डर चालू करें। इसके लिए Android पर Simple Border 3.0.0 या नया वर्शन चाहिए।"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "दोबारा सिर्फ़ एक बॉर्डर कैसे रखें?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "अंदरूनी बॉर्डर चुनें और चौड़ाई 0 कर दें। आप सेटिंग्स में दूसरा बॉर्डर बंद करके सिर्फ़ बाहरी बॉर्डर की चौड़ाई और रंग भी बदल सकते हैं।"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Android पर मेरे सहेजे गए फ़ोटो और वीडियो कहाँ हैं?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Simple Border 2.1.0 में, नई तस्वीरें और वीडियो एंड्रॉइड 11 और बाद के संस्करण पर Pictures/Simple Border में एक साथ सहेजे जाते हैं। एंड्रॉइड 10 पर, DCIM/Simple Border देखें। अपनी गैलरी या फ़ाइल प्रबंधक में फ़ोल्डर ढूंढें। पहले का निर्यात अपने पिछले स्थान पर ही रहता है।"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "सहेजें और शेयर करें में क्या फ़र्क है?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "सहेजें फ़ोटो की एक कॉपी डिवाइस की गैलरी में रखता है। शेयर करें किसी दूसरे ऐप में भेजने के लिए अस्थायी कॉपी तैयार करता है। शेयर मेन्यू खोलने से गैलरी में कॉपी नहीं जुड़ती।"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "सहेजें या शेयर करें बटन क्यों नहीं दिख रहा है?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "गियर आइकन से सेटिंग्स खोलें और सहेजें बटन दिखाएँ और शेयर बटन दिखाएँ विकल्प देखें। आप दोनों में से कोई एक बटन छिपा सकते हैं। दूसरा बटन दिखाई देता रहेगा।"
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Simple Border",
+        "item": "https://simpleborder.app/hi/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "एंड्रॉइड फोटो बॉर्डर गाइड",
+        "item": "https://simpleborder.app/hi/android-par-photo-border.html"
+      }
+    ]
+  }
+]
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-add-borders-to-photos-on-android.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/foto-rahmen-android.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/anadir-bordes-fotos-android.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/ajouter-bordure-photo-android.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/android-par-photo-border.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/android-photo-frame.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/android-photo-border.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/adicionar-bordas-fotos-android.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/tilfoej-kant-til-foto-android.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/tambah-bingkai-foto-android.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/aggiungere-bordi-foto-android.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/fotorand-toevoegen-android.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/dodaj-ramke-do-zdjecia-android.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/lagg-till-ram-pa-foto-android.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-add-borders-to-photos-on-android.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="होम पर जाएँ" href="/hi/"><img alt="Simple Border ऐप का आइकन" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/hi/">Simple Border</a></div>
+</div>
+<nav aria-label="Android के लिए Simple Border डाउनलोड करें" class="store-links header-store">
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Google Play से डाउनलोड करें" width="135" height="40"/>
+</a>
+</nav>
+</header>
+<main>
+<nav aria-label="प्लैटफ़ॉर्म के अनुसार फ़ोटो गाइड" class="platform-switch"><a href="/hi/iphone-par-photo-border.html">iPhone और iPad</a> <a aria-current="page" href="/hi/android-par-photo-border.html">Android</a></nav>
+<h1 class="page-title">Android पर फ़ोटो में बॉर्डर कैसे लगाएँ</h1>
+<p class="subtitle">एक सफ़ेद फ़्रेम, एक काला बॉर्डर, या आपकी फ़ोटो का कोई रंग। संपूर्ण रचना रखें.</p>
+<p class="updated"><time datetime="2026-12-07">7 दिसंबर, 2026 को</time> अपडेट किया गया</p>
+<section aria-label="संक्षिप्त जवाब" class="intro">
+<p class="quick-answer">Simple Border में एक फोटो खोलें, फ्रेम का आकार चुनें, फिर बॉर्डर की चौड़ाई और रंग समायोजित करें। अपने एंड्रॉइड डिवाइस पर एक कॉपी रखने के लिए <strong>सहेजें</strong> करें या किसी अन्य ऐप पर भेजने के लिए <strong>शेयर करें</strong> टैप करें। बॉर्डर आपकी तस्वीर को बिना काटे उसके चारों ओर जगह जोड़ता है।</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-intro" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Google Play से डाउनलोड करें" width="135" height="40"/>
+</a></div>
+</section>
+<nav aria-label="इस पेज पर" class="guide-nav"><a href="#choose-photo">फ़ोटो और फ़ॉर्मैट चुनें</a> <a href="#border-width">चौड़ाई और रंग सेट करें</a> <a href="#double-borders">दोहरा बॉर्डर लगाएँ</a> <a href="#save-photo">सेव या शेयर करें</a> <a href="#android-saved-exports">सेव की गई फ़ाइलें ढूँढ़ें</a></nav>
+<div class="walkthrough">
+<section aria-labelledby="choose-photo" class="step-row">
+<div class="step-copy">
+<h2 id="choose-photo">1. अपना फोटो चुनें</h2><p><small>ये ऐप के असली स्क्रीनशॉट हैं। इनमें बटन के नाम अंग्रेज़ी में हो सकते हैं।</small></p>
+<p><a data-umami-event="google-play-download" data-umami-event-location="android-guide-steps" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">Google Play से Simple Border</a> इंस्टॉल करें और इसे खोलें। <strong>मीडिया चुनें</strong> पर टैप करें, फिर एंड्रॉइड सिस्टम पिकर में अपना फोटो चुनें।</p>
+<h3 id="choose-format">2. फ़्रेम का आकार चुनें</h3>
+<p>पूर्वावलोकन के नीचे प्रारूप टाइल्स का उपयोग करें। फोटो नए कैनवास के अंदर फिट बैठता है; अतिरिक्त स्थान सीमा बन जाता है.</p>
+<dl>
+<dt>1:1 या 4:5</dt><dd>क्रमशः एक वर्गाकार या पोर्ट्रेट कैनवास। स्क्रीनशॉट 4:5 दिखाता है।</dd>
+<dt>मूल</dt><dd>फ़्रेम जोड़ते समय फ़ोटो का पक्षानुपात बनाए रखें।</dd>
+<dt>समान</dt><dd>हर तरफ समान बॉर्डर मोटाई का उपयोग करें। अंतिम पहलू अनुपात बदल सकता है.</dd>
+</dl>
+<p>अधिक विकल्प देखने के लिए आप प्रारूप पंक्ति को स्क्रॉल कर सकते हैं। आगे बढ़ने से पहले पूरी रचना की जांच करने के लिए पूर्वावलोकन का उपयोग करें।</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="बड़ा स्क्रीनशॉट खोलें: एक तटीय फोटो के साथ Simple Border एंड्रॉइड संपादक, एक सफेद बॉर्डर, 4:5 चयनित, और चौड़ाई स्लाइडर 8 पर सेट है" class="screen-link" href="/i/how-to/android-border-editor.webp" rel="noopener" target="_blank">
+<img alt="एक तटीय फोटो, एक सफेद बॉर्डर, 4:5 चयनित, और चौड़ाई स्लाइडर 8 पर सेट के साथ Simple Border एंड्रॉइड संपादक" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-border-editor.webp" width="720"/>
+</a>
+<figcaption>4:5 चयनित और एक सफेद बॉर्डर वाला एंड्रॉइड संपादक। <a href="/i/how-to/android-border-editor.webp" rel="noopener" target="_blank">बड़ा स्क्रीनशॉट देखें</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="border-width" class="step-row">
+<div class="step-copy">
+<h2 id="border-width">3. बॉर्डर की चौड़ाई समायोजित करें</h2>
+<p>यदि नेस्टेड-स्क्वायर बटन दिखाई दे रहा है, तो पहले <strong>बाहरी बॉर्डर</strong> चयन करें; चयनित होने पर बड़ा वर्ग हाइलाइट हो जाता है। बाहरी बॉर्डर को संकरा या चौड़ा करने के लिए स्लाइडर को फ़ॉर्मेट टाइल्स के नीचे ले जाएँ। जैसे ही आप इसे समायोजित करें पूर्वावलोकन देखें।</p>
+<p>जब आपकी तस्वीर का आकार अलग हो तो 1:1 या 4:5 जैसी निश्चित आकृति दो तरफ अधिक जगह छोड़ सकती है। यदि चारों तरफ समान मोटाई अंतिम अनुपात से अधिक मायने रखती है <strong>समान</strong> चुनें।</p>
+<h3 id="border-color">4. बॉर्डर का रंग चुनें</h3>
+<p>स्लाइडर के बगल में गोल रंग नियंत्रण पर टैप करें। सफ़ेद, काला, सुझाया गया रंग चुनें, या कस्टम शेड के लिए रंग पिकर का उपयोग करें।</p>
+<p>जब आप परिणाम से संतुष्ट हों तो पैनल बंद कर दें। दो रंगों का उपयोग करने के लिए, <a href="#double-borders">नीचे दिए गए डबल-बॉर्डर उदाहरण का</a> पालन करें। गहरे रंग के फ़्रेम या बार के लिए, <a href="/hi/photo-par-kala-border.html">ब्लैक-बॉर्डर मार्गदर्शिका</a> देखें।</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="बड़ा स्क्रीनशॉट खोलें: एक बिल्ली की तस्वीर के साथ एंड्रॉइड बॉर्डर रंग पैनल, एक गर्म ग्रे फ्रेम, सहेजे गए रंग और सुझाए गए नमूने" class="screen-link" href="/i/how-to/android-border-color-picker.webp" rel="noopener" target="_blank">
+<img alt="एक बिल्ली की तस्वीर, एक गर्म ग्रे फ्रेम, सहेजे गए रंग और सुझाए गए नमूने के साथ एंड्रॉइड बॉर्डर रंग पैनल" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-border-color-picker.webp" width="720"/>
+</a>
+<figcaption>सुझाया गया रंग चुनें या एंड्रॉइड रंग पैनल में अपना खुद का रंग बनाएं। <a href="/i/how-to/android-border-color-picker.webp" rel="noopener" target="_blank">बड़ा स्क्रीनशॉट देखें</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="save-photo" class="save-section">
+<h2 id="save-photo">5. अपना फ़ोटो सहेजें या साझा करें</h2>
+<p>नीचे दाईं ओर नीचे की ओर तीर वाले <strong>सहेजें</strong> बटन पर टैप करें और <strong>सहेज लिया गया</strong> संदेश आने का इंतज़ार करें। पोस्ट करने से पहले फ़ोटो गैलरी में खोलकर देखें।</p>
+<p>कॉपी किसी दूसरे ऐप में भेजने के लिए <strong>शेयर करें</strong> पर टैप करें। यह जुड़े हुए बिंदुओं वाला आइकन <strong>सहेजें</strong> के पास है। गैलरी में भी कॉपी रखने के लिए <strong>सहेजें</strong> पर टैप करें। <a href="#android-saved-exports">नीचे निर्यात फ़ोल्डर ढूंढें</a>.</p>
+<p>संपूर्ण संरचना रखने का मतलब यह नहीं है कि फ़ाइल हानि रहित है। एंड्रॉइड फोटो निर्यात जेपीईजी हैं; यदि बारीक विवरण मायने रखता है तो सहेजी गई छवि का पूर्ण आकार में निरीक्षण करें।</p>
+</section>
+</div>
+<section aria-labelledby="double-border-title" class="step-row" id="double-borders">
+<div class="step-copy">
+<h2 id="double-border-title">दो रंगों वाला दोहरा बॉर्डर जोड़ें</h2>
+<p>Simple Border 3.0.0 और बाद में एंड्रॉइड पर, आंतरिक और बाहरी बॉर्डर की अलग-अलग चौड़ाई और रंग सेटिंग्स होती हैं। एक पतली गहरी आंतरिक रेखा एक पीले फोटो को चौड़े सफेद फ्रेम से अलग कर सकती है।</p>
+<p>रंग नियंत्रण के बगल में नेस्टेड-स्क्वायर बटन <strong>अंदरूनी बॉर्डर</strong> और <strong>बाहरी बॉर्डर</strong> के बीच स्विच करता है। हाइलाइट किया गया वर्ग दिखाता है कि कौन सा स्लाइडर और रंग नियंत्रण बदलेगा।</p>
+<p>यहां दिखाए गए चारकोल और सफेद फ्रेम को बनाने के लिए:</p>
+<ol>
+<li>प्रारूप पंक्ति में <strong>समान</strong> चुनें।</li>
+<li><strong>अंदरूनी बॉर्डर</strong> चयन करने के लिए नेस्टेड-स्क्वायर बटन पर टैप करें। इसकी चौड़ाई <strong>2</strong> पर सेट करें और गहरे भूरे रंग को चुनने के लिए गोल रंग नियंत्रण का उपयोग करें।</li>
+<li><strong>बाहरी बॉर्डर</strong> चयन करने के लिए बटन को फिर से टैप करें। इसकी चौड़ाई <strong>9</strong> पर सेट करें और सफेद चुनें।</li>
+<li>पूर्वावलोकन जांचें, फिर बॉर्डर वाली फ़ोटो रखने के लिए <strong>सहेजें</strong> पर टैप करें।</li>
+</ol>
+<p>आप या तो बॉर्डर को स्वतंत्र रूप से समायोजित कर सकते हैं या इसके स्टाइल पैनल में <strong>धुंधलापन</strong> चुन सकते हैं। वीडियो के लिए समान दो-सीमा नियंत्रण उपलब्ध हैं। <a href="/hi/android-updates.html#release-3-0-0">Android 3.0.0 रिलीज़ नोट्स</a> देखें।</p>
+<p>केवल एक फ़्रेम देख रहे हैं? <a href="#missing-inner-border">आंतरिक चौड़ाई और दूसरी सीमा सेटिंग की जाँच करें</a> ।</p>
+</div>
+<figure class="screen-figure">
+<a aria-label="बड़ा स्क्रीनशॉट खोलें: एक सोती हुई सफेद बिल्ली, एक पतली चारकोल आंतरिक सीमा और एक विस्तृत सफेद बाहरी सीमा वाला एंड्रॉइड संपादक" class="screen-link" href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">
+<img alt="एक सोती हुई सफेद बिल्ली, एक पतली चारकोल आंतरिक सीमा और एक विस्तृत सफेद बाहरी सीमा वाला एंड्रॉइड संपादक. समान मोड चालू है और बाहरी बॉर्डर की चौड़ाई 9 है।" decoding="async" height="1600" loading="lazy" src="/i/how-to/android-double-border-editor.webp" width="720"/>
+</a>
+<figcaption>Android 3.0.0: <strong>समान</strong> · अंदरूनी बॉर्डर की चौड़ाई 2 और रंग गहरा स्लेटी है। बाहरी सफ़ेद बॉर्डर की चौड़ाई 9 है और वह चुना गया है। <a href="/i/how-to/android-double-border-editor.webp" rel="noopener" target="_blank">बड़ा स्क्रीनशॉट देखें</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="export-help" class="section faq">
+<h2 id="export-help">सीमा सेटिंग और सहेजे गए निर्यात</h2>
+<div class="faq-item">
+<h3 id="missing-inner-border">Android पर दूसरा बॉर्डर क्यों दिखाई नहीं देता?</h3>
+<p>अंदरूनी बॉर्डर की चौड़ाई 0 होने पर वह दिखाई नहीं देता। एक के भीतर एक बने चौकोर वाले बटन से <strong>अंदरूनी बॉर्डर</strong> चुनें, चौड़ाई बढ़ाएँ और बाहरी बॉर्डर से अलग रंग चुनें। बटन न दिखे तो गियर आइकन से <strong>सेटिंग्स</strong> खोलकर <strong>दूसरा बॉर्डर</strong> चालू करें। इसके लिए Android पर Simple Border 3.0.0 या नया वर्शन चाहिए।</p>
+</div>
+<div class="faq-item">
+<h3 id="single-border">दोबारा सिर्फ़ एक बॉर्डर कैसे रखें?</h3>
+<p><strong>अंदरूनी बॉर्डर</strong> चुनें और चौड़ाई 0 कर दें। आप <strong>सेटिंग्स</strong> में <strong>दूसरा बॉर्डर</strong> बंद करके सिर्फ़ बाहरी बॉर्डर की चौड़ाई और रंग भी बदल सकते हैं।</p>
+</div>
+<div class="faq-item">
+<h3 id="android-saved-exports">Android पर मेरे सहेजे गए फ़ोटो और वीडियो कहाँ हैं?</h3>
+<p>Simple Border 2.1.0 में, नई तस्वीरें और वीडियो एंड्रॉइड 11 और बाद के संस्करण पर Pictures/Simple Border में एक साथ सहेजे जाते हैं। एंड्रॉइड 10 पर, DCIM/Simple Border देखें। अपनी गैलरी या फ़ाइल प्रबंधक में फ़ोल्डर ढूंढें। पहले का निर्यात अपने पिछले स्थान पर ही रहता है।</p>
+<p class="release-link"><a href="/hi/android-updates.html#release-2-1-0">एंड्रॉइड 2.1.0 में क्या बदलाव हुआ</a> ।</p>
+</div>
+<div class="faq-item">
+<h3 id="save-or-share"><strong>सहेजें</strong> और <strong>शेयर करें</strong> में क्या फ़र्क है?</h3>
+<p><strong>सहेजें</strong> फ़ोटो की एक कॉपी डिवाइस की गैलरी में रखता है। <strong>शेयर करें</strong> किसी दूसरे ऐप में भेजने के लिए अस्थायी कॉपी तैयार करता है। शेयर मेन्यू खोलने से गैलरी में कॉपी नहीं जुड़ती।</p>
+</div>
+<div class="faq-item">
+<h3 id="missing-save"><strong>सहेजें</strong> या <strong>शेयर करें</strong> बटन क्यों नहीं दिख रहा है?</h3>
+<p>गियर आइकन से <strong>सेटिंग्स</strong> खोलें और <strong>सहेजें बटन दिखाएँ</strong> और <strong>शेयर बटन दिखाएँ</strong> विकल्प देखें। आप दोनों में से कोई एक बटन छिपा सकते हैं। दूसरा बटन दिखाई देता रहेगा।</p>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">अपनी अगली फ़ोटो के लिए एक शैली चुनें</h2>
+<p>केंद्रित डार्क-फ़्रेम वर्कफ़्लो के लिए, <a href="/hi/photo-par-kala-border.html">काली बॉर्डर या काली पट्टियाँ जोड़ने का तरीका</a> पढ़ें। किसी पोस्ट के लिए कैनवास चुनने के लिए, <a href="/hi/bina-crop-instagram-photo.html">Instagram प्रारूप मार्गदर्शिका</a> देखें।</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="android-guide-bottom" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Google Play से डाउनलोड करें" width="135" height="40"/>
+</a></div>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/hi/">Simple Border</a> · सर्वाधिकार सुरक्षित.</div>
+<nav aria-label="पेज के नीचे के लिंक"><a href="/hi/#guides">गाइड</a> <a href="/hi/android-updates.html">नए बदलाव</a> <a href="mailto:support+simpleborder@sneawo.com">सहायता</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">गोपनीयता</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">उपयोग की शर्तें</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="भाषा"><details><summary>भाषा · हिन्दी</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-add-borders-to-photos-on-android.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/foto-rahmen-android.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/anadir-bordes-fotos-android.html">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/ajouter-bordure-photo-android.html">Français</a></li>
+<li><span lang="hi" aria-current="page">हिन्दी</span></li>
+<li><a lang="ja" hreflang="ja" href="/ja/android-photo-frame.html">日本語</a></li>
+<li><a lang="ko" hreflang="ko" href="/ko/android-photo-border.html">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/adicionar-bordas-fotos-android.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/tilfoej-kant-til-foto-android.html">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/tambah-bingkai-foto-android.html">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/aggiungere-bordi-foto-android.html">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/fotorand-toevoegen-android.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/dodaj-ramke-do-zdjecia-android.html">Polski</a></li>
+<li><a lang="sv" hreflang="sv" href="/sv/lagg-till-ram-pa-foto-android.html">Svenska</a></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

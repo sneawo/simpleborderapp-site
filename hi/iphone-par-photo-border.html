@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>iPhone पर फ़ोटो में बॉर्डर कैसे लगाएँ – Simple Border</title>
+<meta content="सीधे iPhone फ़ोटो से फ़ोटो में बॉर्डर जोड़ें। शेयर शीट में Simple Border ढूंढें, पूरी फोटो को 4:5 फ्रेम में फिट करें और एक कॉपी सेव करें।" name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/hi/iphone-par-photo-border.html" rel="canonical"/>
+<meta content="iPhone पर फ़ोटो में बॉर्डर कैसे लगाएँ" property="og:title"/>
+<meta content="iPhone फ़ोटो में प्रारंभ करें, Simple Border खोलने के लिए शेयर शीट का उपयोग करें, और पूरी फ़ोटो को 4:5 फ़्रेम में रखें। सीढ़ियाँ और तैयार सड़क का फ़ोटो देखें।" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-12-14" property="article:modified_time"/>
+<meta content="https://simpleborder.app/hi/iphone-par-photo-border.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .intro .quick-answer {
+            padding: 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(126, 231, 135, .07);
+            color: var(--fg);
+        }
+
+        .intro a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .comparison-grid figure {
+            margin: 0;
+        }
+
+        .comparison-grid img {
+            display: block;
+            width: min(100%, 250px);
+            height: auto;
+            margin: 0 auto;
+            border-radius: 12px;
+        }
+
+        .comparison-grid figcaption {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .share-examples img {
+            width: min(100%, 340px);
+            border-radius: 0;
+        }
+
+        .share-examples figcaption {
+            max-width: 340px;
+            margin-inline: auto;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .faq {
+            margin-top: 24px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .platform-switch {
+            display: inline-flex;
+            gap: 4px;
+            margin: 16px 0 4px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #111;
+        }
+        .platform-switch a {
+            padding: 9px 14px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .platform-switch a[aria-current="page"] {
+            background: var(--accent);
+            color: #041a08;
+        }
+        .platform-switch a:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+        }
+
+        #double-borders,
+        #method-simple-border {
+            scroll-margin-top: 40px;
+        }
+
+        .frame-guide {
+            padding: clamp(20px, 3.5vw, 32px);
+        }
+
+        .frame-guide h2 {
+            font-size: 22px;
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+
+        .frame-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 36%;
+            gap: clamp(24px, 5vw, 48px);
+            align-items: center;
+        }
+
+        .frame-layout ol {
+            display: grid;
+            gap: 18px;
+            margin: 0 0 0 1.3em;
+        }
+
+        .frame-layout li {
+            margin: 0;
+            padding-left: 4px;
+        }
+
+        .frame-layout li::marker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .frame-layout img {
+            display: block;
+            width: min(100%, 290px);
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .frame-layout .editor-screen {
+            border-radius: 12px;
+        }
+
+        .frame-guide .border-recipe {
+            margin-top: 24px;
+        }
+
+        .border-recipe ol {
+            gap: 28px;
+        }
+
+        .border-recipe p {
+            margin: 4px 0 12px;
+        }
+
+        .frame-guide details {
+            border-top: 1px solid var(--border);
+            margin-top: 24px;
+            padding-top: 16px;
+        }
+
+        .frame-guide summary {
+            cursor: pointer;
+            color: var(--accent);
+            font-weight: 600;
+            padding: 4px 0;
+        }
+
+        .frame-guide details p {
+            margin: 12px 0 0;
+        }
+
+        /* Static illustrations of the iPhone toolbar. Both sliders run from 0 to 30. */
+        .border-toolbar {
+            --blue: #109bff;
+            --swatch: #4a4a4a;
+            --width: 1;
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 2vw, 18px);
+            padding: 16px;
+            border-radius: 12px;
+            background: #222225;
+            color: #b7b7bd;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .border-toolbar.outer {
+            --swatch: white;
+            --width: 9;
+        }
+
+        .layer-icon,
+        .layer-icon::before {
+            box-sizing: border-box;
+            width: 28px;
+            height: 28px;
+            border: 1.5px solid #a2a2a7;
+            border-radius: 4px;
+            display: grid;
+            place-items: center;
+        }
+
+        .layer-icon::before {
+            content: "";
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+        }
+
+        .inner .layer-icon::before,
+        .outer .layer-icon {
+            border: 3px solid var(--blue);
+        }
+
+        .border-toolbar .type-icon {
+            color: var(--blue);
+            font-size: 19px;
+            line-height: 1;
+        }
+
+        .color-ring {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: radial-gradient(circle closest-side, var(--swatch) 68%, #151517 71% 76%, transparent 79%),
+                conic-gradient(#4ea7ff, #ec43cd, #ff5750, #ffd24d, #4cdb68, #37deed, #4ea7ff);
+        }
+
+        .width-track {
+            flex: 1;
+            height: 6px;
+            border-radius: 4px;
+            background: linear-gradient(to right, var(--blue) calc(var(--width) / 30 * 100%), #48484c 0);
+        }
+
+        .width-track::before {
+            content: "";
+            display: block;
+            width: min(34px, 30%);
+            height: 22px;
+            border-radius: 12px;
+            background: white;
+            position: relative;
+            top: -8px;
+            left: calc(var(--width) / 30 * 100%);
+            transform: translateX(calc(var(--width) / 30 * -100%));
+        }
+
+        @media (max-width: 660px) {
+            .frame-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .border-toolbar {
+                margin-left: calc(-1.3em - 4px);
+            }
+
+            .border-recipe img {
+                max-width: 230px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "iPhone पर बिना क्रॉप किए फोटो में बॉर्डर कैसे जोड़ें",
+  "description": "Simple Border ऐप का उपयोग करके iPhone पर फ़ोटो में साफ़ बॉर्डर जोड़ने के लिए चरण-दर-चरण निर्देश।",
+  "dateModified": "2026-12-14",
+  "image": "https://simpleborder.app/i/screenshots/1.jpeg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone या iPad"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Simple Border स्थापित करें",
+      "text": "App Store से Simple Border प्राप्त करें।"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "अपना फ़ोटो चुनें",
+      "text": "मीडिया चुनें पर टैप करें या फ़ोटो शेयर शीट में प्रारंभ करें।",
+      "url": "https://simpleborder.app/hi/iphone-par-photo-border.html#from-photos"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "एक पक्षानुपात चुनें",
+      "text": "फ़ोटो का आकार बनाए रखने के लिए मूल चुनें, वर्ग के लिए 1:1, या पोर्ट्रेट पोस्ट के लिए 4:5 चुनें।"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "बॉर्डर की चौड़ाई और रंग समायोजित करें",
+      "text": "रंग चुनने के लिए रंग चक्र पर टैप करें। चौड़ाई निर्धारित करने के लिए स्लाइडर को खींचें।"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "वैकल्पिक: दूसरा बॉर्डर जोड़ें",
+      "text": "अंदरूनी बॉर्डर पर स्विच करें और चौड़ाई को 0 से ऊपर सेट करें।",
+      "url": "https://simpleborder.app/hi/iphone-par-photo-border.html#double-borders"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "अपनी बॉर्डर वाली फ़ोटो निर्यात करें",
+      "text": "फ़ोटो में फ़्रेम की गई कॉपी जोड़ने के लिए सहेजें पर टैप करें, या किसी अन्य ऐप पर परिणाम भेजने के लिए साझा करें पर टैप करें।"
+    }
+  ],
+  "inLanguage": "hi"
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-add-borders-to-photos-on-iphone.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/foto-rahmen-iphone.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/anadir-bordes-fotos-iphone.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/ajouter-bordure-photo-iphone.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/iphone-par-photo-border.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/iphone-photo-frame.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/iphone-photo-border.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/adicionar-bordas-fotos-iphone.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/tilfoej-kant-til-foto-iphone.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/tambah-bingkai-foto-iphone.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/aggiungere-bordi-foto-iphone.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/fotorand-toevoegen-iphone.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/dodaj-ramke-do-zdjecia-iphone.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/lagg-till-ram-pa-foto-iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-add-borders-to-photos-on-iphone.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/hi/ios-updates.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">9.0.0 में नए</span> <span class="promo-copy">iPhone और iPad पर डबल बॉर्डर के साथ फ़ोटो और वीडियो फ़्रेम करें।</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="होम पर जाएँ" href="/hi/"><img alt="Simple Border ऐप का आइकन" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/hi/">Simple Border</a></div>
+</div>
+<nav aria-label="Simple Border डाउनलोड करें" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="howto-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="App Store से डाउनलोड करें"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="howto-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Google Play से डाउनलोड करें"/>
+</a>
+</nav>
+</header>
+<main>
+<nav aria-label="प्लैटफ़ॉर्म के अनुसार फ़ोटो गाइड" class="platform-switch"><a aria-current="page" href="/hi/iphone-par-photo-border.html">iPhone और iPad</a> <a href="/hi/android-par-photo-border.html">Android</a></nav>
+<h1 class="page-title">iPhone पर फ़ोटो में बॉर्डर कैसे लगाएँ</h1>
+<p class="subtitle">संपूर्ण फ़ोटो को दृश्यमान रखते हुए एक सफ़ेद, काला या रंगीन फ़्रेम जोड़ें।</p>
+<p><small><time datetime="2026-12-14">14 दिसंबर 2026 को</time> अपडेट किया गया।</small></p>
+<section class="intro">
+<p class="quick-answer"><strong>त्वरित उत्तर:</strong> अपना फोटो Simple Border में खोलें, फ्रेम के लिए <strong>मूल</strong> चुनें या लक्ष्य अनुपात जैसे <strong>1:1</strong> या <strong>4:5</strong> चुनें, फिर बॉर्डर का रंग और चौड़ाई चुनें। परिणाम सहेजें या साझा करें: बॉर्डर आपके फ़ोटो के चारों ओर अतिरिक्त स्थान भरता है ताकि आप पूरी रचना रख सकें।</p>
+<p>केवल फसल या चक्रीकरण की आवश्यकता है? <a href="https://support.apple.com/guide/iphone/iph0f3ebb1dd/ios" rel="noopener" target="_blank">अंतर्निहित फ़ोटो संपादन उपकरण</a> पर्याप्त हो सकते हैं। जब आप छवि के किनारों को बनाए रखते हुए एक अलग आकार फिट करना चाहते हैं तो बॉर्डर का उपयोग करें।</p>
+<div class="store-links intro-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="howto-hero" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="App Store से डाउनलोड करें"/>
+</a>
+</div>
+</section>
+<p>क्या आप पहले से ही आपकी फ़ोटो देख रहे हैं? <a href="#from-photos">फ़ोटो शेयर शीट में प्रारंभ करें</a>. क्या आप एक ही फोटो के चारों ओर दो रंग चाहते हैं? <a href="#double-borders">दोहरा बॉर्डर जोड़ें</a>. iPad या iPhone Duo उपयोग कर रहे हैं? <a href="#larger-editor">देखें कि बड़ा संपादक कैसे काम करता है</a> ।</p>
+<section aria-labelledby="from-photos" class="section">
+<h2 id="from-photos">सीधे iPhone फ़ोटो से बॉर्डर जोड़ें</h2>
+<p>नीचे सड़क की तस्वीर में, सूरज की रोशनी वाला पेड़ ऊपरी किनारे के पास स्थित है और एक स्कूटर सवार फ्रेम के निचले हिस्से को पार कर रहा है। इस लंबी तस्वीर को 4:5 पोस्ट में फिट करने के लिए, किनारों पर सफेद जगह जोड़ें ताकि दोनों विवरण तस्वीर में बने रहें।</p>
+<ol>
+<li>Simple Border स्थापित होने पर, <strong>फोटो</strong> में फोटो खोलें और ऊपर की ओर तीर वाले वर्ग, <strong>साझा करें</strong> पर टैप करें।</li>
+<li>ऐप्स की पंक्ति में <strong>Simple Border</strong> पर टैप करें। अगली स्क्रीन पर, <strong>में खोलें Simple Border</strong> टैप करें।</li>
+<li><strong>4:5</strong> और एक सफेद बाहरी बॉर्डर चुनें। इस फोटो में केवल साइड स्पेस जोड़ने के लिए बॉर्डर की चौड़ाई को <strong>0</strong> पर सेट करें। यदि आपने दूसरा बॉर्डर सक्षम किया है, तो उसकी चौड़ाई भी <strong>0</strong> पर छोड़ दें।</li>
+<li>फ़ोटो में फ़्रेम की गई कॉपी के लिए <strong>सहेजें</strong> पर टैप करें, या इसे सीधे किसी अन्य ऐप पर भेजने के लिए <strong>साझा करें</strong> पर टैप करें।</li>
+</ol>
+<p>यदि पंक्ति से Simple Border गायब है, तो ऐप्स पर बाईं ओर स्वाइप करें और <strong>अधिक</strong> टैप करें। इसे हाथ में रखने के लिए, इसे <strong>संपादन</strong> के अंतर्गत पसंदीदा में जोड़ें। <a href="https://support.apple.com/guide/iphone/iphc572ca489/ios">शेयर मेनू के लिए Apple की मार्गदर्शिका</a> ।</p>
+<div class="comparison-grid share-examples">
+<figure>
+<img alt="मेल के ठीक दाईं ओर Simple Border आइकन के साथ फ़ोटो शेयर शीट" decoding="async" height="748" loading="lazy" src="/i/how-to/photos-share-sheet-simple-border.jpg" width="800"/>
+<figcaption>ऐप्स पंक्ति में लाल Simple Border आइकन देखें। यह स्क्रीनशॉट बर्लिन तस्वीरों के एक सेट से है।</figcaption>
+</figure>
+<figure>
+<img alt="दोनों तरफ सफेद पट्टियों वाली सड़क की तस्वीर, ऊपर सूरज की रोशनी वाला पेड़ और नीचे एक स्कूटर सवार" decoding="async" height="1200" loading="lazy" src="/i/how-to/street-photo-white-border-4x5.jpg" width="960"/>
+<figcaption>समाप्त 4:5 स्ट्रीट फोटो। बायीं और दायीं ओर की सफेद पट्टियाँ मूल की पूरी ऊंचाई के लिए जगह छोड़ती हैं।</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="crop-vs-border" class="section">
+<h2 id="crop-vs-border">क्रॉप करना बनाम बॉर्डर जोड़ना</h2>
+<p>क्रॉपिंग से फोटो का कुछ भाग हटाकर नया आकार भर दिया जाता है। इसके बजाय एक बॉर्डर पूरी छवि के लिए जगह बनाता है। इस Instagram उदाहरण में, बॉर्डर छत के विवरण और दृश्य के निचले हिस्से दोनों को दृश्यमान रखता है।</p>
+<div class="comparison-grid">
+<figure>
+<img alt="Instagram क्रॉप प्रीव्यू निचले हिस्से को काटते हुए दृश्य के शीर्ष को दिखा रहा है" height="1496" loading="lazy" src="/i/how-to/ig-no-border-top.jpg" width="800"/>
+<figcaption><strong>बिना बॉर्डर के:</strong> फोटो को क्रॉप करके फिट करने से दृश्य का हिस्सा हट जाता है।</figcaption>
+</figure>
+<figure>
+<img alt="सफ़ेद बॉर्डर के साथ वही दृश्य, छत और निचला भाग दृश्यमान रहता है" height="1496" loading="lazy" src="/i/how-to/ig-white-border.jpg" width="800"/>
+<figcaption><strong>बॉर्डर के साथ:</strong> पूरी रचना नए कैनवास के अंदर फिट बैठती है।</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="method-simple-border" class="section frame-guide">
+<h2 id="method-simple-border">Simple Border के साथ बॉर्डर जोड़ें</h2><p><small>ये ऐप के असली स्क्रीनशॉट हैं। इनमें बटन के नाम अंग्रेज़ी में हो सकते हैं।</small></p>
+<div class="frame-layout">
+<ol>
+<li><strong>Simple Border इंस्टॉल करें</strong> <br/> App Store से <a data-umami-event="app-store-download" data-umami-event-location="howto-steps" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">Simple Border</a> प्राप्त करें।</li>
+<li><strong>अपना फ़ोटो चुनें</strong> <br/> <strong>मीडिया चुनें</strong> पर टैप करें या <a href="#from-photos">फ़ोटो शेयर शीट में प्रारंभ करें</a> ।</li>
+<li><strong>एक पहलू अनुपात चुनें</strong> <br/> फोटो का आकार बनाए रखने के लिए <strong>मूल</strong> चुनें, वर्ग के लिए <strong>1:1</strong>, या पोर्ट्रेट पोस्ट के लिए <strong>4:5</strong> चुनें।</li>
+<li><strong>बॉर्डर की चौड़ाई और रंग समायोजित करें</strong> <br/> रंग चुनने के लिए रंग चक्र पर टैप करें। चौड़ाई निर्धारित करने के लिए स्लाइडर को खींचें।</li>
+<li><strong>वैकल्पिक: दूसरा बॉर्डर जोड़ें</strong> <br/> <strong>अंदरूनी बॉर्डर</strong> पर स्विच करें और चौड़ाई को <strong>0</strong> से ऊपर सेट करें। <a href="#double-borders">दो-रंग का उदाहरण देखें</a>.</li>
+<li><strong>अपनी बॉर्डर वाली फोटो निर्यात करें</strong> <br/> फोटो में फ्रेम की गई कॉपी जोड़ने के लिए <strong>सहेजें</strong> पर टैप करें, या किसी अन्य ऐप पर परिणाम भेजने के लिए <strong>साझा करें</strong> पर टैप करें।</li>
+</ol>
+<img alt="4:5 चयनित, एक सफेद बॉर्डर और फ्रेम-चौड़ाई वाले स्लाइडर के साथ Simple Border" class="editor-screen" decoding="async" height="1259" loading="lazy" src="/i/how-to/step3-4.jpeg" width="716"/>
+</div>
+</section>
+<section aria-labelledby="double-borders" class="section frame-guide">
+<h2 id="double-borders">दोहरा बॉर्डर जोड़ें</h2>
+<p>Simple Border आपको iPhone या iPad पर एक फोटो में दो बॉर्डर जोड़ने की सुविधा देता है, प्रत्येक का अपना रंग और चौड़ाई होती है।</p>
+<p>Simple Border 9.1.1 में, <strong>समान</strong> चुनें। बॉर्डर स्विच करने के लिए <strong>एए</strong> के बाईं ओर स्थित आइकन पर टैप करें।</p>
+<div class="frame-layout border-recipe">
+<ol>
+<li><strong>अंदरूनी बॉर्डर</strong><p>छोटा वर्ग नीला होने पर गहरा स्लेटी रंग चुनें और चौड़ाई सेट करें <strong>1</strong> पर।</p>
+<div aria-label="आंतरिक बॉर्डर चयनित, चारकोल रंग, स्लाइडर 1 पर" class="border-toolbar inner" role="img"><span class="layer-icon"></span> <span class="type-icon">Aa</span> <span class="color-ring"></span> <span class="width-track"></span> <span>1</span></div>
+</li>
+<li><strong>बाहरी बॉर्डर</strong><p>बड़े वर्ग को चुनने के लिए फिर टैप करें। सफ़ेद रंग चुनें और चौड़ाई सेट करें <strong>9</strong> पर।</p>
+<div aria-label="बाहरी बॉर्डर चयनित, सफ़ेद रंग, स्लाइडर 9 पर" class="border-toolbar outer" role="img"><span class="layer-icon"></span> <span class="type-icon">Aa</span> <span class="color-ring"></span> <span class="width-track"></span> <span>9</span></div>
+</li>
+</ol>
+<img alt="पतली चारकोल भीतरी सीमा और चौड़ी सफेद बाहरी सीमा वाली एक सोती हुई सफेद बिल्ली" decoding="async" height="1134" loading="lazy" src="/i/changelog/v9.0.0/charcoal-and-white.webp" width="800"/>
+</div>
+<details>
+<summary>बॉर्डर बटन नहीं मिल रहा?</summary>
+<p><strong>सेटिंग्स → दूसरा बॉर्डर</strong> चालू करें। एक बॉर्डर पर वापस जाने के लिए, आंतरिक चौड़ाई को <strong>0</strong> पर सेट करें।</p>
+<p><a href="/hi/ios-updates.html#release-9-0-0">Simple Border 9.0</a> में, मेनू से एक बॉर्डर चुनें। 9.1 और बाद के संस्करण में, एक टैप बॉर्डर स्विच करता है।</p>
+<p><strong>सेटिंग्स → सहायता → फ़्रेम ट्यूटोरियल</strong> (9.1.1) में डेमो देखें।</p>
+</details>
+</section>
+<section aria-labelledby="larger-editor" class="section">
+<h2 id="larger-editor">iPad या iPhone Duo पर बड़े संपादक का उपयोग करें</h2>
+<p>अपना फोटो, प्रारूप, बॉर्डर रंग और चौड़ाई चुनने के लिए ऊपर दिए गए समान चरणों का पालन करें। Simple Border 8.8.0 में, iPad और iPhone Duo लैंडस्केप में फोटो और एडिटिंग कंट्रोल को एक साथ दिखा सकते हैं। जब आप डिवाइस को घुमाते हैं, डुओ को खोलते हैं, या विंडो का आकार बदलते हैं तो लेआउट अनुकूल हो जाता है। उपलब्ध स्थान में परिवर्तन होने पर नियंत्रण स्थानांतरित हो सकते हैं; सहेजने से पहले फोटो पूर्वावलोकन जांचें।</p>
+<p><small><a data-umami-event="app-store-download" data-umami-event-location="howto-layout-release" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">App Store</a> पर 8.8.0 रिलीज़ नोट्स में लेआउट का वर्णन किया गया है।</small></p>
+</section>
+<section aria-labelledby="check-export" class="section">
+<h2 id="check-export">साझा करने से पहले रिज़ॉल्यूशन, मेटाडेटा और HDR जांचें</h2>
+<p>संपूर्ण संरचना को बनाए रखना और पिक्सेल आयामों को बनाए रखना दोषरहित फ़ाइल बनाने से भिन्न है। निर्यात प्रारूप और गुणवत्ता सेटिंग्स अभी भी मायने रखती हैं। पहले एक छवि सहेजें और एक बैच में समान शैली लागू करने से पहले उसका पूर्ण आकार में निरीक्षण करें।</p>
+<p>मापे गए आउटपुट आयामों और कैमरा-मेटाडेटा परिणामों के लिए, हमारा <a href="/hi/safed-photo-border-app.html#methodology">छह-ऐप फोटो निर्यात परीक्षण</a> देखें। तुलना में एक Sony ZV-E10 फ़ोटो का उपयोग किया गया है; यह प्रत्येक इनपुट या ऐप संस्करण के लिए समान परिणाम स्थापित नहीं करता है।</p>
+<p>iOS और macOS पर, Simple Border संगत फ़ोटो और वीडियो में HDR संरक्षित करने का समर्थन करता है। HDR निर्यात के लिए HDR सक्षम रखें, या HDR गोली टैप करें या SDR के लिए सेटिंग्स में <strong>हमेशा SDR में सहेजें</strong> सक्षम करें। डिस्प्ले और देखने वाला ऐप हाइलाइट्स के प्रदर्शित होने के तरीके को प्रभावित करता है। हाइलाइट्स और कैमरा विवरण की चरण-दर-चरण जांच के लिए <a href="/hi/hdr-exif-ke-saath-photo-border.html">HDR और EXIF निर्यात मार्गदर्शिका का</a> पालन करें।</p>
+</section>
+<section aria-labelledby="tips-borders" class="section">
+<h2 id="tips-borders">iPhone पर बेहतर दिखने वाले बॉर्डर के लिए युक्तियाँ</h2>
+<ul>
+<li><strong>मोटाई एक समान रखें.</strong> किसी शृंखला में समान बॉर्डर चौड़ाई का उपयोग करें ताकि आपका फ़ीड जानबूझकर दिखाई दे।</li>
+<li><strong>अपने विषय का मिलान करें.</strong> सफ़ेद बॉर्डर क्लासिक लगते हैं; रात या मूडी छवियों के लिए <a href="/hi/photo-par-kala-border.html">काले या गहरे बॉर्डर</a> बेहतर काम कर सकते हैं; ब्रांड की स्थिरता के लिए रंग बॉर्डर बहुत अच्छे होते हैं।</li>
+<li><strong>सही पक्षानुपात का प्रयोग करें.</strong> Instagram फ़ीड के लिए, वर्टिकल 4:5 को आमतौर पर वर्गाकार की तुलना में अधिक स्क्रीन स्थान मिलता है; कहानियाँ और रीलें 9:16 हैं।</li>
+<li><strong>छवि गुणवत्ता देखें.</strong> उन ऐप्स से बचें जो आपकी तस्वीर को अत्यधिक संपीड़ित करते हैं; पोस्ट करने से पहले परिणाम को पूर्ण आकार में जांच लें।</li>
+</ul>
+<p><small>Simple Border रिज़ॉल्यूशन को उच्च रखने और बॉर्डर को पिक्सेल के रूप में जोड़ने के लिए बनाया गया है, जो इसे फोटोग्राफरों, मार्केटिंग संपत्तियों और प्रिंटिंग के लिए विशेष रूप से अच्छा बनाता है।</small></p>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">संबंधित मार्गदर्शिकाएँ</h2>
+<p>क्या आप पहले सही Instagram आकार चुनना चाहते हैं? <a href="/hi/bina-crop-instagram-photo.html">Instagram फॉर्मेट गाइड</a> पढ़ें. एक पोस्ट के लिए एकाधिक फ़ोटो तैयार कर रहे हैं? <a href="/hi/iphone-instagram-carousel.html">Instagram कैरोसेल फोटो गाइड का</a> उपयोग करें। एक केंद्रित वर्कफ़्लो के लिए, देखें <a href="/hi/photo-par-kala-border.html">कि काली बॉर्डर या काली पट्टियाँ कैसे जोड़ें</a> । कोई ऐप चुनना? <a href="/hi/safed-photo-border-app.html">छह सफ़ेद बॉर्डर ऐप्स और उनके मापे गए निर्यात की</a> तुलना करें।</p>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/hi/">Simple Border</a> · सर्वाधिकार सुरक्षित.</div>
+<nav aria-label="पेज के नीचे के लिंक"><a href="/hi/#guides">गाइड</a> <a href="/hi/ios-updates.html">नए बदलाव</a> <a href="mailto:support+simpleborder@sneawo.com">सहायता</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">गोपनीयता</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">उपयोग की शर्तें</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="भाषा"><details><summary>भाषा · हिन्दी</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-add-borders-to-photos-on-iphone.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/foto-rahmen-iphone.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/anadir-bordes-fotos-iphone.html">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/ajouter-bordure-photo-iphone.html">Français</a></li>
+<li><span lang="hi" aria-current="page">हिन्दी</span></li>
+<li><a lang="ja" hreflang="ja" href="/ja/iphone-photo-frame.html">日本語</a></li>
+<li><a lang="ko" hreflang="ko" href="/ko/iphone-photo-border.html">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/adicionar-bordas-fotos-iphone.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/tilfoej-kant-til-foto-iphone.html">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/tambah-bingkai-foto-iphone.html">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/aggiungere-bordi-foto-iphone.html">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/fotorand-toevoegen-iphone.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/dodaj-ramke-do-zdjecia-iphone.html">Polski</a></li>
+<li><a lang="sv" hreflang="sv" href="/sv/lagg-till-ram-pa-foto-iphone.html">Svenska</a></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

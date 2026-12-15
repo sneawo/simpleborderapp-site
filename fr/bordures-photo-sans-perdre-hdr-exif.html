@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Ajouter des bordures sans perdre le HDR ni les données EXIF – Simple Border</title>
+<meta content="Ajoutez des bordures de photos sur iPhone ou Mac tout en préservant les reflets HDR . Téléchargez une véritable exportation HDR , découvrez les paramètres à utiliser et vérifiez les métadonnées de la caméra EXIF ." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/fr/bordures-photo-sans-perdre-hdr-exif.html" rel="canonical"/>
+<meta content="Ajouter des bordures sans perdre le HDR ni les données EXIF" property="og:title"/>
+<meta content="Un flux de travail pratique iPhone et Mac pour les bordures de photos HDR , avec des vérifications de métadonnées et un véritable exemple d'exportation." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://simpleborder.app/fr/bordures-photo-sans-perdre-hdr-exif.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="2026-10-14" property="article:published_time"/>
+<meta content="2026-11-09" property="article:modified_time"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .intro .quick-answer {
+            padding: 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(126, 231, 135, .07);
+            color: var(--fg);
+        }
+
+        .intro a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .faq {
+            margin-top: 24px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+
+        .page-title {
+            line-height: 1.15;
+        }
+        .article-meta {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 12px 0 22px;
+        }
+        .contents {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .contents a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+            border-radius: 3px;
+        }
+        .section p, .section li {
+            max-width: 74ch;
+        }
+        .steps li {
+            margin: 14px 0;
+        }
+        .evidence {
+            display: grid;
+            grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+            margin: 20px 0;
+        }
+        .evidence figure {
+            margin: 0;
+        }
+        .evidence img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+        .evidence figcaption {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        .hdr-example {
+            grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+        }
+        .hdr-example img {
+            dynamic-range-limit: no-limit;
+        }
+        .section .export-link {
+            display: inline-block;
+            max-width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+        }
+        .facts {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+            gap: 10px 16px;
+            margin: 0 0 20px;
+        }
+        .facts dt {
+            color: var(--muted);
+        }
+        .facts dd {
+            margin: 0;
+        }
+        .terms {
+            margin: 0;
+        }
+        .terms dt {
+            font-weight: 700;
+            margin-top: 16px;
+        }
+        .terms dd {
+            margin: 4px 0 0;
+            max-width: 74ch;
+        }
+        .bottom-cta .store-links {
+            margin-top: 16px;
+        }
+        .section h2 {
+            scroll-margin-top: 16px;
+        }
+        @media (max-width: 720px) {
+            .hdr-example {
+                grid-template-columns: 1fr;
+            }
+            .hdr-example figure {
+                max-width: 360px;
+                margin: 0 auto;
+            }
+        }
+        @media (max-width: 640px) {
+            .evidence {
+            grid-template-columns: 1fr;
+        }
+            .evidence figure {
+            max-width: 320px;
+            margin: 0 auto;
+        }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://simpleborder.app/fr/bordures-photo-sans-perdre-hdr-exif.html#article",
+      "headline": "Comment ajouter des bordures aux photos sans perdre les données HDR ou EXIF",
+      "description": "Un flux de travail iPhone et Mac pour les bordures de photos, avec une exportation HDR téléchargeable et un test séparé des métadonnées de l'appareil photo.",
+      "url": "https://simpleborder.app/fr/bordures-photo-sans-perdre-hdr-exif.html",
+      "mainEntityOfPage": "https://simpleborder.app/fr/bordures-photo-sans-perdre-hdr-exif.html",
+      "image": "https://simpleborder.app/i/examples/hdr-iphone-13-preview.jpg",
+      "datePublished": "2026-10-14",
+      "dateModified": "2026-11-09",
+      "author": {
+        "@type": "Organization",
+        "name": "Simple Border",
+        "url": "https://simpleborder.app/fr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Simple Border",
+        "url": "https://simpleborder.app/fr/"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://simpleborder.app/fr/bordures-photo-sans-perdre-hdr-exif.html#workflow",
+      "name": "Ajoutez une bordure de photo et vérifiez HDR et les métadonnées",
+      "description": "Cadrez une photo prise en charge dans Simple Border sur iOS ou macOS, gardez HDR activé et vérifiez le résultat enregistré.",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "Simple Border sur iOS ou macOS"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Commencez par la photo originale",
+          "text": "Choisissez une source qui contient déjà les informations HDR et les détails de la caméra que vous souhaitez conserver. Dans Photos, ouvrez l'original et faites glisser votre doigt vers le haut ou appuyez sur Infos pour vérifier les informations et l'emplacement de l'appareil photo.",
+          "url": "https://simpleborder.app/fr/bordures-photo-sans-perdre-hdr-exif.html#step-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Choisissez le cadre",
+          "text": "Ouvrez la photo dans Simple Border . Choisissez Original pour un cadre autour de la forme existante ou sélectionnez un rapport cible tel que carré ou 4:5. Définissez la couleur et la largeur de la bordure.",
+          "url": "https://simpleborder.app/fr/bordures-photo-sans-perdre-hdr-exif.html#step-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Garder HDR activé",
+          "text": "Pour une photo HDR prise en charge, laissez HDR activé dans l'éditeur. Si vous préférez les photos sans HDR , vous pouvez le désactiver en activant Toujours enregistrer en SDR dans Paramètres ou en appuyant sur la pilule HDR dans l'éditeur.",
+          "url": "https://simpleborder.app/fr/bordures-photo-sans-perdre-hdr-exif.html#step-3"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Enregistrez et vérifiez l'exportation",
+          "text": "Enregistrez la photo encadrée et lisez le message de sauvegarde ou d'exportation pour tout avis de récupération SDR . Comparez-le avec l'original. Inspectez les détails et l'emplacement de la caméra dans Photos, puis comparez les hautes lumières dans une visionneuse compatible HDR sur le même écran. Vérifiez également le fichier reçu par l'application de destination.",
+          "url": "https://simpleborder.app/fr/bordures-photo-sans-perdre-hdr-exif.html#step-4"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://simpleborder.app/fr/bordures-photo-sans-perdre-hdr-exif.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "L'ajout d'une bordure supprime-t-il les données EXIF ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cela dépend de l'application et du flux de travail d'exportation. Lors de notre test sur une seule photo d’août 2026, Simple Border a conservé les métadonnées et l’emplacement de la caméra. Commencez avec un fichier contenant les détails dont vous avez besoin, puis vérifiez l'exportation enregistrée."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un nom de fichier HEIC ou JPEG prouve-t-il que HDR est préservé ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. HEIF et JPEG peuvent transporter des données de carte de gain HDR, mais l'extension du fichier à elle seule ne confirme pas qu'il a survécu à une modification. Vérifiez la source et l'exportation enregistrée dans une visionneuse compatible HDR."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi ma photo avec bordure semble-t-elle moins lumineuse ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vérifiez que la source est HDR, que HDR est activé dans Simple Border et que Toujours enregistrer en SDR est désactivé. Comparez l'original et exportez sur le même écran dans la même application de visualisation. Une application réceptrice peut afficher un rendu SDR."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi Simple Border indique-t-il que ma photo a été enregistrée en SDR ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Simple Border 8.8.0 réessaye en SDR si une exportation HDR échoue. Lorsque la récupération réussit, l'application signale que les éléments concernés ont été enregistrés ou exportés en SDR. Ces copies sont SDR même si HDR a été sélectionné initialement. Conservez la photo HDR originale et vérifiez la copie enregistrée avant de la partager. Le message de récupération à lui seul n'identifie pas la raison pour laquelle la tentative HDR a échoué."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi HDR peut-il s'afficher sur Instagram mais paraître plat dans un aperçu du navigateur ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Deux pages peuvent afficher des rendus différents de la même photo. L'apparence HDR dépend également du format d'image, du navigateur et de l'affichage ; un écran SDR ne peut pas afficher la luminosité supplémentaire des hautes lumières HDR. Ce guide utilise un aperçu HDR redimensionné et propose séparément l'exportation de l'application inchangée. Si l'aperçu semble plat, téléchargez le JPEG en taille réelle et ouvrez-le dans Photos sur le même écran compatible HDR. Si HDR y apparaît, un aperçu plat du navigateur ne permet pas à lui seul d'établir que l'exportation a perdu HDR."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce flux de travail HDR s’applique-t-il à Android ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les commandes HDR pour les photos et vidéos décrites ici sont disponibles sur iOS et macOS. Sur Android, l’exportation de vidéos en HDR dépend de l’appareil et du codec."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-add-borders-to-photos-without-losing-hdr-or-exif.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/fotorahmen-ohne-hdr-exif-verlust.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/bordes-fotos-sin-perder-hdr-exif.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/bordures-photo-sans-perdre-hdr-exif.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/hdr-exif-ke-saath-photo-border.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/photo-border-hdr-exif.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/hdr-exif-photo-border.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/bordas-fotos-sem-perder-hdr-exif.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/fotokanter-uden-tab-af-hdr-exif.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/bordi-foto-senza-perdere-hdr-exif.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/fotoranden-zonder-verlies-hdr-exif.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/ramki-do-zdjec-bez-utraty-hdr-exif.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/fotoramar-utan-att-forlora-hdr-exif.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-add-borders-to-photos-without-losing-hdr-or-exif.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/fr/nouveautes-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Nouveau dans la version 9.0.0</span> <span class="promo-copy">Cadrez des photos et des vidéos avec une double bordure sur iPhone et iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Accueil" href="/fr/"><img alt="Icône de l’app Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/fr/">Simple Border</a></div>
+</div>
+<nav aria-label="Télécharger Simple Border" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="hdr-exif-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-hdr-exif&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Télécharger sur l’App Store"/>
+</a>
+</nav>
+</header>
+<main>
+<article>
+<h1 class="page-title">Ajouter des bordures sans perdre le HDR ni les données EXIF</h1>
+<p class="subtitle">Conservez les reflets brillants, conservez les détails de l'appareil photo et vérifiez la photo que vous enregistrez réellement.</p>
+<p class="article-meta">Écrit par le développeur de Simple Border. Mis à jour <time datetime="2026-11-09">le 9 novembre 2026</time>. Flux de travail HDR : iOS et macOS.</p>
+<section aria-label="Réponse rapide" class="intro">
+<p class="quick-answer"><strong>Réponse rapide :</strong> ouvrez une photo HDR prise en charge dans Simple Border sur iPhone ou Mac, choisissez votre bordure et laissez HDR activé lors de l'enregistrement. Si vous préférez les photos sans HDR, vous pouvez le désactiver en activant <strong>Toujours enregistrer en SDR</strong> dans Paramètres. Pour conserver les détails de l'appareil photo EXIF, commencez par la photo originale et vérifiez le résultat enregistré. HDR et EXIF sont des propriétés distinctes : vérifiez les deux avant de partager.</p>
+<p>Simple Border a introduit les exportations de photos et de vidéos HDR sur iOS et macOS dans <a href="/fr/nouveautes-ios.html#release-8-7-0">la version 8.7.0</a>. Le flux de travail ci-dessous utilise ces contrôles. Voir une véritable exportation HDR et un test distinct de métadonnées et de résolution plus bas.</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="hdr-exif-intro" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-hdr-exif&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Télécharger sur l’App Store"/>
+</a></div>
+</section>
+<nav aria-label="Sur cette page" class="contents"><a href="#workflow">Étapes d’exportation</a> Exemple <a href="#hdr-and-exif">HDR et EXIF</a> <a href="#hdr-example">Exemple HDR</a> <a href="#export-example">Test des métadonnées</a> <a href="#verify-export">Vérifier le résultat</a> <a href="#faq">Questions fréquentes</a></nav>
+<section aria-labelledby="workflow" class="section">
+<h2 id="workflow">Ajoutez la bordure et conservez les détails dont vous avez besoin</h2>
+<ol class="steps">
+<li id="step-1"><strong>Commencez par la photo originale.</strong> Choisissez une source qui contient déjà les informations HDR et les détails de la caméra que vous souhaitez conserver. Dans Photos, ouvrez l'original et faites glisser votre doigt vers le haut ou appuyez sur Infos pour vérifier les informations et l'emplacement de l'appareil photo.</li>
+<li id="step-2"><strong>Choisissez le cadre.</strong> Ouvrez la photo dans Simple Border. Choisissez Original pour un cadre autour de la forme existante ou sélectionnez un rapport cible tel que carré ou 4:5. Définissez la couleur et la largeur de la bordure.</li>
+<li id="step-3"><strong>Gardez HDR activé.</strong> Pour une photo HDR prise en charge, laissez HDR activé dans l'éditeur. Si vous préférez les photos sans HDR, vous pouvez le désactiver en activant Toujours enregistrer en SDR dans Paramètres ou en appuyant sur le bouton HDR dans l'éditeur.</li>
+<li id="step-4"><strong>Enregistrez et vérifiez l'exportation.</strong> Enregistrez la photo encadrée et lisez le message de sauvegarde ou d'exportation pour tout avis de récupération SDR. Comparez-le avec l'original. Inspectez les détails et l'emplacement de la caméra dans Photos, puis comparez les hautes lumières dans une visionneuse compatible HDR sur le même écran. Vérifiez également le fichier reçu par l'application de destination.</li>
+</ol>
+<p>Sur Mac, le même choix HDR/SDR s'applique. Utilisez la fenêtre Informations de Photos pour comparer la source et la photo enregistrée. Pour une introduction plus complète au choix des ratios et des couleurs, consultez le <a href="/fr/ajouter-bordure-photo-iphone.html">guide des bordures iPhone</a>.</p>
+</section>
+<section aria-labelledby="hdr-and-exif" class="section">
+<h2 id="hdr-and-exif">HDR, EXIF et résolution signifient des choses différentes</h2>
+<dl class="terms">
+<dt>HDR : comment sont affichés les hautes lumières</dt>
+<dd>Une plage dynamique élevée peut afficher des ciels lumineux, des reflets et des lumières au-delà de la plage SDR normale sur un écran compatible. Les données d’image HDR et une visionneuse qui les prend en charge sont toutes deux importantes. Certaines photos contiennent une image SDR ainsi que des informations supplémentaires sur la carte de gain HDR.</dd>
+<dt>EXIF : informations sur la photographie</dt>
+<dd>Le modèle d'appareil photo, l'objectif, les paramètres d'exposition et la durée de capture décrivent comment la photo a été prise. Les champs GPS peuvent enregistrer l'endroit où l'image a été prise. Conserver ces champs n'établit pas que l'image est toujours HDR.</dd>
+<dt>Résolution : les dimensions en pixels</dt>
+<dd>Une bordure ajoute une toile autour de la photo, afin que le fichier fini puisse avoir des dimensions plus grandes. La conservation des dimensions en pixels est distincte de la conservation HDR ou des métadonnées et ne prouve pas qu'un fichier nouvellement encodé est sans perte.</dd>
+</dl>
+<p><small>Pour connaître le comportement du format HDR sous-jacent, consultez <a href="https://developer.apple.com/videos/play/wwdc2024/10177/" rel="noopener" target="_blank">la présentation des images HDR</a> d'Apple.</small></p>
+</section>
+<section aria-labelledby="hdr-example" class="section">
+<h2 id="hdr-example">Un véritable export HDR depuis Simple Border</h2>
+<p>Cette photo iPhone 13 a été encadrée et exportée avec Simple Border. Le développeur a vérifié visuellement son apparence HDR sur un écran de MacBook et un iPhone le 14 octobre 2026.</p>
+<div class="evidence hdr-example">
+<figure>
+<picture>
+<source srcset="/i/examples/hdr-iphone-13-preview.avif" type="image/avif"/>
+<img alt="Photo iPhone bordée de blanc d'une baie turquoise avec des bateaux, encadrée par des pins ombragés" decoding="async" height="1200" loading="lazy" src="/i/examples/hdr-iphone-13-preview.jpg" width="960"/>
+</picture>
+<figcaption>Aperçu HDR optimisé, 960 × 1 200. Les navigateurs et écrans compatibles affichent les hautes lumières HDR ; d'autres configurations affichent le rendu SDR.</figcaption>
+</figure>
+<div>
+<dl class="facts">
+<dt>Caméra</dt><dd>iPhone</dd>
+<dt>Exportation encadrée</dt><dd>3395 × 4244 pixels</dd>
+<dt>Fichier en taille réelle</dt><dd>JPEG, 6,2 Mo</dd>
+<dt>Carte de gain HDR</dt><dd>Présent à l'export</dd>
+<dt>Contrôle visuel</dt><dd>MacBook et iPhone</dd>
+</dl>
+<p><a aria-describedby="hdr-viewing-note" class="export-link" data-umami-event="hdr-export-download" download="simple-border-hdr-iphone-13.jpg" href="/i/examples/hdr-iphone-13-export.jpg">Télécharger la photo HDR en taille réelle · 6,2 Mo</a></p>
+<p id="hdr-viewing-note">Si HDR n'apparaît pas dans votre navigateur, téléchargez le JPEG original et ouvrez-le dans Photos sur iPhone ou Mac, ou dans une autre visionneuse compatible HDR sur un écran compatible. <a href="#hdr-browser-faq">Pourquoi HDR peut-il être différent sur Instagram et dans un navigateur ?</a></p>
+<p><small>L'aperçu fait environ 138 Ko au format HDR AVIF, avec un repli JPEG de carte de gain de 350 Ko. L'exportation inchangée de 6,2 Mo n'est téléchargée que lorsque vous la choisissez.</small></p>
+</div>
+</div>
+<p><small>L'aperçu Web a été redimensionné et réencodé à partir de l'image de l'exportation et de la carte de gain HDR. Il s'agit d'une photo exportée et d'une vérification visuelle par le développeur, plutôt que d'une comparaison contrôlée avec la capture originale. La construction de l'application, les versions des visualiseurs et les modèles d'affichage exacts n'ont pas été enregistrés.</small></p>
+</section>
+<section aria-labelledby="export-example" class="section">
+<h2 id="export-example">Un véritable export photo : dimensions et métadonnées</h2>
+<p>Dans notre comparaison d'août 2026, nous avons utilisé une image <strong>2422 × 3633</strong> provenant d'un flux de travail Sony ZV-E10 RAW et avons demandé une <strong>image 4:5 avec une bordure blanche de 5 %</strong>. L’exportation Simple Border enregistrée a conservé les métadonnées et l’emplacement de la caméra.</p>
+<div class="evidence">
+<figure>
+<img alt="Photo de fleur Sony ZV-E10 encadrée par Simple Border avec une bordure blanche 4:5" height="1550" loading="lazy" src="/i/comparisons/simple-border-sony-zv-e10-test.jpg" width="1240"/>
+<figcaption>Aperçu JPEG redimensionné, 1240 × 1550. Il illustre la composition ; il ne s'agit pas d'une démonstration HDR ou de l'exportation mesurée originale.</figcaption>
+</figure>
+<div>
+<dl class="facts">
+<dt>Image source</dt><dd>2422 × 3633 pixels</dd>
+<dt>Exportation encadrée</dt><dd>3059 × 3824 pixels</dd>
+<dt>Taille du fichier enregistré</dt><dd>1,1 Mo</dd>
+<dt>Métadonnées de la caméra</dt><dd>Gardé</dd>
+<dt>Emplacement</dt><dd>Gardé</dd>
+<dt>HDR</dt><dd>Non mesuré dans ce test</dd>
+</dl>
+<p>Lisez la <a href="/fr/meilleures-apps-bordures-blanches.html#methodology">méthode de comparaison et de test en six applications</a> pour les mesures enregistrées.</p>
+<p><small>Il s’agit d’une entrée et d’une exportation enregistrée. Le test publié n'a pas enregistré les numéros de build de l'application, le modèle de l'appareil ou la version du système d'exploitation. Utilisez votre propre photo source pour vérifier le résultat de votre flux de travail.</small></p>
+</div>
+</div>
+<p>Conservez votre fichier RAW ou appareil photo original ainsi que la copie encadrée. Une image encadrée est une nouvelle exportation ; sa toile plus grande ne remplace pas la capture originale.</p>
+</section>
+<section aria-labelledby="verify-export" class="section">
+<h2 id="verify-export">Vérifiez la photo enregistrée avant de l'envoyer</h2>
+<h3>Vérifiez les détails et l'emplacement de la caméra</h3>
+<p>Sur iPhone, ouvrez l'original dans Photos et <strong>faites glisser votre doigt vers le haut ou appuyez sur Infos</strong>. Notez l'appareil photo, l'objectif, l'heure de capture et l'emplacement disponibles. Ouvrez la photo encadrée enregistrée et comparez les mêmes champs. Sur Mac, sélectionnez la photo dans Photos et cliquez sur <strong>Info</strong>.</p>
+<p>Attendez-vous uniquement aux champs présents dans la source. Une photo sans données GPS ne peut pas conserver un emplacement enregistré qui n'a jamais été là. Une légende ou une date de bibliothèque modifiée manuellement est également différente des métadonnées de caméra intégrées.</p>
+<h3>Vérifiez HDR sur le même écran</h3>
+<p>Lisez d'abord le message de sauvegarde ou d'exportation de l'application. Un <a href="#hdr-sdr-recovery">avis de récupération SDR</a> signifie que la copie concernée a été exportée en SDR, même si HDR a été sélectionné.</p>
+<p>Comparez l'original et exportez-le dans une visionneuse compatible HDR sur le même écran, avec les mêmes conditions de visualisation. Si la copie avec bordure semble plate, vérifiez d'abord le choix HDR dans Simple Border et le paramètre <strong>Toujours enregistrer en SDR</strong>. Vérifiez ensuite si l'application de visualisation prend en charge HDR. La comparaison visuelle est une première vérification utile et non une certification du format de fichier.</p>
+<h3>Vérifiez le fichier après le partage</h3>
+<p>Inspectez la copie reçue via votre itinéraire de partage prévu, pas seulement la copie dans Photos. L'application ou le service récepteur peut convertir l'image ou supprimer les métadonnées. Pour une version SDR cohérente, choisissez explicitement SDR dans Simple Border et vérifiez cette version enregistrée avant de la publier.</p>
+<p>Si vous préférez omettre la localisation, les options de partage de Photos vous permettent de désactiver <strong>la localisation</strong> pour le partage. Conserver les paramètres de l'appareil photo et choisir de partager ou non les informations GPS sont des décisions distinctes.</p>
+</section>
+<section aria-labelledby="faq" class="section faq">
+<h2 id="faq">Questions fréquemment posées</h2>
+<div class="faq-item">
+<h3>L'ajout d'une bordure supprime-t-il les données EXIF ?</h3>
+<p>Cela dépend de l'application et du flux de travail d'exportation. Lors de notre test sur une seule photo d’août 2026, Simple Border a conservé les métadonnées et l’emplacement de la caméra. Commencez avec un fichier contenant les détails dont vous avez besoin, puis vérifiez l'exportation enregistrée.</p>
+</div>
+<div class="faq-item">
+<h3>Un nom de fichier HEIC ou JPEG prouve-t-il que HDR est préservé ?</h3>
+<p>Non. HEIF et JPEG peuvent transporter des données de carte de gain HDR, mais l'extension du fichier à elle seule ne confirme pas qu'il a survécu à une modification. Vérifiez la source et l'exportation enregistrée dans une visionneuse compatible HDR.</p>
+</div>
+<div class="faq-item">
+<h3>Pourquoi ma photo avec bordure semble-t-elle moins lumineuse ?</h3>
+<p>Vérifiez que la source est HDR, que HDR est activé dans Simple Border et que Toujours enregistrer en SDR est désactivé. Comparez l'original et exportez sur le même écran dans la même application de visualisation. Une application réceptrice peut afficher un rendu SDR.</p>
+</div>
+<div class="faq-item">
+<h3 id="hdr-sdr-recovery">Pourquoi Simple Border indique-t-il que ma photo a été enregistrée en SDR ?</h3>
+<p>Simple Border 8.8.0 réessaye en SDR si une exportation HDR échoue. Lorsque la récupération réussit, l'application signale que les éléments concernés ont été enregistrés ou exportés en SDR. Ces copies sont SDR même si HDR a été sélectionné initialement. Conservez la photo HDR originale et vérifiez la copie enregistrée avant de la partager. Le message de récupération à lui seul n'identifie pas la raison pour laquelle la tentative HDR a échoué.</p>
+<p>Consultez les <a href="/fr/nouveautes-ios.html#release-8-8-0">notes de version 8.8.0</a> pour connaître le comportement des nouvelles tentatives SDR.</p>
+</div>
+<div class="faq-item">
+<h3 id="hdr-browser-faq">Pourquoi HDR peut-il s'afficher sur Instagram mais paraître plat dans un aperçu du navigateur ?</h3>
+<p>Deux pages peuvent afficher des rendus différents de la même photo. L'apparence HDR dépend également du format d'image, du navigateur et de l'affichage ; un écran SDR ne peut pas afficher la luminosité supplémentaire des hautes lumières HDR. Ce guide utilise un aperçu HDR redimensionné et propose séparément l'exportation de l'application inchangée. Si l'aperçu semble plat, téléchargez le JPEG en taille réelle et ouvrez-le dans Photos sur le même écran compatible HDR. Si HDR y apparaît, un aperçu plat du navigateur ne permet pas à lui seul d'établir que l'exportation a perdu HDR.</p>
+<p><a href="https://webkit.org/blog/17333/webkit-features-in-safari-26-0/" rel="noopener" target="_blank">WebKit explique la prise en charge des images HDR et les contrôles de rendu dans Safari</a>.</p>
+</div>
+<div class="faq-item">
+<h3>Ce flux de travail HDR s’applique-t-il à Android ?</h3>
+<p>Les commandes HDR pour les photos et vidéos décrites ici sont disponibles sur iOS et macOS. Sur Android, l’exportation de vidéos en HDR dépend de l’appareil et du codec.</p>
+<p><a href="/fr/nouveautes-android.html">Nouveautés sur Android</a>.</p>
+</div>
+</section>
+<section aria-labelledby="sources" class="section">
+<h2 id="sources">Sources et guides associés</h2>
+<ul>
+<li><a href="/fr/nouveautes-ios.html#release-8-7-0">Notes de version de Simple Border 8.7.0</a> : contrôles d'exportation HDR sur iOS et macOS.</li>
+<li><a href="/fr/nouveautes-ios.html#release-8-8-0">Notes de version de Simple Border 8.8.0</a> : nouvelle tentative SDR et notification après un échec d'exportation HDR.</li>
+<li><a href="/fr/meilleures-apps-bordures-blanches.html#methodology">Notre comparatif d'export de photos</a> : l'exemple de métadonnées enregistrées et de résolution.</li>
+<li><a href="https://support.apple.com/guide/iphone/iph0edb9c18f/ios" rel="noopener" target="_blank">Apple : consulter les informations photo et vidéo sur iPhone</a>.</li>
+<li><a href="https://support.apple.com/guide/personal-safety/ips0d7a5df82/web" rel="noopener" target="_blank">Apple : gérer les métadonnées de localisation dans Photos</a>.</li>
+<li><a href="https://developer.apple.com/videos/play/wwdc2024/10177/" rel="noopener" target="_blank">Apple : comportement des images HDR et cartes de gain</a>.</li>
+</ul>
+<p>Pour un look particulier, suivez le <a href="/fr/ajouter-bordures-noires-photo.html">guide à bordure noire</a>. Pour une publication sociale, choisissez une toile avec le <a href="/fr/photos-instagram-sans-recadrage.html">guide des formats Instagram</a>.</p>
+</section>
+<section aria-labelledby="get-simple-border" class="section bottom-cta">
+<h2 id="get-simple-border">Conservez la photo entière, puis vérifiez l'export</h2>
+<p>Choisissez une bordure, gardez HDR activé pour les médias pris en charge et enregistrez une copie avec Simple Border sur iPhone, iPad ou Mac Apple-silicon.</p>
+<div aria-label="Télécharger Simple Border" class="store-links"><a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="hdr-exif-bottom" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-hdr-exif&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Télécharger sur l’App Store"/>
+</a></div>
+</section>
+</article>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/fr/">Simple Border</a> · Tous droits réservés.</div>
+<nav aria-label="Navigation de pied de page"><a href="/fr/#guides">Guides</a> <a href="/fr/nouveautes-ios.html">Nouveautés</a> <a href="mailto:support+simpleborder@sneawo.com">Assistance</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Confidentialité</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Conditions d’utilisation</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="Langue"><details><summary>Langue · Français</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-add-borders-to-photos-without-losing-hdr-or-exif.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/fotorahmen-ohne-hdr-exif-verlust.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/bordes-fotos-sin-perder-hdr-exif.html">Español</a></li>
+<li><span lang="fr" aria-current="page">Français</span></li>
+<li><a lang="hi" hreflang="hi" href="/hi/hdr-exif-ke-saath-photo-border.html">हिन्दी</a></li>
+<li><a lang="ja" hreflang="ja" href="/ja/photo-border-hdr-exif.html">日本語</a></li>
+<li><a lang="ko" hreflang="ko" href="/ko/hdr-exif-photo-border.html">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/bordas-fotos-sem-perder-hdr-exif.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/fotokanter-uden-tab-af-hdr-exif.html">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/bordi-foto-senza-perdere-hdr-exif.html">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/fotoranden-zonder-verlies-hdr-exif.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/ramki-do-zdjec-bez-utraty-hdr-exif.html">Polski</a></li>
+<li><a lang="sv" hreflang="sv" href="/sv/fotoramar-utan-att-forlora-hdr-exif.html">Svenska</a></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

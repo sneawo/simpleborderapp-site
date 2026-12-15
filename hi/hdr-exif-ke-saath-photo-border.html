@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>HDR और EXIF डेटा बनाए रखते हुए फ़ोटो में बॉर्डर लगाएँ – Simple Border</title>
+<meta content="HDR हाइलाइट्स को संरक्षित करते हुए iPhone या Mac पर फोटो बॉर्डर जोड़ें। वास्तविक HDR निर्यात डाउनलोड करें, जानें कि किन सेटिंग्स का उपयोग करना है, और EXIF कैमरा मेटाडेटा जांचें।" name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/hi/hdr-exif-ke-saath-photo-border.html" rel="canonical"/>
+<meta content="HDR और EXIF डेटा बनाए रखते हुए फ़ोटो में बॉर्डर लगाएँ" property="og:title"/>
+<meta content="मेटाडेटा जांच और वास्तविक निर्यात उदाहरण के साथ HDR फोटो बॉर्डर के लिए एक व्यावहारिक iPhone और मैक वर्कफ़्लो।" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://simpleborder.app/hi/hdr-exif-ke-saath-photo-border.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="2026-10-14" property="article:published_time"/>
+<meta content="2026-11-09" property="article:modified_time"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .intro .quick-answer {
+            padding: 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(126, 231, 135, .07);
+            color: var(--fg);
+        }
+
+        .intro a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .faq {
+            margin-top: 24px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+        }
+
+        .page-title {
+            line-height: 1.15;
+        }
+        .article-meta {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 12px 0 22px;
+        }
+        .contents {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .contents a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+            border-radius: 3px;
+        }
+        .section p, .section li {
+            max-width: 74ch;
+        }
+        .steps li {
+            margin: 14px 0;
+        }
+        .evidence {
+            display: grid;
+            grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+            margin: 20px 0;
+        }
+        .evidence figure {
+            margin: 0;
+        }
+        .evidence img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+        .evidence figcaption {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        .hdr-example {
+            grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+        }
+        .hdr-example img {
+            dynamic-range-limit: no-limit;
+        }
+        .section .export-link {
+            display: inline-block;
+            max-width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+        }
+        .facts {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+            gap: 10px 16px;
+            margin: 0 0 20px;
+        }
+        .facts dt {
+            color: var(--muted);
+        }
+        .facts dd {
+            margin: 0;
+        }
+        .terms {
+            margin: 0;
+        }
+        .terms dt {
+            font-weight: 700;
+            margin-top: 16px;
+        }
+        .terms dd {
+            margin: 4px 0 0;
+            max-width: 74ch;
+        }
+        .bottom-cta .store-links {
+            margin-top: 16px;
+        }
+        .section h2 {
+            scroll-margin-top: 16px;
+        }
+        @media (max-width: 720px) {
+            .hdr-example {
+                grid-template-columns: 1fr;
+            }
+            .hdr-example figure {
+                max-width: 360px;
+                margin: 0 auto;
+            }
+        }
+        @media (max-width: 640px) {
+            .evidence {
+            grid-template-columns: 1fr;
+        }
+            .evidence figure {
+            max-width: 320px;
+            margin: 0 auto;
+        }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://simpleborder.app/hi/hdr-exif-ke-saath-photo-border.html#article",
+      "headline": "HDR या EXIF डेटा खोए बिना फ़ोटो में बॉर्डर कैसे जोड़ें",
+      "description": "डाउनलोड करने योग्य HDR निर्यात और एक अलग कैमरा मेटाडेटा परीक्षण के साथ फोटो बॉर्डर के लिए एक iPhone और मैक वर्कफ़्लो।",
+      "url": "https://simpleborder.app/hi/hdr-exif-ke-saath-photo-border.html",
+      "mainEntityOfPage": "https://simpleborder.app/hi/hdr-exif-ke-saath-photo-border.html",
+      "image": "https://simpleborder.app/i/examples/hdr-iphone-13-preview.jpg",
+      "datePublished": "2026-10-14",
+      "dateModified": "2026-11-09",
+      "author": {
+        "@type": "Organization",
+        "name": "Simple Border",
+        "url": "https://simpleborder.app/hi/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Simple Border",
+        "url": "https://simpleborder.app/hi/"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://simpleborder.app/hi/hdr-exif-ke-saath-photo-border.html#workflow",
+      "name": "एक फोटो बॉर्डर जोड़ें और HDR और मेटाडेटा जांचें",
+      "description": "iOS या macOS पर Simple Border में समर्थित फोटो को फ्रेम करें, HDR सक्षम रखें और सहेजे गए परिणाम को सत्यापित करें।",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "iOS या macOS पर Simple Border"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "मूल फ़ोटो से प्रारंभ करें",
+          "text": "ऐसा स्रोत चुनें जिसमें पहले से ही HDR जानकारी और कैमरा विवरण मौजूद हों जिन्हें आप रखना चाहते हैं। फ़ोटो में, मूल को खोलें और उसके कैमरे की जानकारी और स्थान की जांच करने के लिए ऊपर की ओर स्वाइप करें या जानकारी पर टैप करें।",
+          "url": "https://simpleborder.app/hi/hdr-exif-ke-saath-photo-border.html#step-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "फ़्रेम चुनें",
+          "text": "फोटो को Simple Border में खोलें। मौजूदा आकृति के चारों ओर एक फ्रेम के लिए मूल चुनें, या वर्ग या 4:5 जैसे लक्ष्य अनुपात का चयन करें। बॉर्डर का रंग और चौड़ाई सेट करें.",
+          "url": "https://simpleborder.app/hi/hdr-exif-ke-saath-photo-border.html#step-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "HDR सक्षम रखें",
+          "text": "समर्थित HDR फ़ोटो के लिए, संपादक में HDR सक्षम छोड़ें। यदि आप HDR बिना तस्वीरें पसंद करते हैं, तो आप सेटिंग्स में हमेशा SDR के रूप में सेव को सक्षम करके या संपादक में HDR गोली को टैप करके इसे बंद कर सकते हैं।",
+          "url": "https://simpleborder.app/hi/hdr-exif-ke-saath-photo-border.html#step-3"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "निर्यात सहेजें और जांचें",
+          "text": "बॉर्डर वाली फोटो को सेव करें और किसी भी SDR रिकवरी नोटिस के लिए सेव या एक्सपोर्ट संदेश पढ़ें। इसकी तुलना मूल से करें. फ़ोटो में कैमरा विवरण और स्थान का निरीक्षण करें, फिर उसी डिस्प्ले पर HDR -सक्षम व्यूअर में हाइलाइट्स की तुलना करें। गंतव्य ऐप द्वारा प्राप्त फ़ाइल की भी जाँच करें।",
+          "url": "https://simpleborder.app/hi/hdr-exif-ke-saath-photo-border.html#step-4"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://simpleborder.app/hi/hdr-exif-ke-saath-photo-border.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "क्या बॉर्डर जोड़ने से EXIF डेटा हट जाता है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "यह ऐप और निर्यात वर्कफ़्लो पर निर्भर करता है। हमारे अगस्त 2026 के एकल-फोटो परीक्षण में, Simple Border कैमरा मेटाडेटा और स्थान रखा। एक फ़ाइल से प्रारंभ करें जिसमें आपके लिए आवश्यक विवरण हों, फिर सहेजे गए निर्यात की जाँच करें।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "क्या HEIC या JPEG फ़ाइल नाम साबित करता है कि HDR संरक्षित है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "नहीं, HEIF और JPEG HDR गेन-मैप डेटा ले जा सकते हैं, लेकिन फ़ाइल एक्सटेंशन अकेले इसकी पुष्टि नहीं करता है कि यह एक संपादन से बच गया है। HDR -सक्षम व्यूअर में स्रोत और सहेजे गए निर्यात की जांच करें।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "मेरी बॉर्डर वाली फ़ोटो कम चमकीली क्यों दिखती है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "जांचें कि स्रोत HDR है, HDR Simple Border में सक्षम है, और हमेशा SDR बंद होने पर सेव करें। मूल की तुलना करें और एक ही देखने वाले ऐप में एक ही डिस्प्ले पर निर्यात करें। एक प्राप्तकर्ता ऐप एक SDR प्रतिपादन दिखा सकता है।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Simple Border यह क्यों कहता है कि मेरी तस्वीर SDR में सहेजी गई थी?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "यदि HDR निर्यात विफल हो जाता है तो Simple Border 8.8.0 SDR में पुनः प्रयास करता है। जब पुनर्प्राप्ति सफल हो जाती है, तो ऐप रिपोर्ट करता है कि प्रभावित आइटम SDR में सहेजे गए या निर्यात किए गए थे। वे प्रतियां SDR हैं, भले ही प्रारंभ में HDR चयन किया गया हो। मूल HDR फोटो रखें और साझा करने से पहले सहेजी गई कॉपी की जांच करें। अकेले पुनर्प्राप्ति संदेश यह नहीं पहचानता कि HDR प्रयास विफल क्यों हुआ।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "HDR Instagram में क्यों दिख सकता है लेकिन ब्राउज़र पूर्वावलोकन में सपाट दिखता है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "दो पेज एक ही फोटो की अलग-अलग प्रस्तुतियाँ प्रदर्शित कर सकते हैं। HDR स्वरूप छवि प्रारूप, ब्राउज़र और डिस्प्ले पर भी निर्भर करता है; एक SDR स्क्रीन HDR हाइलाइट्स की अतिरिक्त चमक नहीं दिखा सकती है। यह मार्गदर्शिका एक संशोधित HDR पूर्वावलोकन का उपयोग करती है और अपरिवर्तित ऐप निर्यात को अलग से प्रदान करती है। यदि पूर्वावलोकन सपाट दिखता है, तो पूर्ण आकार का JPEG डाउनलोड करें और इसे उसी HDR सक्षम डिस्प्ले पर फ़ोटो में खोलें। यदि HDR वहां दिखाई देता है, तो केवल एक फ्लैट ब्राउज़र पूर्वावलोकन यह स्थापित नहीं करता है कि निर्यात ने HDR खो दिया है।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "क्या यह HDR वर्कफ़्लो Android पर लागू होता है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "यहाँ बताए गए फ़ोटो और वीडियो के HDR कंट्रोल iOS और macOS पर उपलब्ध हैं। Android पर HDR वीडियो एक्सपोर्ट डिवाइस और कोडेक पर निर्भर करता है।"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-add-borders-to-photos-without-losing-hdr-or-exif.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/fotorahmen-ohne-hdr-exif-verlust.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/bordes-fotos-sin-perder-hdr-exif.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/bordures-photo-sans-perdre-hdr-exif.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/hdr-exif-ke-saath-photo-border.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/photo-border-hdr-exif.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/hdr-exif-photo-border.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/bordas-fotos-sem-perder-hdr-exif.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/fotokanter-uden-tab-af-hdr-exif.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/bordi-foto-senza-perdere-hdr-exif.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/fotoranden-zonder-verlies-hdr-exif.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/ramki-do-zdjec-bez-utraty-hdr-exif.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/fotoramar-utan-att-forlora-hdr-exif.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-add-borders-to-photos-without-losing-hdr-or-exif.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/hi/ios-updates.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">9.0.0 में नए</span> <span class="promo-copy">iPhone और iPad पर डबल बॉर्डर के साथ फ़ोटो और वीडियो फ़्रेम करें।</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="होम पर जाएँ" href="/hi/"><img alt="Simple Border ऐप का आइकन" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/hi/">Simple Border</a></div>
+</div>
+<nav aria-label="Simple Border डाउनलोड करें" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="hdr-exif-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-hdr-exif&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="App Store से डाउनलोड करें"/>
+</a>
+</nav>
+</header>
+<main>
+<article>
+<h1 class="page-title">HDR और EXIF डेटा बनाए रखते हुए फ़ोटो में बॉर्डर लगाएँ</h1>
+<p class="subtitle">उज्ज्वल हाइलाइट्स रखें, कैमरा विवरण बनाए रखें, और उस फोटो की जांच करें जिसे आप वास्तव में सहेजते हैं।</p>
+<p class="article-meta">Simple Border के डेवलपर द्वारा लिखित। <time datetime="2026-11-09">9 नवंबर, 2026 को</time> अपडेट किया गया। HDR वर्कफ़्लो: आईओएस और मैकओएस।</p>
+<section aria-label="संक्षिप्त जवाब" class="intro">
+<p class="quick-answer"><strong>त्वरित उत्तर:</strong> iPhone या Mac पर Simple Border में समर्थित HDR फोटो खोलें, अपना बॉर्डर चुनें और सेव करते समय HDR सक्षम छोड़ दें। यदि आप HDR बिना तस्वीरें पसंद करते हैं, तो आप सेटिंग्स में <strong>हमेशा SDR में सहेजें</strong> सक्षम करके इसे बंद कर सकते हैं। EXIF कैमरा विवरण बनाए रखने के लिए, मूल फ़ोटो से प्रारंभ करें और सहेजे गए परिणाम की जांच करें। HDR और EXIF अलग-अलग गुण हैं: साझा करने से पहले दोनों को सत्यापित करें।</p>
+<p>Simple Border <a href="/hi/ios-updates.html#release-8-7-0">संस्करण 8.7.0</a> में iOS और macOS पर HDR फोटो और वीडियो निर्यात की शुरुआत की। नीचे दिया गया वर्कफ़्लो उन नियंत्रणों का उपयोग करता है। एक वास्तविक HDR निर्यात और एक अलग मेटाडेटा और रिज़ॉल्यूशन परीक्षण देखें।</p>
+<div class="store-links intro-store"><a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="hdr-exif-intro" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-hdr-exif&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="App Store से डाउनलोड करें"/>
+</a></div>
+</section>
+<nav aria-label="इस पेज पर" class="contents"><a href="#workflow">एक्सपोर्ट के चरण</a> <a href="#hdr-and-exif">HDR और EXIF में अंतर</a> <a href="#hdr-example">HDR का उदाहरण</a> <a href="#export-example">मेटाडेटा की जाँच</a> <a href="#verify-export">नतीजे की जाँच करें</a> <a href="#faq">आम सवाल</a></nav>
+<section aria-labelledby="workflow" class="section">
+<h2 id="workflow">बॉर्डर जोड़ें और आवश्यक विवरण रखें</h2>
+<ol class="steps">
+<li id="step-1"><strong>मूल फ़ोटो से प्रारंभ करें.</strong> ऐसा स्रोत चुनें जिसमें पहले से ही HDR जानकारी और कैमरा विवरण मौजूद हों जिन्हें आप रखना चाहते हैं। फ़ोटो में, मूल को खोलें और उसके कैमरे की जानकारी और स्थान की जांच करने के लिए ऊपर की ओर स्वाइप करें या जानकारी पर टैप करें।</li>
+<li id="step-2"><strong>फ़्रेम चुनें.</strong> फोटो को Simple Border में खोलें। मौजूदा आकृति के चारों ओर एक फ्रेम के लिए मूल चुनें, या वर्ग या 4:5 जैसे लक्ष्य अनुपात का चयन करें। बॉर्डर का रंग और चौड़ाई सेट करें.</li>
+<li id="step-3"><strong>HDR सक्षम रखें.</strong> समर्थित HDR फ़ोटो के लिए, संपादक में HDR सक्षम छोड़ें। यदि आप HDR बिना तस्वीरें पसंद करते हैं, तो आप सेटिंग्स में हमेशा SDR के रूप में सेव को सक्षम करके या संपादक में HDR गोली को टैप करके इसे बंद कर सकते हैं।</li>
+<li id="step-4"><strong>निर्यात सहेजें और जांचें.</strong> बॉर्डर वाली फोटो को सेव करें और किसी भी SDR रिकवरी नोटिस के लिए सेव या एक्सपोर्ट संदेश पढ़ें। इसकी तुलना मूल से करें. फ़ोटो में कैमरा विवरण और स्थान का निरीक्षण करें, फिर उसी डिस्प्ले पर HDR -सक्षम व्यूअर में हाइलाइट्स की तुलना करें। गंतव्य ऐप द्वारा प्राप्त फ़ाइल की भी जाँच करें।</li>
+</ol>
+<p>Mac पर, वही HDR/SDR विकल्प लागू होता है। स्रोत और सहेजे गए फ़ोटो की तुलना करने के लिए फ़ोटो की जानकारी विंडो का उपयोग करें। अनुपात और रंग चुनने के विस्तृत परिचय के लिए, <a href="/hi/iphone-par-photo-border.html">iPhone बॉर्डर गाइड</a> देखें।</p>
+</section>
+<section aria-labelledby="hdr-and-exif" class="section">
+<h2 id="hdr-and-exif">HDR, EXIF और रिज़ॉल्यूशन का अलग-अलग मतलब है</h2>
+<dl class="terms">
+<dt>HDR : हाइलाइट्स कैसे प्रदर्शित होते हैं</dt>
+<dd>उच्च गतिशील रेंज एक संगत डिस्प्ले पर सामान्य SDR रेंज से परे उज्ज्वल आकाश, प्रतिबिंब और रोशनी दिखा सकती है। HDR छवि डेटा और एक दर्शक जो इसका समर्थन करता है, दोनों मायने रखते हैं। कुछ तस्वीरों में SDR छवि और अतिरिक्त HDR गेन-मैप जानकारी होती है।</dd>
+<dt>EXIF : तस्वीर के बारे में जानकारी</dt>
+<dd>कैमरा मॉडल, लेंस, एक्सपोज़र सेटिंग्स और कैप्चर समय बताते हैं कि फोटो कैसे बनाई गई थी। GPS फ़ील्ड रिकॉर्ड कर सकते हैं कि इसे कहाँ ले जाया गया था। इन फ़ील्ड्स को रखने से यह स्थापित नहीं होता है कि छवि अभी भी HDR है।</dd>
+<dt>रिज़ॉल्यूशन: पिक्सेल आयाम</dt>
+<dd>एक बॉर्डर फोटो के चारों ओर कैनवास जोड़ता है, ताकि तैयार फ़ाइल में बड़े आयाम हो सकें। पिक्सेल आयाम रखना HDR या मेटाडेटा रखने से अलग है, और यह साबित नहीं करता है कि नई एन्कोड की गई फ़ाइल दोषरहित है।</dd>
+</dl>
+<p><small>अंतर्निहित HDR प्रारूप व्यवहार के लिए, Apple का <a href="https://developer.apple.com/videos/play/wwdc2024/10177/" rel="noopener" target="_blank">HDR छवि अवलोकन</a> देखें।</small></p>
+</section>
+<section aria-labelledby="hdr-example" class="section">
+<h2 id="hdr-example">Simple Border से एक वास्तविक HDR निर्यात</h2>
+<p>इस iPhone 13 फोटो को Simple Border के साथ फ्रेम और एक्सपोर्ट किया गया था। डेवलपर ने 14 अक्टूबर, 2026 को मैकबुक स्क्रीन और iPhone पर इसकी HDR उपस्थिति की जांच की।</p>
+<div class="evidence hdr-example">
+<figure>
+<picture>
+<source srcset="/i/examples/hdr-iphone-13-preview.avif" type="image/avif"/>
+<img alt="छायादार देवदार के पेड़ों से घिरी नौकाओं के साथ फ़िरोज़ा खाड़ी की सफेद सीमा वाली iPhone तस्वीर" decoding="async" height="1200" loading="lazy" src="/i/examples/hdr-iphone-13-preview.jpg" width="960"/>
+</picture>
+<figcaption>अनुकूलित HDR पूर्वावलोकन, 960 × 1200। संगत ब्राउज़र और डिस्प्ले HDR हाइलाइट्स दिखाते हैं; अन्य सेटअप SDR प्रतिपादन दिखाते हैं।</figcaption>
+</figure>
+<div>
+<dl class="facts">
+<dt>कैमरा</dt><dd>iPhone 13</dd>
+<dt>फ़्रेमयुक्त निर्यात</dt><dd>3395 × 4244 पिक्सेल</dd>
+<dt>पूर्ण आकार की फ़ाइल</dt><dd>JPEG, 6.2 एमबी</dd>
+<dt>HDR लाभ मानचित्र</dt><dd>निर्यात में मौजूद</dd>
+<dt>दृश्य जांच</dt><dd>मैकबुक और iPhone</dd>
+</dl>
+<p><a aria-describedby="hdr-viewing-note" class="export-link" data-umami-event="hdr-export-download" download="simple-border-hdr-iphone-13.jpg" href="/i/examples/hdr-iphone-13-export.jpg">पूर्ण आकार की HDR फोटो डाउनलोड करें · 6.2 एमबी</a></p>
+<p id="hdr-viewing-note">यदि HDR आपके ब्राउज़र में दिखाई नहीं देता है, तो मूल JPEG डाउनलोड करें और इसे iPhone या मैक पर फ़ोटो में खोलें, या संगत डिस्प्ले पर किसी अन्य HDR -सक्षम व्यूअर में खोलें। <a href="#hdr-browser-faq">Instagram और ब्राउज़र में HDR अलग क्यों दिख सकता है?</a></p>
+<p><small>पूर्वावलोकन HDR AVIF प्रारूप में लगभग 138 केबी का है, जिसमें 350 केबी गेन-मैप JPEG फ़ॉलबैक है। अपरिवर्तित 6.2 एमबी निर्यात केवल तभी डाउनलोड होता है जब आप इसे चुनते हैं।</small></p>
+</div>
+</div>
+<p><small>वेब पूर्वावलोकन का आकार बदला गया और निर्यात की छवि और HDR गेन मैप से पुनः एन्कोड किया गया। यह मूल कैप्चर के साथ नियंत्रित तुलना के बजाय एक निर्यात की गई तस्वीर और डेवलपर द्वारा एक दृश्य जांच है। ऐप निर्माण, व्यूअर संस्करण और सटीक डिस्प्ले मॉडल रिकॉर्ड नहीं किए गए थे।</small></p>
+</section>
+<section aria-labelledby="export-example" class="section">
+<h2 id="export-example">एक वास्तविक फोटो निर्यात: आयाम और मेटाडेटा</h2>
+<p>हमारी अगस्त 2026 की तुलना में, हमने Sony ZV-E10 RAW वर्कफ़्लो से <strong>2422 × 3633</strong> छवि का उपयोग किया और <strong>5% सफेद बॉर्डर के साथ 4:5 फ्रेम का</strong> अनुरोध किया। रिकॉर्ड किए गए Simple Border एक्सपोर्ट में कैमरा मेटाडेटा और स्थान रखा गया।</p>
+<div class="evidence">
+<figure>
+<img alt="Sony ZV-E10 फूल फोटो को सफेद 4:5 बॉर्डर के साथ Simple Border द्वारा फ्रेम किया गया है" height="1550" loading="lazy" src="/i/comparisons/simple-border-sony-zv-e10-test.jpg" width="1240"/>
+<figcaption>JPEG पूर्वावलोकन का आकार बदला गया, 1240 × 1550। यह रचना को दर्शाता है; यह HDR प्रदर्शन या मूल मापा गया निर्यात नहीं है।</figcaption>
+</figure>
+<div>
+<dl class="facts">
+<dt>स्रोत छवि</dt><dd>2422 × 3633 पिक्सेल</dd>
+<dt>फ़्रेमयुक्त निर्यात</dt><dd>3059 × 3824 पिक्सेल</dd>
+<dt>रिकॉर्ड की गई फ़ाइल का आकार</dt><dd>1.1 एमबी</dd>
+<dt>कैमरा मेटाडेटा</dt><dd>रखा</dd>
+<dt>जगह</dt><dd>रखा</dd>
+<dt>HDR</dt><dd>इस परीक्षण में मापा नहीं गया</dd>
+</dl>
+<p>रिकॉर्ड किए गए मापों के लिए <a href="/hi/safed-photo-border-app.html#methodology">छह-ऐप तुलना और परीक्षण विधि</a> पढ़ें।</p>
+<p><small>यह एक इनपुट और एक रिकॉर्ड किया गया निर्यात है। प्रकाशित परीक्षण में ऐप बिल्ड नंबर, डिवाइस मॉडल या ओएस संस्करण रिकॉर्ड नहीं किया गया। अपने वर्कफ़्लो के परिणाम को सत्यापित करने के लिए अपने स्वयं के स्रोत फ़ोटो का उपयोग करें।</small></p>
+</div>
+</div>
+<p>अपनी मूल रॉ या कैमरा फ़ाइल के साथ-साथ बॉर्डर वाली प्रति भी रखें। फ़्रेमयुक्त छवि एक नया निर्यात है; इसका बड़ा कैनवास मूल कैप्चर को प्रतिस्थापित नहीं करता है।</p>
+</section>
+<section aria-labelledby="verify-export" class="section">
+<h2 id="verify-export">सेव की गई फोटो को भेजने से पहले जांच लें</h2>
+<h3>कैमरे का विवरण और स्थान जांचें</h3>
+<p>iPhone पर, फ़ोटो में मूल खोलें और <strong>ऊपर की ओर स्वाइप करें या जानकारी टैप करें</strong> । उपलब्ध कैमरा, लेंस, कैप्चर समय और स्थान पर ध्यान दें। सहेजे गए बॉर्डर वाले फ़ोटो को खोलें और समान फ़ील्ड की तुलना करें। Mac पर, फ़ोटो में फ़ोटो चुनें और <strong>जानकारी</strong> पर क्लिक करें।</p>
+<p>केवल उन फ़ील्ड्स की अपेक्षा करें जो स्रोत में मौजूद हैं। GPS डेटा के बिना एक फोटो उस रिकॉर्ड किए गए स्थान को बरकरार नहीं रख सकता जो वहां कभी था ही नहीं। एक कैप्शन या मैन्युअल रूप से संपादित लाइब्रेरी तिथि भी एम्बेडेड कैमरा मेटाडेटा से भिन्न होती है।</p>
+<h3>उसी डिस्प्ले पर HDR जांचें</h3>
+<p>पहले ऐप का सेव या एक्सपोर्ट संदेश पढ़ें। <a href="#hdr-sdr-recovery">SDR पुनर्प्राप्ति नोटिस</a> का मतलब है कि प्रभावित प्रतिलिपि SDR में निर्यात की गई थी, भले ही HDR चयन किया गया हो।</p>
+<p>मूल की तुलना करें और समान दृश्य स्थितियों के साथ एक ही डिस्प्ले पर HDR -सक्षम व्यूअर में निर्यात करें। यदि बॉर्डर वाली कॉपी सपाट दिखती है, तो पहले Simple Border में HDR विकल्प और <strong>हमेशा SDR में सहेजें</strong> जांच करें। फिर जांचें कि देखने वाला ऐप HDR का समर्थन करता है या नहीं। दृश्य तुलना एक उपयोगी पहली जाँच है, फ़ाइल-प्रारूप प्रमाणीकरण नहीं।</p>
+<h3>शेयर करने के बाद फ़ाइल को जांचें</h3>
+<p>अपने इच्छित साझाकरण मार्ग के माध्यम से प्राप्त प्रतिलिपि का निरीक्षण करें, न कि केवल फ़ोटो में प्रतिलिपि का। प्राप्तकर्ता ऐप या सेवा छवि को परिवर्तित कर सकती है या मेटाडेटा हटा सकती है। सुसंगत SDR संस्करण के लिए, Simple Border में स्पष्ट रूप से SDR चुनें और पोस्ट करने से पहले उस सहेजे गए संस्करण की जांच करें।</p>
+<p>यदि आप स्थान छोड़ना पसंद करते हैं, तो फ़ोटो के साझा विकल्प आपको साझा करने के लिए <strong>स्थान को</strong> बंद करने देते हैं। कैमरा सेटिंग रखना और GPS जानकारी साझा करना है या नहीं यह चुनना अलग-अलग निर्णय हैं।</p>
+</section>
+<section aria-labelledby="faq" class="section faq">
+<h2 id="faq">अक्सर पूछे जाने वाले प्रश्नों</h2>
+<div class="faq-item">
+<h3>क्या बॉर्डर जोड़ने से EXIF डेटा हट जाता है?</h3>
+<p>यह ऐप और निर्यात वर्कफ़्लो पर निर्भर करता है। हमारे अगस्त 2026 के एकल-फोटो परीक्षण में, Simple Border कैमरा मेटाडेटा और स्थान रखा। एक फ़ाइल से प्रारंभ करें जिसमें आपके लिए आवश्यक विवरण हों, फिर सहेजे गए निर्यात की जाँच करें।</p>
+</div>
+<div class="faq-item">
+<h3>क्या HEIC या JPEG फ़ाइल नाम साबित करता है कि HDR संरक्षित है?</h3>
+<p>नहीं, HEIF और JPEG HDR गेन-मैप डेटा ले जा सकते हैं, लेकिन फ़ाइल एक्सटेंशन अकेले इसकी पुष्टि नहीं करता है कि यह एक संपादन से बच गया है। HDR -सक्षम व्यूअर में स्रोत और सहेजे गए निर्यात की जांच करें।</p>
+</div>
+<div class="faq-item">
+<h3>मेरी बॉर्डर वाली फ़ोटो कम चमकीली क्यों दिखती है?</h3>
+<p>जांचें कि स्रोत HDR है, HDR Simple Border में सक्षम है, और हमेशा SDR बंद होने पर सेव करें। मूल की तुलना करें और एक ही देखने वाले ऐप में एक ही डिस्प्ले पर निर्यात करें। एक प्राप्तकर्ता ऐप एक SDR प्रतिपादन दिखा सकता है।</p>
+</div>
+<div class="faq-item">
+<h3 id="hdr-sdr-recovery">Simple Border यह क्यों कहता है कि मेरी तस्वीर SDR में सहेजी गई थी?</h3>
+<p>यदि HDR निर्यात विफल हो जाता है तो Simple Border 8.8.0 SDR में पुनः प्रयास करता है। जब पुनर्प्राप्ति सफल हो जाती है, तो ऐप रिपोर्ट करता है कि प्रभावित आइटम SDR में सहेजे गए या निर्यात किए गए थे। वे प्रतियां SDR हैं, भले ही प्रारंभ में HDR चयन किया गया हो। मूल HDR फोटो रखें और साझा करने से पहले सहेजी गई कॉपी की जांच करें। अकेले पुनर्प्राप्ति संदेश यह नहीं पहचानता कि HDR प्रयास विफल क्यों हुआ।</p>
+<p>SDR पुनः प्रयास व्यवहार के लिए <a href="/hi/ios-updates.html#release-8-8-0">8.8.0 रिलीज़ नोट</a> देखें।</p>
+</div>
+<div class="faq-item">
+<h3 id="hdr-browser-faq">HDR Instagram में क्यों दिख सकता है लेकिन ब्राउज़र पूर्वावलोकन में सपाट दिखता है?</h3>
+<p>दो पेज एक ही फोटो की अलग-अलग प्रस्तुतियाँ प्रदर्शित कर सकते हैं। HDR स्वरूप छवि प्रारूप, ब्राउज़र और डिस्प्ले पर भी निर्भर करता है; एक SDR स्क्रीन HDR हाइलाइट्स की अतिरिक्त चमक नहीं दिखा सकती है। यह मार्गदर्शिका एक संशोधित HDR पूर्वावलोकन का उपयोग करती है और अपरिवर्तित ऐप निर्यात को अलग से प्रदान करती है। यदि पूर्वावलोकन सपाट दिखता है, तो पूर्ण आकार का JPEG डाउनलोड करें और इसे उसी HDR सक्षम डिस्प्ले पर फ़ोटो में खोलें। यदि HDR वहां दिखाई देता है, तो केवल एक फ्लैट ब्राउज़र पूर्वावलोकन यह स्थापित नहीं करता है कि निर्यात ने HDR खो दिया है।</p>
+<p><a href="https://webkit.org/blog/17333/webkit-features-in-safari-26-0/" rel="noopener" target="_blank">WebKit Safari में HDR छवि समर्थन और रेंडरिंग नियंत्रणों की व्याख्या करता है</a> ।</p>
+</div>
+<div class="faq-item">
+<h3>क्या यह HDR वर्कफ़्लो Android पर लागू होता है?</h3>
+<p>यहाँ बताए गए फ़ोटो और वीडियो के HDR कंट्रोल iOS और macOS पर उपलब्ध हैं। Android पर HDR वीडियो एक्सपोर्ट डिवाइस और कोडेक पर निर्भर करता है।</p>
+<p><a href="/hi/android-updates.html">Android के अपडेट</a> ।</p>
+</div>
+</section>
+<section aria-labelledby="sources" class="section">
+<h2 id="sources">स्रोत और संबंधित मार्गदर्शिकाएँ</h2>
+<ul>
+<li><a href="/hi/ios-updates.html#release-8-7-0">Simple Border 8.7.0 रिलीज़ नोट्स</a> : iOS और macOS पर HDR निर्यात नियंत्रण।</li>
+<li><a href="/hi/ios-updates.html#release-8-8-0">Simple Border 8.8.0 रिलीज नोट्स</a> : असफल HDR निर्यात के बाद SDR पुनः प्रयास और अधिसूचना।</li>
+<li><a href="/hi/safed-photo-border-app.html#methodology">हमारी फोटो निर्यात तुलना</a> : रिकॉर्ड किया गया मेटाडेटा और रिज़ॉल्यूशन उदाहरण।</li>
+<li><a href="https://support.apple.com/guide/iphone/iph0edb9c18f/ios" rel="noopener" target="_blank">Apple: iPhone पर फ़ोटो और वीडियो जानकारी देखें</a>.</li>
+<li><a href="https://support.apple.com/guide/personal-safety/ips0d7a5df82/web" rel="noopener" target="_blank">Apple: फ़ोटो में स्थान मेटाडेटा प्रबंधित करें</a> ।</li>
+<li><a href="https://developer.apple.com/videos/play/wwdc2024/10177/" rel="noopener" target="_blank">एप्पल: HDR छवि व्यवहार और लाभ मानचित्र</a> ।</li>
+</ul>
+<p>किसी विशेष लुक के लिए, <a href="/hi/photo-par-kala-border.html">ब्लैक-बॉर्डर गाइड का</a> पालन करें। किसी सामाजिक पोस्ट के लिए, <a href="/hi/bina-crop-instagram-photo.html">Instagram प्रारूप गाइड</a> वाला एक कैनवास चुनें।</p>
+</section>
+<section aria-labelledby="get-simple-border" class="section bottom-cta">
+<h2 id="get-simple-border">पूरी फ़ोटो रखें, फिर निर्यात की जाँच करें</h2>
+<p>एक बॉर्डर चुनें, समर्थित मीडिया के लिए HDR सक्षम रखें, और iPhone, iPad या Apple-Silicon Mac पर Simple Border के साथ एक कॉपी सेव करें।</p>
+<div aria-label="Simple Border डाउनलोड करें" class="store-links"><a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="hdr-exif-bottom" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-hdr-exif&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="App Store से डाउनलोड करें"/>
+</a></div>
+</section>
+</article>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/hi/">Simple Border</a> · सर्वाधिकार सुरक्षित.</div>
+<nav aria-label="पेज के नीचे के लिंक"><a href="/hi/#guides">गाइड</a> <a href="/hi/ios-updates.html">नए बदलाव</a> <a href="mailto:support+simpleborder@sneawo.com">सहायता</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">गोपनीयता</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">उपयोग की शर्तें</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="भाषा"><details><summary>भाषा · हिन्दी</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-add-borders-to-photos-without-losing-hdr-or-exif.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/fotorahmen-ohne-hdr-exif-verlust.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/bordes-fotos-sin-perder-hdr-exif.html">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/bordures-photo-sans-perdre-hdr-exif.html">Français</a></li>
+<li><span lang="hi" aria-current="page">हिन्दी</span></li>
+<li><a lang="ja" hreflang="ja" href="/ja/photo-border-hdr-exif.html">日本語</a></li>
+<li><a lang="ko" hreflang="ko" href="/ko/hdr-exif-photo-border.html">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/bordas-fotos-sem-perder-hdr-exif.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/fotokanter-uden-tab-af-hdr-exif.html">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/bordi-foto-senza-perdere-hdr-exif.html">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/fotoranden-zonder-verlies-hdr-exif.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/ramki-do-zdjec-bez-utraty-hdr-exif.html">Polski</a></li>
+<li><a lang="sv" hreflang="sv" href="/sv/fotoramar-utan-att-forlora-hdr-exif.html">Svenska</a></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Aggiungere un bordo nero o bande nere a una foto – Simple Border</title>
+<meta content="Aggiungi un bordo nero o bande nere a una foto senza ritagliarla. Guarda i due esempi in Simple Border." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/it/aggiungere-bordi-neri-foto.html" rel="canonical"/>
+<meta content="Aggiungere un bordo nero o bande nere a una foto" property="og:title"/>
+<meta content="Aggiungi un bordo nero o bande nere a una foto senza ritagliarla. Guarda i due esempi in Simple Border." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://simpleborder.app/it/aggiungere-bordi-neri-foto.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/how-to/black-bars-example.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            background: linear-gradient(90deg, rgba(126, 231, 135, .12), rgba(11, 11, 12, .75));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, .2), rgba(11, 11, 12, .7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy,
+        .subtitle {
+            color: var(--muted);
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store {
+            margin-top: 18px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(30px, 6vw, 48px);
+            line-height: 1.12;
+            letter-spacing: -.5px;
+        }
+
+        .subtitle {
+            margin: 0 0 22px;
+            font-size: 17px;
+        }
+
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 22px;
+        }
+
+        .section h3 {
+            margin: 20px 0 8px;
+            font-size: 18px;
+        }
+
+        .section p {
+            margin: 0 0 12px;
+        }
+
+        .section ol,
+        .section ul {
+            margin: 0 0 12px 20px;
+            padding: 0;
+        }
+
+        .section li {
+            margin: 8px 0;
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .guide-image {
+            display: block;
+            width: min(100%, 340px);
+            height: auto;
+            max-height: 620px;
+            margin: 18px auto;
+            object-fit: cover;
+            object-position: top;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .comparison-grid figure {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .comparison-grid img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .comparison-grid figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+        }
+
+        .comparison-grid strong {
+            display: block;
+            color: var(--fg);
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-item h3,
+        .faq-item p {
+            margin: 0 0 6px;
+        }
+
+        .bottom-cta {
+            text-align: center;
+        }
+
+        .bottom-cta .store-links {
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 40px 0 16px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .wrap {
+                padding: 20px;
+            }
+
+            .comparison-grid {
+                gap: 10px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Come aggiungere un bordo nero o barre nere a una foto",
+  "description": "Istruzioni dettagliate per aggiungere un bordo nero, una cornice nera o barre nere a una foto senza ritagliarla.",
+  "dateModified": "2026-11-29",
+  "image": "https://simpleborder.app/i/how-to/black-border-color-picker.jpg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone o telefono Android"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Apri una foto",
+      "text": "Apri Simple Border e scegli la foto che desideri incorniciare."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Scegli un formato",
+      "text": "Seleziona Originale per una cornice su ogni lato oppure scegli quadrato, 4:5 o 9:16 per creare barre nere adatte a un formato specifico."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Seleziona il nero",
+      "text": "Apri il selettore colori e seleziona il nero come colore del bordo."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Regola il bordo",
+      "text": "Aumenta le dimensioni della cornice per un bordo su ogni lato. Imposta la dimensione del fotogramma su 0 quando desideri solo barre nere nello spazio inutilizzato creato dalle proporzioni selezionate."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Esporta la foto",
+      "text": "Salva o condividi l'immagine completata. Simple Border aggiunge il bordo in pixel senza ritagliare la composizione originale."
+    }
+  ],
+  "inLanguage": "it"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Come faccio ad aggiungere un bordo nero a una foto su iPhone o Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Apri la foto in Simple Border , scegli le proporzioni, seleziona il nero nel selettore colori, regola la larghezza del bordo ed esporta l'immagine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Come faccio ad aggiungere barre nere senza ritagliare la foto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Scegli le proporzioni di output di cui hai bisogno, imposta il colore del bordo su nero e imposta la dimensione della cornice su 0. Simple Border riempie solo lo spazio inutilizzato con barre nere invece di ingrandire o ritagliare la foto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "L'aggiunta di una cornice nera riduce la qualità dell'immagine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border aggiunge pixel attorno alla foto anziché ritagliarne la composizione. Il mantenimento delle dimensioni in pixel non garantisce un file senza perdite: il formato di esportazione e le impostazioni di qualità influiscono comunque sull'immagine salvata. Confronta le dimensioni e i metadati misurati nel nostro test di esportazione di foto , quindi esamina un'immagine salvata a grandezza naturale prima di esportare un batch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso aggiungere bordi neri ai video?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SÌ. Lo stesso colore del bordo, proporzioni e flusso di lavoro di esportazione funziona con i video supportati."
+      }
+    }
+  ],
+  "inLanguage": "it"
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-add-black-borders-to-photos.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/schwarze-fotoraender.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/anadir-bordes-negros-fotos.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/ajouter-bordures-noires-photo.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/photo-par-kala-border.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/black-photo-border.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/black-photo-border.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/adicionar-bordas-pretas-fotos.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/sort-kant-om-foto.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/tambah-bingkai-hitam-foto.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/aggiungere-bordi-neri-foto.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/zwarte-rand-om-foto.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/dodaj-czarna-ramke-do-zdjecia.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/lagg-till-svart-ram-pa-foto.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-add-black-borders-to-photos.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/it/novita-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Novità della versione 9.0.0</span> <span class="promo-copy">Aggiungi un doppio bordo a foto e video su iPhone e iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Vai alla home" href="/it/"><img alt="Icona dell’app Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/it/">Simple Border</a></div>
+</div>
+<nav aria-label="Scarica Simple Border" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Scarica su App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Scarica su Google Play"/>
+</a>
+</nav>
+</header>
+<main>
+<h1 class="page-title">Aggiungere un bordo nero o bande nere a una foto</h1>
+<p class="subtitle" id="quick-answer-title">Su iPhone o Android, apri la tua foto in Simple Border e scegli il nero nel selettore colori. Aumenta le dimensioni della cornice per aggiungere nero su tutti e quattro i lati. Per aggiungere barre sopra e sotto una foto orizzontale, scegli una tela quadrata e imposta la dimensione della cornice su 0.</p>
+<section aria-label="Due impostazioni del bordo nero sulla stessa foto" id="border-vs-bars">
+<div class="comparison-grid">
+<figure>
+<img alt="Una foto costiera su una tela quadrata con spazio nero su tutti e quattro i lati" height="1280" src="/i/how-to/black-frame-example.jpg" width="1280"/>
+<figcaption><strong>Cornice nera su tutti e quattro i lati</strong> Scegli Quadrato e aumenta le dimensioni della cornice finché non viene visualizzato il nero anche a sinistra e a destra.</figcaption>
+</figure>
+<figure>
+<img alt="La stessa costa si estende ai bordi sinistro e destro, con barre nere sopra e sotto" height="1280" src="/i/how-to/black-bars-example.jpg" width="1280"/>
+<figcaption><strong>Barre nere sopra e sotto</strong> Scegli Quadrato e lascia la dimensione della cornice su 0. L'intera larghezza della foto riempie la tela.</figcaption>
+</figure>
+</div>
+<p id="choose-black-border">Per mantenere la forma originale della foto, scegli <strong>Originale</strong> e aumenta le dimensioni della cornice. Per le barre accanto a un ritratto, scegli una tela più ampia e lascia la dimensione su <strong>0</strong>. Se la tela e la foto hanno la stessa forma non c'è spazio per le barre.</p>
+<div aria-label="Scarica Simple Border" class="store-links intro-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-intro" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Scarica su App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-intro" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Scarica su Google Play"/>
+</a>
+</div>
+</section>
+<section aria-labelledby="black-border-steps" class="section">
+<h2 id="black-border-steps">Aggiungi un bordo nero con Simple Border</h2>
+<ol>
+<li><strong>Apri una foto.</strong> Avvia Simple Border e scegli la foto o il video che desideri incorniciare.</li>
+<li><strong>Scegli un formato.</strong> Utilizza Originale per una cornice attorno a ogni lato oppure seleziona quadrato, 4:5 o 9:16 quando la foto deve adattarsi a un formato specifico.</li>
+<li><strong>Seleziona il nero.</strong> Apri il selettore colori e scegli il nero per il bordo solido.</li>
+<li><strong>Imposta la dimensione della cornice.</strong> Aumentalo per un bordo nero su ogni lato. Impostalo su <strong>0</strong> quando desideri solo barre nere nello spazio inutilizzato creato dalle proporzioni selezionate.</li>
+<li><strong>Esportare.</strong> Salva l'immagine finita o condividila direttamente. L'app aggiunge il bordo come pixel invece di tagliarlo nella foto originale.</li>
+</ol>
+<p>Utilizzi Android? Segui la <a href="/it/aggiungere-bordi-foto-android.html">guida sui bordi fotografici di Android</a>, incluso <a href="/it/aggiungere-bordi-foto-android.html#android-saved-exports">dove trovare foto e video salvati</a>.</p>
+<img alt="Selezione del nero in Simple Border durante l'anteprima delle barre nere attorno a una foto orizzontale" class="guide-image" height="1280" loading="lazy" src="/i/how-to/black-border-color-picker.jpg" width="591"/>
+</section>
+<section aria-labelledby="aspect-ratio" class="section">
+<h2 id="aspect-ratio">Scegli il formato giusto</h2>
+<ul>
+<li><strong>Originale:</strong> aggiunge una cornice nera uniforme senza modificare la forma della foto.</li>
+<li><strong>Quadrato ( 1:1 ):</strong> utile per post social quadrati e dimensioni del carosello coerenti.</li>
+<li><strong>Ritratto ( 4:5 ):</strong> riempie più spazio verticale nel feed Instagram.</li>
+<li><strong>Verticale ( 9:16 ):</strong> prepara i media orizzontali o quadrati per storie, bobine e altri posizionamenti a schermo intero.</li>
+</ul>
+<p>Per le barre nere, scegli il rapporto target e imposta la dimensione del fotogramma su <strong>0</strong>. Simple Border riempie la tela inutilizzata di nero invece di ingrandire l'immagine, in modo che i dettagli importanti rimangano nella cornice.</p>
+</section>
+<section aria-labelledby="other-styles" class="section">
+<h2 id="other-styles">Colori suggeriti e bordi sfumati</h2>
+<p>Il nero non è l’unica opzione. Il selettore colori può suggerire i colori che già appaiono nella tua foto, il che aiuta il bordo a sentirsi connesso all'immagine. Puoi anche passare da un colore a tinta unita a un bordo sfumato quando vuoi che lo spazio vuoto sembri un'estensione della foto.</p>
+<p>Per una galleria o un portfolio coerente, utilizza lo stesso bordo nero solido su un set. Per storie o video, la sfocatura può sembrare più coinvolgente evitando comunque il ritaglio.</p>
+</section>
+<section aria-labelledby="black-border-faq" class="section">
+<h2 id="black-border-faq">Domande frequenti</h2>
+<div class="faq-item">
+<h3>Come faccio ad aggiungere un bordo nero a una foto su iPhone o Android?</h3>
+<p>Apri la foto in Simple Border, scegli le proporzioni, seleziona il nero nel selettore colori, regola la larghezza del bordo ed esporta l'immagine.</p>
+</div>
+<div class="faq-item">
+<h3>Come faccio ad aggiungere barre nere senza ritagliare la foto?</h3>
+<p>Scegli le proporzioni di output di cui hai bisogno, imposta il colore del bordo su nero e imposta la dimensione della cornice su 0. Simple Border riempie solo lo spazio inutilizzato con barre nere invece di ingrandire o ritagliare la foto.</p>
+</div>
+<div class="faq-item">
+<h3>L'aggiunta di una cornice nera riduce la qualità dell'immagine?</h3>
+<p>Simple Border aggiunge pixel attorno alla foto anziché ritagliarne la composizione. Il mantenimento delle dimensioni in pixel non garantisce un file senza perdite: il formato di esportazione e le impostazioni di qualità influiscono comunque sull'immagine salvata. Confronta le dimensioni e i metadati misurati nel nostro <a href="/it/migliori-app-bordi-bianchi.html#methodology">test di esportazione di foto</a>, quindi esamina un'immagine salvata a grandezza naturale prima di esportare un batch.</p>
+</div>
+<div class="faq-item">
+<h3>Posso aggiungere bordi neri ai video?</h3>
+<p>SÌ. Lo stesso colore del bordo, proporzioni e flusso di lavoro di esportazione funziona con i video supportati.</p>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Guide correlate</h2>
+<p>Per un flusso di lavoro generale iPhone, leggi <a href="/it/aggiungere-bordi-foto-iphone.html">come aggiungere bordi alle foto su iPhone</a>. Se stai preparando un post, confronta le dimensioni nella <a href="/it/foto-instagram-senza-ritaglio.html">guida ai formati Instagram</a> o prepara più immagini con la <a href="/it/carosello-instagram-iphone.html">guida carosello</a>. Per le cornici bianche e i confronti tra le esportazioni, consulta <a href="/it/migliori-app-bordi-bianchi.html">sei app con bordi bianchi a confronto</a>.</p>
+</section>
+<section aria-labelledby="try-simple-border" class="section bottom-cta">
+<h2 id="try-simple-border">Aggiungi un bordo nero senza ritagliare</h2>
+<p>Scarica Simple Border, scegli il nero ed esporta una foto incorniciata pulita in pochi tocchi.</p>
+<div aria-label="Scarica Simple Border" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-bottom" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Scarica su App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-bottom" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Scarica su Google Play"/>
+</a>
+</div>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/it/">Simple Border</a> · Tutti i diritti riservati.</div>
+<nav aria-label="Navigazione a piè di pagina"><a href="/it/#guides">Guide</a> <a href="/it/novita-ios.html">Novità</a> <a href="mailto:support+simpleborder@sneawo.com">Assistenza</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Privacy</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Condizioni d’uso</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="Lingua"><details><summary>Lingua · Italiano</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-add-black-borders-to-photos.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/schwarze-fotoraender.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/anadir-bordes-negros-fotos.html">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/ajouter-bordures-noires-photo.html">Français</a></li>
+<li><a lang="hi" hreflang="hi" href="/hi/photo-par-kala-border.html">हिन्दी</a></li>
+<li><a lang="ja" hreflang="ja" href="/ja/black-photo-border.html">日本語</a></li>
+<li><a lang="ko" hreflang="ko" href="/ko/black-photo-border.html">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/adicionar-bordas-pretas-fotos.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/sort-kant-om-foto.html">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/tambah-bingkai-hitam-foto.html">Bahasa Indonesia</a></li>
+<li><span lang="it" aria-current="page">Italiano</span></li>
+<li><a lang="nl" hreflang="nl" href="/nl/zwarte-rand-om-foto.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/dodaj-czarna-ramke-do-zdjecia.html">Polski</a></li>
+<li><a lang="sv" hreflang="sv" href="/sv/lagg-till-svart-ram-pa-foto.html">Svenska</a></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

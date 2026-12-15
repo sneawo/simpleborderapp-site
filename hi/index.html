@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>iPhone और Android पर फ़ोटो और वीडियो में बॉर्डर लगाएँ – Simple Border</title>
+<meta content="फ़ोटो और वीडियो में बिना काट-छांट किए काले, सफ़ेद या कस्टम बॉर्डर और काली पट्टियाँ जोड़ें। Simple Border iPhone , iPad , Mac और Android पर काम करता है।" name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/hi/" rel="canonical"/>
+<meta content="iPhone और Android पर फ़ोटो और वीडियो में बॉर्डर लगाएँ" property="og:title"/>
+<meta content="iPhone और Android पर फ़ोटो और वीडियो में बिना काट-छांट किए काले, सफ़ेद या कस्टम बॉर्डर और काली पट्टियाँ जोड़ें।" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://simpleborder.app/hi/" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<!-- Smart App Banner (iOS Safari) -->
+<meta content="app-id=6451375021, affiliate-data=pt=124097192&amp;ct=website-home&amp;mt=8" name="apple-itunes-app"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 32px;
+            align-items: start;
+            padding: 40px 0 24px;
+        }
+
+        .hero h2 {
+            font-size: clamp(28px, 6vw, 56px);
+            line-height: 1.1;
+            margin: 0 0 16px;
+            letter-spacing: -.5px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            margin-top: 0;
+            font-size: 18px;
+        }
+
+        .badges {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .hero-store .store-badge img {
+            height: 54px;
+        }
+
+        .hero-store {
+            margin-top: 24px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .hero-gallery {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            display: grid;
+            gap: 12px;
+            align-content: start;
+        }
+
+        .card::before {
+            content: "";
+            display: block;
+            width: 32px;
+            height: 3px;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .shot {
+            border-radius: 0;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            background: #201d24;
+            aspect-ratio: 4 / 5;
+            display: grid;
+            place-items: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .shot.square {
+            aspect-ratio: 1 / 1;
+        }
+
+        .shot img,
+        .shot video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-gallery.single {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-demo {
+            aspect-ratio: auto;
+            height: auto;
+            max-height: 382px;
+            overflow: visible;
+        }
+
+        .hero-demo video {
+            width: 100%;
+            height: auto;
+            max-height: 382px;
+            object-fit: contain;
+        }
+
+        .examples {
+            margin: 48px 0;
+        }
+
+        .examples p {
+            margin: 4px 0 20px;
+            color: var(--muted);
+        }
+
+        .examples .hero-gallery {
+            align-items: center;
+        }
+
+        .features {
+            margin: 26px 0;
+        }
+
+        .features .card::before {
+            display: none;
+        }
+
+        .features .card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-icon {
+            flex: none;
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            color: var(--accent);
+        }
+
+        .features ul {
+            margin: 0;
+            padding-left: 16px;
+            color: var(--muted);
+        }
+
+        .black-border-section {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(240px, .85fr);
+            gap: 32px;
+            align-items: center;
+            margin: 48px 0;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: linear-gradient(135deg, #151517, #101014);
+        }
+
+        .black-border-section h2 {
+            margin: 0 0 12px;
+            font-size: clamp(24px, 4vw, 36px);
+            line-height: 1.2;
+        }
+
+        .black-border-section p {
+            margin: 0 0 14px;
+            color: var(--muted);
+        }
+
+        .black-border-guide-link {
+            display: inline-block;
+            margin-top: 4px;
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .black-border-visual {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .black-border-visual figure {
+            margin: 0;
+        }
+
+        .black-border-visual img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1;
+            object-fit: contain;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, .35);
+        }
+
+        .black-border-visual figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .faq-section {
+            margin: 48px 0;
+        }
+
+        .faq-section h2 {
+            margin: 0 0 20px;
+            font-size: 24px;
+        }
+
+        .faq-section details {
+            border-top: 1px solid var(--border);
+            padding: 16px 0;
+        }
+
+        .faq-section details:last-child {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-section summary {
+            cursor: pointer;
+            color: var(--fg);
+            font-weight: 700;
+        }
+
+        .faq-section details p {
+            margin: 10px 0 0;
+            color: var(--muted);
+        }
+
+        .reviews {
+            margin: 42px 0;
+        }
+
+        .reviews h3 {
+            margin: 0 0 20px;
+            font-size: 20px;
+        }
+
+        .reviews-subtitle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: -10px 0 26px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            align-items: start;
+        }
+
+        .review-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            display: grid;
+            gap: 12px;
+            align-content: start;
+        }
+
+        .review-stars {
+            color: #f7c948;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        .review-title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--fg);
+        }
+
+        .review-body {
+            margin: 0;
+            color: var(--fg);
+            font-size: 16px;
+            line-height: 1.55;
+        }
+
+        .review-body a {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .guides {
+            margin: 44px 0;
+        }
+
+        .guides h3 {
+            margin: 0 0 20px;
+            font-size: 20px;
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .guide-card {
+            display: block;
+            border: 1px solid var(--border);
+            background: #101014;
+            border-radius: 8px;
+            padding: 18px;
+            transition: border-color .15s ease, transform .15s ease;
+        }
+
+        .guide-card:hover {
+            border-color: rgba(126, 231, 135, .7);
+            transform: translateY(-2px);
+        }
+
+        .guide-card h4 {
+            margin: 0 0 8px;
+            font-size: 18px;
+        }
+
+        .guide-card p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* horizontal scroll gallery */
+        .shots-wrap {
+            position: relative;
+        }
+
+        .shots-scroll {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(240px, 360px);
+            gap: 12px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding-bottom: 6px;
+            scrollbar-width: thin;
+        }
+
+        .shots-item {
+            scroll-snap-align: start;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            background: #0f0f12;
+            aspect-ratio: 9 / 19.5;
+            display: grid;
+        }
+
+        .shots-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .shots-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 999px;
+            background: #0e0e11cc;
+            border: 1px solid var(--border);
+            color: var(--fg);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+
+        .shots-arrow:hover {
+            transform: translateY(-50%) scale(1.06);
+            transition: transform .15s ease;
+        }
+
+        .shots-arrow.left {
+            left: 0;
+            transform: translate(-60%, -50%);
+        }
+
+        .shots-arrow.right {
+            right: 0;
+            transform: translate(60%, -50%);
+        }
+
+        .shots-arrow svg {
+            width: 26px;
+            height: 26px;
+            stroke: #f5f5f7;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: #101014;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .rating-stars {
+            display: inline-flex;
+            gap: 2px;
+            color: #f7c948;
+        }
+
+        .rating-stars svg {
+            width: 13.5px;
+            height: 12px;
+            fill: currentColor;
+        }
+
+        @media (max-width: 880px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .black-border-section {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .guide-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-store,
+            .badges {
+                justify-content: center;
+            }
+
+            .features .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .shots-scroll {
+                grid-auto-columns: minmax(200px, 1fr);
+            }
+
+            .shots-arrow.left,
+            .shots-arrow.right {
+                transform: translateY(-50%);
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Simple Border - No Crop",
+  "operatingSystem": "iOS, iPadOS, macOS, Android",
+  "applicationCategory": "Photo & Video",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.6",
+    "ratingCount": "559"
+  },
+  "url": "https://apps.apple.com/app/id6451375021"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "मैं किसी फ़ोटो में काला बॉर्डर या काली पट्टियाँ कैसे जोड़ूँ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border में एक फोटो चुनें, एक पहलू अनुपात चुनें और बॉर्डर का रंग काला पर सेट करें। हर तरफ बॉर्डर के लिए फ़्रेम का आकार बढ़ाएँ, या जब आप अप्रयुक्त स्थान में केवल काली पट्टियाँ चाहते हैं तो फ़्रेम का आकार 0 पर सेट करें।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "मैं iPhone पर फ़ोटो में बॉर्डर कैसे जोड़ूँ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border स्थापित करें, एक फोटो चुनें, एक पहलू अनुपात चुनें, बॉर्डर का आकार और रंग समायोजित करें, और बिना काटे पूर्ण आकार की छवि निर्यात करें।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "मैं सिरी के साथ Simple Border उपयोग कैसे करूँ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "iPhone या iPad पर, कहें: Simple Border से मेरी नवीनतम फ़ोटो में फ़्रेम लगाओ ऐप आपकी अंतिम बॉर्डर शैली को आपकी नवीनतम तस्वीर पर लागू करता है और Instagram या किसी अन्य ऐप के लिए तैयार शेयर शीट खोलता है।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "क्या मैं वीडियो में बॉर्डर जोड़ सकता हूँ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "हां, Simple Border वीडियो का समर्थन करता है। आप पोर्ट्रेट या लैंडस्केप वीडियो में बॉर्डर जोड़ सकते हैं और उन्हें Instagram रील्स या TikTok के लिए निर्यात कर सकते हैं।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "क्या मैं बॉर्डर जोड़ते समय HDR रख सकता हूँ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "हाँ। iOS और macOS पर, जब आप बॉर्डर जोड़ते हैं तो Simple Border समर्थित फ़ोटो और वीडियो में HDR हाइलाइट्स को सुरक्षित रखता है। SDR में निर्यात करने के लिए, संपादक में HDR पिल को टैप करें या सक्षम करें हमेशा SDR में सहेजें सेटिंग्स में. HDR उपस्थिति डिस्प्ले और निर्यात को देखने के लिए उपयोग किए जाने वाले ऐप पर निर्भर करती है।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "क्या ऐप छवि गुणवत्ता कम करता है?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "नहीं, Simple Border फ़ोटो और वीडियो दोनों के लिए मूल रिज़ॉल्यूशन को सुरक्षित रखता है।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "क्या Simple Border मुफ़्त है?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ऐप सदस्यता या आजीवन खरीदारी के माध्यम से उपलब्ध वैकल्पिक प्रीमियम सुविधाओं के साथ डाउनलोड करने के लिए निःशुल्क है।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "क्रॉप करने के बजाय बॉर्डर का उपयोग क्यों करें?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "बॉर्डर्स आपको बिना कुछ काटे अपनी पूरी छवि या वीडियो रचना दिखाने की अनुमति देते हैं, जिससे Instagram या TikTok पर पोस्ट साफ-सुथरी और अधिक सुसंगत हो जाती हैं।"
+      }
+    }
+  ],
+  "inLanguage": "hi"
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/hi/ios-updates.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">9.0.0 में नए</span> <span class="promo-copy">iPhone और iPad पर डबल बॉर्डर के साथ फ़ोटो और वीडियो फ़्रेम करें।</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<img alt="Simple Border ऐप आइकन" class="logo" src="/i/icon.png"/>
+<div class="brand-title">Simple Border</div>
+</div>
+</header>
+<section class="hero">
+<div>
+<h1>iPhone और Android पर फ़ोटो और वीडियो में बॉर्डर लगाएँ</h1>
+<p>सफ़ेद, काला, कस्टम रंग या धुंधला बॉर्डर चुनें। संपूर्ण संरचना को दृश्यमान रखते हुए संपूर्ण फ़ोटो या वीडियो को वर्गाकार, 4:5 और अन्य स्वरूपों में फ़िट करें। तेज़, न्यूनतम और गोपनीयता-अनुकूल।</p>
+<div class="store-links hero-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="hero" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-home&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="App Store से डाउनलोड करें"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="hero" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Google Play से डाउनलोड करें"/>
+</a>
+</div>
+<div class="badges">
+<span class="pill">
+<span aria-label="5 में से 4.6 स्टार" class="rating-stars" role="img">
+<svg aria-hidden="true"><use href="/i/icons.svg#star"></use></svg>
+<svg aria-hidden="true"><use href="/i/icons.svg#star"></use></svg>
+<svg aria-hidden="true"><use href="/i/icons.svg#star"></use></svg>
+<svg aria-hidden="true"><use href="/i/icons.svg#star"></use></svg>
+<svg aria-hidden="true"><use href="/i/icons.svg#star-half-stroke"></use></svg>
+</span><span aria-hidden="true">·</span> <span>555+ App Store रेटिंग</span></span>
+</div>
+</div>
+<div class="grid hero-gallery single">
+<div class="shot hero-demo">
+<video aria-label="Simple Border का डेमो" autoplay="" loop="" muted="" playsinline="" preload="metadata" src="/i/demo.mp4">आपका ब्राउज़र में वीडियो टैग समर्थित नहीं है।</video>
+</div>
+</div>
+</section>
+<section class="features" id="features">
+<div class="grid">
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#crop"></use></svg> <span>नो-क्रॉप फ्रेमिंग</span></h3>
+<p>वर्ग, 4:5, 3:4, 9:16, इत्यादि जैसे पक्षानुपात चुनें। बॉर्डर को पिक्सेल के रूप में जोड़ा जाता है, ताकि मूल छवि स्पष्ट बनी रहे।</p>
+</div>
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#double-border"></use></svg> <span>दोहरी सीमाएँ</span></h3>
+<p>iPhone और iPad पर, फ़ोटो और वीडियो को गैलरी-शैली फ़्रेम देने के लिए दो रंगों को जोड़ें और प्रत्येक बॉर्डर की चौड़ाई निर्धारित करें। <a href="/hi/ios-updates.html#double-border-example">एक उदाहरण देखें</a>.</p>
+</div>
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#star"></use></svg> <span>HDR हाइलाइट्स संरक्षित</span></h3>
+<p>iOS और macOS पर समर्थित फ़ोटो और वीडियो में बॉर्डर जोड़ते समय पूर्ण रिज़ॉल्यूशन रखें और उज्ज्वल HDR हाइलाइट्स को संरक्षित रखें। जब भी आप चाहें SDR चुनें।</p>
+</div>
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#bolt"></use></svg> <span>तेज़ वर्कफ़्लो</span></h3>
+<p>सिरी को अपने नवीनतम फोटो को फ्रेम करने और साझा करने के लिए कहें, या अपने अंतिम बॉर्डर स्टाइल के साथ शॉर्टकट, ऑटोमेशन और एक्शन बटन का उपयोग करें।</p>
+</div>
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#palette"></use></svg> <span>कस्टम रंग</span></h3>
+<p>देशी रंग पिकर के साथ अपनी छवि या ब्रांड के बॉर्डर का मिलान करें।</p>
+</div>
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#wind"></use></svg> <span>मुलायम धुंधला बॉर्डर</span></h3>
+<p>अपने फोटो या वीडियो के चारों ओर बॉर्डर को ठोस रंग के बजाय छवि के हल्के धुंधलेपन से भरें - बिना किसी क्रॉप और पूर्ण गुणवत्ता वाला एक सिनेमाई लुक।</p>
+</div>
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#sliders"></use></svg> <span>निर्यात को दुरुस्त करें</span></h3>
+<p>अपनी निर्यात गुणवत्ता चुनें, एक हल्का या गहरा ऐप थीम चुनें, और अपने वॉटरमार्क की अपारदर्शिता को समायोजित करें - प्रत्येक निर्यात को स्वाद के अनुसार ट्यून करें।</p>
+</div>
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#layer-group"></use></svg> <span>बैच निर्यात (प्रीमियम)</span></h3>
+<p>प्रीमियम के साथ एक बार में अधिकतम 10 छवियां या वीडियो साझा करें, जिसमें एक बार का आजीवन लाइसेंस विकल्प भी शामिल है।</p>
+</div>
+<div class="card">
+<h3><svg aria-hidden="true" class="feature-icon"><use href="/i/icons.svg#shield-halved"></use></svg> <span>गोपनीयता-अनुकूल</span></h3>
+<p>किसी खाते की आवश्यकता नहीं. आपके संपादन डिवाइस पर बने रहेंगे.</p>
+</div>
+</div>
+</section>
+<section class="examples" id="examples">
+<h3>उदाहरण निर्यात</h3>
+<div class="grid hero-gallery">
+<div class="shot">
+<img alt="Simple Border निर्यात 4 बाय 5 पर तैयार किया गया" loading="lazy" src="/i/examples/1.jpeg"/>
+</div>
+<div class="shot square">
+<img alt="Simple Border निर्यात 1 बटा 1 पर तैयार किया गया" loading="lazy" src="/i/examples/2.jpeg"/>
+</div>
+</div>
+</section>
+<section aria-labelledby="black-border-title" class="black-border-section">
+<div>
+<h2 id="black-border-title">किसी भी फोटो में काला बॉर्डर या काली पट्टियाँ जोड़ें</h2>
+<p>Simple Border आपकी तस्वीर को ढकने या काटने के बजाय उसके चारों ओर काली जगह जोड़ता है। वर्गाकार, 4:5, 9:16, या कोई अन्य पक्षानुपात चुनें और बॉर्डर का रंग काला पर सेट करें। हर तरफ बॉर्डर के लिए फ़्रेम का आकार बढ़ाएँ, या फ़्रेम का आकार <strong>0</strong> पर सेट करें जब आप केवल लैंडस्केप फ़ोटो के ऊपर और नीचे या पोर्ट्रेट फ़ोटो के किनारों पर काली पट्टियाँ चाहते हैं।</p>
+<p>बॉर्डर को पिक्सेल के रूप में जोड़ा जाता है, ताकि संपूर्ण संरचना और मूल रिज़ॉल्यूशन बरकरार रहे। क्या आप कोई दूसरा रूप पसंद करेंगे? अपने फोटो में सुझाए गए रंगों में से किसी एक का उपयोग करें या ठोस बॉर्डर को हल्के धुंधले रंग से बदलें।</p><a class="black-border-guide-link" href="/hi/photo-par-kala-border.html">चरण दर चरण काला बॉर्डर कैसे जोड़ें देखें →</a></div>
+<div class="black-border-visual">
+<figure>
+<img alt="एक वर्गाकार कैनवास के चारों तरफ काली जगह वाला तटीय परिदृश्य" height="1280" loading="lazy" src="/i/how-to/black-frame-example.jpg" width="1280"/>
+<figcaption>काला फ्रेम</figcaption>
+</figure>
+<figure>
+<img alt="ऊपर और नीचे काली पट्टियों के साथ एक वर्ग में फिट किया गया लैंडस्केप फ़ोटो" height="1280" loading="lazy" src="/i/how-to/black-bars-example.jpg" width="1280"/>
+<figcaption>काली पट्टियाँ · फ़्रेम का आकार 0</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="guides-title" class="guides" id="guides">
+<h3 id="guides-title">गाइड</h3>
+<div class="guide-grid">
+<a class="guide-card" href="/hi/bina-crop-instagram-photo.html">
+<h4>बिना क्रॉप किए Instagram के लिए फोटो कैसे फॉर्मेट करें</h4>
+<p>वर्गाकार, 4:5, 3:4, और 9:16 प्रारूपों की तुलना करें, फिर बॉर्डर या सॉफ्ट ब्लर के साथ एक साफ़ पोस्ट निर्यात करें।</p>
+</a>
+<a class="guide-card" href="/hi/iphone-par-photo-border.html">
+<h4>iPhone पर फ़ोटो में बॉर्डर कैसे जोड़ें</h4>
+<p>पूर्ण छवि रिज़ॉल्यूशन को बनाए रखते हुए साफ़ सफ़ेद, काले या कस्टम बॉर्डर जोड़ने के लिए एक त्वरित नो-क्रॉप वर्कफ़्लो।</p>
+</a>
+<a class="guide-card" href="/hi/android-par-photo-border.html">
+<h4>एंड्रॉइड पर फोटो में बॉर्डर कैसे जोड़ें</h4>
+<p>स्क्रीनशॉट के साथ एंड्रॉइड संपादक का पालन करें, एक फ्रेम और रंग चुनें, फिर सहेजें या साझा करें और अपनी निर्यात की गई फ़ाइलें ढूंढें।</p>
+</a>
+<a class="guide-card" href="/hi/iphone-instagram-carousel.html">
+<h4>iPhone पर Instagram कैरोसेल फ़ोटो कैसे तैयार करें</h4>
+<p>प्रत्येक छवि के महत्वपूर्ण हिस्सों को काटे बिना मिश्रित फोटो आकार को एक वर्गाकार या 4:5 हिंडोला लेआउट में फिट करें।</p>
+</a>
+<a class="guide-card" href="/hi/photo-par-kala-border.html">
+<h4>फोटो में काला बॉर्डर या काली पट्टियाँ कैसे जोड़ें</h4>
+<p>बिना कांट-छांट किए एक साफ काला फ्रेम बनाएं, मूल रिज़ॉल्यूशन रखें और किसी भी सामाजिक प्रारूप के लिए निर्यात करें।</p>
+</a>
+<a class="guide-card" href="/hi/hdr-exif-ke-saath-photo-border.html">
+<h4>HDR और कैमरा मेटाडेटा रखते हुए बॉर्डर जोड़ें</h4>
+<p>iPhone या Mac पर HDR निर्यात नियंत्रणों का उपयोग करें, EXIF विवरण जांचें और वास्तविक फ़ोटो निर्यात की तुलना करें।</p>
+</a>
+<a class="guide-card" href="/hi/safed-photo-border-app.html">
+<h4>छह सफेद बॉर्डर ऐप्स की तुलना करें</h4>
+<p>मापे गए फ़ोटो निर्यात आयाम और मेटाडेटा परिणाम देखें, फिर अपने फ़ोटो और वीडियो के लिए वर्कफ़्लो चुनें।</p>
+</a>
+</div>
+</section>
+<section aria-label="App Store की समीक्षाएँ" class="reviews">
+<h3>5★ आप जैसे रचनाकारों से</h3>
+<p class="reviews-subtitle">
+<span aria-label="5 में से 4.6 स्टार" class="rating-stars" role="img">
+<svg aria-hidden="true"><use href="/i/icons.svg#star"></use></svg>
+<svg aria-hidden="true"><use href="/i/icons.svg#star"></use></svg>
+<svg aria-hidden="true"><use href="/i/icons.svg#star"></use></svg>
+<svg aria-hidden="true"><use href="/i/icons.svg#star"></use></svg>
+<svg aria-hidden="true"><use href="/i/icons.svg#star-half-stroke"></use></svg>
+</span><span aria-hidden="true">·</span> <span>555+ रेटिंग</span></p>
+<div class="reviews-grid">
+<article class="review-card">
+<span aria-label="5 में से 5 रेटिंग दी गई है" class="review-stars">★★★★★</span>
+<h4 class="review-title">शानदार ऐप!</h4>
+<p class="review-body">"बिल्कुल वही जो मैं ढूंढ रहा था। 4x6 प्रिंट के लिए, मुझे एक ऐसे ऐप की ज़रूरत थी जो 4x6 टेम्पलेट के भीतर मेरे iPhone तस्वीरों को ठीक से प्रदर्शित करे। यह ऐप बचाव के लिए है! उचित कीमत भी..." <a href="https://apps.apple.com/app/apple-store/id6451375021?see-all=reviews&amp;pt=124097192&amp;ct=website-home&amp;mt=8" rel="noopener" target="_blank">पूरी समीक्षा पढ़ें →</a></p>
+</article>
+<article class="review-card">
+<span aria-label="5 में से 5 रेटिंग दी गई है" class="review-stars">★★★★★</span>
+<h4 class="review-title">बिलकुल वही जो मैं चाहता था</h4>
+<p class="review-body">"एक प्रोग्राम जिसे मैं एक निश्चित रिज़ॉल्यूशन पर अपनी तस्वीरों में एक साधारण काला या सफेद बॉर्डर जोड़ने के लिए जल्दी और आसानी से उपयोग कर सकता हूं। अधिकांश अन्य ऐप्स के विपरीत छवियों का रिज़ॉल्यूशन कम नहीं होता है और बॉर्डर अतिरिक्त पिक्सेल के रूप में जोड़े जाते हैं। फोटोग्राफरों और उच्च-रिज़ॉल्यूशन मार्केटिंग संपत्तियों के लिए विशेष रूप से महत्वपूर्ण है।"</p>
+</article>
+<article class="review-card">
+<span aria-label="5 में से 5 रेटिंग दी गई है" class="review-stars">★★★★★</span>
+<h4 class="review-title">फोटोग्राफरों के लिए परफेक्ट बॉर्डर ऐप</h4>
+<p class="review-body">"यदि आप एक प्रभावी वर्कफ़्लो में बिना किसी क्रॉप के अपने फ़ोटो या वीडियो पर सरल साफ़ बॉर्डर चाहते हैं, तो यही है। मैंने आजीवन लाइसेंस के लिए भुगतान किया - यह पूरी तरह से इसके लायक है।"</p>
+</article>
+</div>
+<p>App Store की समीक्षाओं का अंग्रेज़ी से अनुवाद।</p></section>
+<section class="features">
+<h3>यह कैसा दिखता है</h3>
+<div class="shots-wrap">
+<button aria-label="बाईं ओर स्क्रोल करें" class="shots-arrow left" data-dir="-1" type="button">
+<svg aria-hidden="true" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 6L9 12L15 18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<div class="shots-scroll" id="shotsScroll">
+<div class="shots-item"><img alt="ऐप स्क्रीनशॉट 1" loading="lazy" src="/i/screenshots/1.jpeg"/></div>
+<div class="shots-item"><img alt="ऐप स्क्रीनशॉट 2" loading="lazy" src="/i/screenshots/2.jpeg"/></div>
+<div class="shots-item"><img alt="ऐप स्क्रीनशॉट 3" loading="lazy" src="/i/screenshots/3.jpeg"/></div>
+<div class="shots-item"><img alt="ऐप स्क्रीनशॉट 4" loading="lazy" src="/i/screenshots/4.jpeg"/></div>
+<div class="shots-item"><img alt="ऐप स्क्रीनशॉट 5" loading="lazy" src="/i/screenshots/5.jpeg"/></div>
+<div class="shots-item"><img alt="ऐप स्क्रीनशॉट 6" loading="lazy" src="/i/screenshots/6.jpeg"/></div>
+<div class="shots-item"><img alt="ऐप स्क्रीनशॉट 7" loading="lazy" src="/i/screenshots/7.jpeg"/></div>
+<div class="shots-item"><img alt="ऐप स्क्रीनशॉट 8" loading="lazy" src="/i/screenshots/8.jpeg"/></div>
+</div>
+<button aria-label="दाईं ओर स्क्रोल करें" class="shots-arrow right" data-dir="1" type="button">
+<svg aria-hidden="true" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 6L15 12L9 18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</section>
+<section aria-labelledby="faq-title" class="faq-section">
+<h2 id="faq-title">अक्सर पूछे जाने वाले प्रश्नों</h2>
+<details>
+<summary>मैं किसी फ़ोटो में काला बॉर्डर या काली पट्टियाँ कैसे जोड़ूँ?</summary>
+<p>Simple Border में एक फोटो चुनें, एक पहलू अनुपात चुनें और बॉर्डर का रंग काला पर सेट करें। हर तरफ बॉर्डर के लिए फ़्रेम का आकार बढ़ाएँ, या जब आप अप्रयुक्त स्थान में केवल काली पट्टियाँ चाहते हैं तो फ़्रेम का आकार 0 पर सेट करें।</p>
+</details>
+<details>
+<summary>मैं iPhone पर फ़ोटो में बॉर्डर कैसे जोड़ूँ?</summary>
+<p>Simple Border स्थापित करें, एक फोटो चुनें, एक पहलू अनुपात चुनें, बॉर्डर का आकार और रंग समायोजित करें, और बिना काटे पूर्ण आकार की छवि निर्यात करें।</p>
+</details>
+<details>
+<summary>मैं सिरी के साथ Simple Border उपयोग कैसे करूँ?</summary>
+<p>iPhone या iPad पर, कहें:<q>Simple Border से मेरी नवीनतम फ़ोटो में फ़्रेम लगाओ</q>ऐप आपकी अंतिम बॉर्डर शैली को आपकी नवीनतम तस्वीर पर लागू करता है और Instagram या किसी अन्य ऐप के लिए तैयार शेयर शीट खोलता है।</p>
+</details>
+<details>
+<summary>क्या मैं वीडियो में बॉर्डर जोड़ सकता हूँ?</summary>
+<p>हां, Simple Border वीडियो का समर्थन करता है। आप पोर्ट्रेट या लैंडस्केप वीडियो में बॉर्डर जोड़ सकते हैं और उन्हें Instagram रील्स या TikTok के लिए निर्यात कर सकते हैं।</p>
+</details>
+<details>
+<summary>क्या मैं बॉर्डर जोड़ते समय HDR रख सकता हूँ?</summary>
+<p>हाँ। iOS और macOS पर, जब आप बॉर्डर जोड़ते हैं तो Simple Border समर्थित फ़ोटो और वीडियो में HDR हाइलाइट्स को सुरक्षित रखता है। SDR में निर्यात करने के लिए, संपादक में HDR पिल को टैप करें या सक्षम करें<q>हमेशा SDR में सहेजें</q>सेटिंग्स में. HDR उपस्थिति डिस्प्ले और निर्यात को देखने के लिए उपयोग किए जाने वाले ऐप पर निर्भर करती है।</p>
+</details>
+<details>
+<summary>क्या ऐप छवि गुणवत्ता कम करता है?</summary>
+<p>नहीं, Simple Border फ़ोटो और वीडियो दोनों के लिए मूल रिज़ॉल्यूशन को सुरक्षित रखता है।</p>
+</details>
+<details>
+<summary>क्या Simple Border मुफ़्त है?</summary>
+<p>ऐप सदस्यता या आजीवन खरीदारी के माध्यम से उपलब्ध वैकल्पिक प्रीमियम सुविधाओं के साथ डाउनलोड करने के लिए निःशुल्क है।</p>
+</details>
+<details>
+<summary>क्रॉप करने के बजाय बॉर्डर का उपयोग क्यों करें?</summary>
+<p>बॉर्डर्स आपको बिना कुछ काटे अपनी पूरी छवि या वीडियो रचना दिखाने की अनुमति देते हैं, जिससे Instagram या TikTok पर पोस्ट साफ-सुथरी और अधिक सुसंगत हो जाती हैं।</p>
+</details>
+</section>
+<footer>
+<div>© <span id="year"></span> Simple Border · सर्वाधिकार सुरक्षित.</div>
+<nav aria-label="पेज के नीचे के लिंक"><a href="/hi/#guides">गाइड</a> <a href="/hi/ios-updates.html">नए बदलाव</a> <a href="mailto:support+simpleborder@sneawo.com">सहायता</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">गोपनीयता</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">उपयोग की शर्तें</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="भाषा"><details><summary>भाषा · हिन्दी</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/">Français</a></li>
+<li><span lang="hi" aria-current="page">हिन्दी</span></li>
+<li><a lang="ja" hreflang="ja" href="/ja/">日本語</a></li>
+<li><a lang="ko" hreflang="ko" href="/ko/">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/">Polski</a></li>
+<li><a lang="sv" hreflang="sv" href="/sv/">Svenska</a></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        // screenshots horizontal scroll controls
+        (function () {
+            const scroller = document.getElementById('shotsScroll');
+            if (!scroller) return;
+            const buttons = document.querySelectorAll('.shots-arrow');
+            const getStep = () => Math.max(240, Math.min(480, scroller.clientWidth * 0.8));
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const dir = parseInt(btn.getAttribute('data-dir') || '1', 10);
+                    scroller.scrollBy({ left: dir * getStep(), behavior: 'smooth' });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

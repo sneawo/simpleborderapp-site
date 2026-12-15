@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Så lägger du till en ram på ett foto på iPhone – Simple Border</title>
+<meta content="Lägg till en ram från Bilder på iPhone. Öppna fotot i Simple Border via delningsmenyn, anpassa det till 4:5 och spara en kopia." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/sv/lagg-till-ram-pa-foto-iphone.html" rel="canonical"/>
+<meta content="Så lägger du till en ram på ett foto på iPhone" property="og:title"/>
+<meta content="Lägg till en ram från Bilder på iPhone. Öppna fotot i Simple Border via delningsmenyn, anpassa det till 4:5 och spara en kopia." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-12-14" property="article:modified_time"/>
+<meta content="https://simpleborder.app/sv/lagg-till-ram-pa-foto-iphone.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: -.4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .intro .quick-answer {
+            padding: 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(126, 231, 135, .07);
+            color: var(--fg);
+        }
+
+        .intro a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .comparison-grid figure {
+            margin: 0;
+        }
+
+        .comparison-grid img {
+            display: block;
+            width: min(100%, 250px);
+            height: auto;
+            margin: 0 auto;
+            border-radius: 12px;
+        }
+
+        .comparison-grid figcaption {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .share-examples img {
+            width: min(100%, 340px);
+            border-radius: 0;
+        }
+
+        .share-examples figcaption {
+            max-width: 340px;
+            margin-inline: auto;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .faq {
+            margin-top: 24px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .platform-switch {
+            display: inline-flex;
+            gap: 4px;
+            margin: 16px 0 4px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #111;
+        }
+        .platform-switch a {
+            padding: 9px 14px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .platform-switch a[aria-current="page"] {
+            background: var(--accent);
+            color: #041a08;
+        }
+        .platform-switch a:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+        }
+
+        #double-borders,
+        #method-simple-border {
+            scroll-margin-top: 40px;
+        }
+
+        .frame-guide {
+            padding: clamp(20px, 3.5vw, 32px);
+        }
+
+        .frame-guide h2 {
+            font-size: 22px;
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+
+        .frame-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 36%;
+            gap: clamp(24px, 5vw, 48px);
+            align-items: center;
+        }
+
+        .frame-layout ol {
+            display: grid;
+            gap: 18px;
+            margin: 0 0 0 1.3em;
+        }
+
+        .frame-layout li {
+            margin: 0;
+            padding-left: 4px;
+        }
+
+        .frame-layout li::marker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .frame-layout img {
+            display: block;
+            width: min(100%, 290px);
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .frame-layout .editor-screen {
+            border-radius: 12px;
+        }
+
+        .frame-guide .border-recipe {
+            margin-top: 24px;
+        }
+
+        .border-recipe ol {
+            gap: 28px;
+        }
+
+        .border-recipe p {
+            margin: 4px 0 12px;
+        }
+
+        .frame-guide details {
+            border-top: 1px solid var(--border);
+            margin-top: 24px;
+            padding-top: 16px;
+        }
+
+        .frame-guide summary {
+            cursor: pointer;
+            color: var(--accent);
+            font-weight: 600;
+            padding: 4px 0;
+        }
+
+        .frame-guide details p {
+            margin: 12px 0 0;
+        }
+
+        /* Static illustrations of the iPhone toolbar. Both sliders run from 0 to 30. */
+        .border-toolbar {
+            --blue: #109bff;
+            --swatch: #4a4a4a;
+            --width: 1;
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 2vw, 18px);
+            padding: 16px;
+            border-radius: 12px;
+            background: #222225;
+            color: #b7b7bd;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .border-toolbar.outer {
+            --swatch: white;
+            --width: 9;
+        }
+
+        .layer-icon,
+        .layer-icon::before {
+            box-sizing: border-box;
+            width: 28px;
+            height: 28px;
+            border: 1.5px solid #a2a2a7;
+            border-radius: 4px;
+            display: grid;
+            place-items: center;
+        }
+
+        .layer-icon::before {
+            content: "";
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+        }
+
+        .inner .layer-icon::before,
+        .outer .layer-icon {
+            border: 3px solid var(--blue);
+        }
+
+        .border-toolbar .type-icon {
+            color: var(--blue);
+            font-size: 19px;
+            line-height: 1;
+        }
+
+        .color-ring {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: radial-gradient(circle closest-side, var(--swatch) 68%, #151517 71% 76%, transparent 79%),
+                conic-gradient(#4ea7ff, #ec43cd, #ff5750, #ffd24d, #4cdb68, #37deed, #4ea7ff);
+        }
+
+        .width-track {
+            flex: 1;
+            height: 6px;
+            border-radius: 4px;
+            background: linear-gradient(to right, var(--blue) calc(var(--width) / 30 * 100%), #48484c 0);
+        }
+
+        .width-track::before {
+            content: "";
+            display: block;
+            width: min(34px, 30%);
+            height: 22px;
+            border-radius: 12px;
+            background: white;
+            position: relative;
+            top: -8px;
+            left: calc(var(--width) / 30 * 100%);
+            transform: translateX(calc(var(--width) / 30 * -100%));
+        }
+
+        @media (max-width: 660px) {
+            .frame-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .border-toolbar {
+                margin-left: calc(-1.3em - 4px);
+            }
+
+            .border-recipe img {
+                max-width: 230px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Hur man lägger till ramar till foton på iPhone utan att beskära",
+  "description": "Steg-för-steg-instruktioner för att lägga till rena ramar till foton på iPhone med appen Simple Border .",
+  "dateModified": "2026-12-14",
+  "image": "https://simpleborder.app/i/screenshots/1.jpeg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone eller iPad"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Installera Simple Border",
+      "text": "Skaffa Simple Border från App Store ."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Välj ditt foto",
+      "text": "Tryck på Välj medier eller börja i fotodelningsarket .",
+      "url": "https://simpleborder.app/sv/lagg-till-ram-pa-foto-iphone.html#from-photos"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Välj ett bildförhållande",
+      "text": "Välj Original för att behålla bildens form, 1:1 för en fyrkant eller 4:5 för ett porträttinlägg."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Justera kantbredd och färg",
+      "text": "Tryck på färghjulet för att välja en färg. Dra skjutreglaget för att ställa in bredden."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Valfritt: lägg till en andra kant",
+      "text": "Byt till Inre kant och ställ in bredden över 0 . Se exemplet med två färger .",
+      "url": "https://simpleborder.app/sv/lagg-till-ram-pa-foto-iphone.html#double-borders"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Exportera ditt kantade foto",
+      "text": "Tryck på Spara för att lägga till en inramad kopia till Foton, eller tryck på Dela för att skicka resultatet till en annan app."
+    }
+  ],
+  "inLanguage": "sv"
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-add-borders-to-photos-on-iphone.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/foto-rahmen-iphone.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/anadir-bordes-fotos-iphone.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/ajouter-bordure-photo-iphone.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/iphone-par-photo-border.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/iphone-photo-frame.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/iphone-photo-border.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/adicionar-bordas-fotos-iphone.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/tilfoej-kant-til-foto-iphone.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/tambah-bingkai-foto-iphone.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/aggiungere-bordi-foto-iphone.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/fotorand-toevoegen-iphone.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/dodaj-ramke-do-zdjecia-iphone.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/lagg-till-ram-pa-foto-iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-add-borders-to-photos-on-iphone.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/sv/nyheter-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Nytt i 9.0.0</span> <span class="promo-copy">Rama in foton och videor med en dubbel ram på iPhone och iPad.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Till startsidan" href="/sv/"><img alt="Appikon för Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/sv/">Simple Border</a></div>
+</div>
+<nav aria-label="Hämta Simple Border" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="howto-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Hämta i App Store"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="howto-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Hämta på Google Play"/>
+</a>
+</nav>
+</header>
+<main>
+<nav aria-label="Fotoguide per plattform" class="platform-switch"><a aria-current="page" href="/sv/lagg-till-ram-pa-foto-iphone.html">iPhone och iPad</a> <a href="/sv/lagg-till-ram-pa-foto-android.html">Android</a></nav>
+<h1 class="page-title">Så lägger du till en ram på ett foto på iPhone</h1>
+<p class="subtitle">Lägg till en vit, svart eller färgad ram samtidigt som hela fotot är synligt.</p>
+<p><small>Uppdaterad <time datetime="2026-12-14">14 december 2026</time>.</small></p>
+<p class="guide-language-note"><small>Skärmbilderna kan visa engelska knappnamn.</small></p><section class="intro">
+<p class="quick-answer"><strong>Snabbt svar:</strong> Öppna ditt foto i Simple Border, välj <strong>Original</strong> för en ram eller ett målförhållande som <strong>1:1</strong> eller <strong>4:5</strong> och välj sedan en kantfärg och -bredd. Spara eller dela resultatet: kanten fyller extra utrymme runt ditt foto så att du kan behålla hela kompositionen.</p>
+<p>Vill du bara beskära eller rotera fotot? Då kan <a href="https://support.apple.com/guide/iphone/iph0f3ebb1dd/ios" rel="noopener" target="_blank">redigeringsverktygen i Bilder</a> räcka. Lägg till en ram om du vill ändra formatet och behålla hela bilden.</p>
+<div class="store-links intro-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="howto-hero" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Hämta i App Store"/>
+</a>
+</div>
+</section>
+<p>Tittar du redan på ditt foto? <a href="#from-photos">Börja i fotodelningsbladet</a>. Vill du ha två färger runt samma foto? <a href="#double-borders">Lägg till en dubbel kant</a>. Använder du iPad eller iPhone Duo ? <a href="#larger-editor">Se hur den större editorn fungerar</a>.</p>
+<section aria-labelledby="from-photos" class="section">
+<h2 id="from-photos">Lägg till en ram direkt från iPhone Photos</h2>
+<p>På gatufotot nedan sitter den solbelysta trädtoppen nära den övre kanten och en skoterförare korsar botten av ramen. För att passa detta höga foto i ett 4:5 inlägg, lägg till vitt utrymme på sidorna så att båda detaljerna stannar i bilden.</p>
+<ol>
+<li>Med Simple Border installerat öppnar du fotot i <strong>Foton</strong> och trycker på <strong>Dela</strong>, fyrkanten med uppåtpilen.</li>
+<li>Tryck på <strong>Simple Border</strong> i raden med appar. På nästa skärm trycker du på <strong>Öppna i Simple Border</strong>.</li>
+<li>Välj <strong>4:5</strong> och en vit yttre kant. Ställ in kantens bredd till <strong>0</strong> för att bara lägga till det sidoutrymme som detta foto behöver. Om du har aktiverat en andra kant, lämna även dess bredd på <strong>0</strong>.</li>
+<li>Tryck på <strong>Spara</strong> för en inramad kopia i Foton, eller <strong>Dela</strong> för att skicka den direkt till en annan app.</li>
+</ol>
+<p>Om Simple Border saknas på raden sveper du åt vänster över apparna och trycker på <strong>Mer</strong>. För att ha den nära till hands, lägg till den i Favoriter under <strong>Redigera</strong>. <a href="https://support.apple.com/guide/iphone/iphc572ca489/ios">Apples guide till menyn Dela</a>.</p>
+<div class="comparison-grid share-examples">
+<figure>
+<img alt="Foton Dela ark med Simple Border ikonen direkt till höger om Mail" decoding="async" height="748" loading="lazy" src="/i/how-to/photos-share-sheet-simple-border.jpg" width="800"/>
+<figcaption>Leta efter den röda Simple Border ikonen i appraden. Den här skärmdumpen är från en uppsättning bilder från Berlin.</figcaption>
+</figure>
+<figure>
+<img alt="Gatufoto med vita remsor på båda sidor, ett solbelyst träd ovanför och en skoterförare under" decoding="async" height="1200" loading="lazy" src="/i/how-to/street-photo-white-border-4x5.jpg" width="960"/>
+<figcaption>Det färdiga 4:5 gatufotot. De vita remsorna till vänster och höger lämnar utrymme för originalets fulla höjd.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="crop-vs-border" class="section">
+<h2 id="crop-vs-border">Beskärning kontra att lägga till en ram</h2>
+<p>Beskärning fyller den nya formen genom att en del av fotot tas bort. En ram ger istället plats för hela bilden. I det här Instagram exemplet håller kanten både takdetaljen och den nedre delen av scenen synliga.</p>
+<div class="comparison-grid">
+<figure>
+<img alt="Förhandsvisning av beskärning Instagram som visar toppen av scenen samtidigt som den nedre delen skärs av" height="1496" loading="lazy" src="/i/how-to/ig-no-border-top.jpg" width="800"/>
+<figcaption><strong>Utan ram:</strong> om du anpassar fotot genom att beskära tas en del av scenen bort.</figcaption>
+</figure>
+<figure>
+<img alt="Samma scen med en vit kant som håller taket och nedre delen synliga" height="1496" loading="lazy" src="/i/how-to/ig-white-border.jpg" width="800"/>
+<figcaption><strong>Med en kant:</strong> hela kompositionen passar in i den nya duken.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="method-simple-border" class="section frame-guide">
+<h2 id="method-simple-border">Lägg till kanter med Simple Border</h2>
+<div class="frame-layout">
+<ol>
+<li><strong>Installera Simple Border</strong> <br/> Skaffa <a data-umami-event="app-store-download" data-umami-event-location="howto-steps" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">Simple Border</a> från App Store.</li>
+<li><strong>Välj ditt foto</strong> <br/> Tryck på <strong>Välj medier</strong> eller <a href="#from-photos">börja i fotodelningsarket</a>.</li>
+<li><strong>Välj ett bildförhållande</strong> <br/> Välj <strong>Original</strong> för att behålla bildens form, <strong>1:1</strong> för en fyrkant eller <strong>4:5</strong> för ett porträttinlägg.</li>
+<li><strong>Justera kantbredd och färg</strong> <br/> Tryck på färghjulet för att välja en färg. Dra skjutreglaget för att ställa in bredden.</li>
+<li><strong>Valfritt: lägg till en andra kant</strong> <br/> Byt till <strong>Inre kant</strong> och ställ in bredden över <strong>0</strong>. <a href="#double-borders">Se exemplet med två färger</a>.</li>
+<li><strong>Exportera ditt kantade foto</strong> <br/> Tryck på <strong>Spara</strong> för att lägga till en inramad kopia till Foton, eller tryck på <strong>Dela</strong> för att skicka resultatet till en annan app.</li>
+</ol>
+<img alt="Simple Border med 4:5 vald, en vit ram och rambreddsreglaget" class="editor-screen" decoding="async" height="1259" loading="lazy" src="/i/how-to/step3-4.jpeg" width="716"/>
+</div>
+</section>
+<section aria-labelledby="double-borders" class="section frame-guide">
+<h2 id="double-borders">Lägg till en dubbel kant</h2>
+<p>Simple Border låter dig lägga till två ramar till ett foto på iPhone eller iPad, var och en med sin egen färg och bredd.</p>
+<p>I Simple Border 9.1.1 väljer du <strong>Jämnt</strong>. Tryck på ikonen till vänster om <strong>Aa</strong> för att växla mellan kanterna.</p>
+<div class="frame-layout border-recipe">
+<ol>
+<li><strong>Inre kant</strong><p>När den lilla fyrkanten är blå väljer du kolgrått och ställer in bredden på <strong>1</strong>.</p>
+<div aria-label="Inre kant vald, kolfärg, skjutreglage på 1" class="border-toolbar inner" role="img"><span class="layer-icon"></span> <span class="type-icon">Aa</span> <span class="color-ring"></span> <span class="width-track"></span> <span>1</span></div>
+</li>
+<li><strong>Yttre kant</strong><p>Tryck igen för att markera den stora fyrkanten. Välj vitt och ställ in bredden på <strong>9</strong>.</p>
+<div aria-label="Ytterkant vald, vit färg, skjutreglage på 9" class="border-toolbar outer" role="img"><span class="layer-icon"></span> <span class="type-icon">Aa</span> <span class="color-ring"></span> <span class="width-track"></span> <span>9</span></div>
+</li>
+</ol>
+<img alt="En sovande vit katt med en tunn kolinre bård och en bredare vit yttre bård" decoding="async" height="1134" loading="lazy" src="/i/changelog/v9.0.0/charcoal-and-white.webp" width="800"/>
+</div>
+<details>
+<summary>Hittar du inte kantknappen?</summary>
+<p>Aktivera <strong>Inställningar → Andra kant</strong>. För att gå tillbaka till en kant, ställ in den inre bredden till <strong>0</strong>.</p>
+<p>I <a href="/sv/nyheter-ios.html#release-9-0-0">Simple Border 9.0</a> väljer du en kant på menyn. I 9.1 och senare kan du växla kant med ett tryck.</p>
+<p>Se demon i <strong>Inställningar → Support → Guide till ramar</strong> (9.1.1).</p>
+</details>
+</section>
+<section aria-labelledby="larger-editor" class="section">
+<h2 id="larger-editor">Använd den större redigeraren på iPad eller iPhone Duo</h2>
+<p>Följ samma steg ovan för att välja foto, format, kantfärg och bredd. I Simple Border 8.8.0 kan iPad och iPhone Duo visa foto- och redigeringskontrollerna sida vid sida i landskapet. Layouten anpassas när du roterar enheten, viker ut Duo eller ändrar storlek på fönstret. Kontrollerna kan flyttas när det tillgängliga utrymmet ändras; kontrollera förhandsgranskningen av fotot innan du sparar.</p>
+<p><small>Layout som beskrivs i 8.8.0 release notes på <a data-umami-event="app-store-download" data-umami-event-location="howto-layout-release" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-iphone-guide&amp;mt=8" rel="noopener" target="_blank">App Store</a>.</small></p>
+</section>
+<section aria-labelledby="check-export" class="section">
+<h2 id="check-export">Kontrollera upplösning, metadata och HDR innan du delar</h2>
+<p>Att behålla hela kompositionen och behålla pixeldimensionerna skiljer sig från att producera en förlustfri fil. Exportformat och kvalitetsinställningar har fortfarande betydelse. Spara en bild först och inspektera den i full storlek innan du använder samma stil på en batch.</p>
+<p>För uppmätta utdatadimensioner och kamera-metadataresultat, se vårt <a href="/sv/basta-appar-for-vita-fotoramar.html#methodology">sex-apps fotoexporttest</a>. Jämförelsen använder ett Sony ZV-E10-foto; det skapar inte identiska resultat för varje ingång eller appversion.</p>
+<p>På iOS och macOS stöder Simple Border bevarande av HDR i kompatibla foton och videor. Håll HDR aktiverat för en HDR export eller tryck på HDR pillret eller aktivera <strong>Spara alltid som SDR</strong> i Inställningar för SDR. Visnings- och visningsappen påverkar hur höjdpunkterna visas. Följ <a href="/sv/fotoramar-utan-att-forlora-hdr-exif.html">exportguiden för HDR och EXIF</a> för en steg-för-steg-kontroll av höjdpunkter och kameradetaljer.</p>
+</section>
+<section aria-labelledby="tips-borders" class="section">
+<h2 id="tips-borders">Tips för snyggare bårder på iPhone</h2>
+<ul>
+<li><strong>Håll tjockleken konsekvent.</strong> Använd samma kantbredd över en serie så att ditt flöde ser avsiktligt ut.</li>
+<li><strong>Matcha ditt ämne.</strong> Vita bårder känns klassiska; <a href="/sv/lagg-till-svart-ram-pa-foto.html">svarta eller mörka kanter</a> kan fungera bättre för nattbilder eller stämningsfulla bilder; färgkanter är bra för varumärkeskonsistens.</li>
+<li><strong>Använd rätt bildförhållande.</strong> För Instagram flödet får vertikal 4:5 vanligtvis mer skärmutrymme än kvadratisk; Berättelser och rullar är 9:16.</li>
+<li><strong>Titta på bildkvalitet.</strong> Undvik appar som alltför komprimerar ditt foto; kontrollera resultatet i full storlek innan du postar.</li>
+</ul>
+<p><small>Simple Border är byggd för att hålla upplösningen hög och lägga till ramar som pixlar, vilket gör den särskilt bra för fotografer, marknadsföringstillgångar och utskrifter.</small></p>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Relaterade guider</h2>
+<p>Vill du välja rätt Instagram storlek först? Läs <a href="/sv/instagram-bilder-utan-beskarning.html">Instagram -formatguiden</a>. Förbereder du flera foton för ett inlägg? Använd <a href="/sv/instagram-karusell-iphone.html">fotoguiden Instagram karusellen</a>. För ett fokuserat arbetsflöde, se <a href="/sv/lagg-till-svart-ram-pa-foto.html">hur du lägger till en svart ram eller svarta fält</a>. Väljer du en app? Jämför <a href="/sv/basta-appar-for-vita-fotoramar.html">sex appar med vita ramar och deras uppmätta export</a>.</p>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/sv/">Simple Border</a> · Alla rättigheter reserverade.</div>
+<nav aria-label="Navigering i sidfoten"><a href="/sv/#guides">Guider</a> <a href="/sv/nyheter-ios.html">Nyheter</a> <a href="mailto:support+simpleborder@sneawo.com">Support</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Integritet</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Användarvillkor</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="Språk"><details><summary>Språk · Svenska</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-add-borders-to-photos-on-iphone.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/foto-rahmen-iphone.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/anadir-bordes-fotos-iphone.html">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/ajouter-bordure-photo-iphone.html">Français</a></li>
+<li><a lang="hi" hreflang="hi" href="/hi/iphone-par-photo-border.html">हिन्दी</a></li>
+<li><a lang="ja" hreflang="ja" href="/ja/iphone-photo-frame.html">日本語</a></li>
+<li><a lang="ko" hreflang="ko" href="/ko/iphone-photo-border.html">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/adicionar-bordas-fotos-iphone.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/tilfoej-kant-til-foto-iphone.html">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/tambah-bingkai-foto-iphone.html">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/aggiungere-bordi-foto-iphone.html">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/fotorand-toevoegen-iphone.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/dodaj-ramke-do-zdjecia-iphone.html">Polski</a></li>
+<li><span lang="sv" aria-current="page">Svenska</span></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>トリミングせずに写真をInstagramに投稿する方法 – Simple Border</title>
+<meta content="Instagram用に写真をトリミングせずにフォーマットします。正方形、4:5、3:4、9:16 形式を比較し、 Simple Borderを使用してきれいな境界線またはぼかした境界線を追加します。" name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/ja/instagram-no-crop.html" rel="canonical"/>
+<meta content="トリミングせずに写真をInstagramに投稿する方法" property="og:title"/>
+<meta content="適切なInstagram形式を選択し、写真全体を表示したままにして、きれいな境界線またはぼかした境界線でエクスポートします。" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://simpleborder.app/ja/instagram-no-crop.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.12), rgba(11, 11, 12, 0.75));
+            border-bottom: 1px solid var(--border);
+            transition: background .2s ease;
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, 0.2), rgba(11, 11, 12, 0.7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            letter-spacing: .1px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy {
+            color: var(--muted);
+        }
+
+        @media (max-width: 540px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            position: relative;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .logo::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #fff;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: .2px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(26px, 5vw, 44px);
+            letter-spacing: -.4px;
+            line-height: 1.12;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 20px;
+            font-size: 17px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-store {
+            justify-content: flex-end;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid #f5f5f7;
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            display: block;
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .section {
+            margin: 30px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .section h3 {
+            margin: 18px 0 8px;
+            font-size: 17px;
+        }
+
+        .section p {
+            margin: 0 0 10px;
+            color: var(--fg);
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .section a:hover {
+            color: #a7f3ad;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 0 0 10px 20px;
+            padding: 0;
+            color: var(--fg);
+        }
+
+        .section li {
+            margin: 4px 0;
+        }
+
+        .section small {
+            color: var(--muted);
+        }
+
+        .format-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .format-card,
+        .choice-card {
+            border: 1px solid var(--border);
+            background: #101014;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .format-preview {
+            height: 132px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 12px;
+        }
+
+        .ratio-shape {
+            display: grid;
+            place-items: center;
+            border: 2px solid rgba(126, 231, 135, .8);
+            background: linear-gradient(145deg, #24242a, #101014);
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .ratio-square {
+            width: 96px;
+            height: 96px;
+        }
+
+        .ratio-portrait {
+            width: 84px;
+            height: 105px;
+        }
+
+        .ratio-photo {
+            width: 84px;
+            height: 112px;
+        }
+
+        .ratio-story {
+            width: 70px;
+            height: 124px;
+        }
+
+        .format-card h3,
+        .choice-card h3 {
+            margin-top: 0;
+        }
+
+        .format-card p,
+        .choice-card p {
+            color: var(--muted);
+        }
+
+        .format-dims {
+            color: var(--accent) !important;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 0 6px !important;
+            letter-spacing: .2px;
+        }
+
+        .example-grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .example-card {
+            margin: 0;
+        }
+
+        .example-card img {
+            width: 100%;
+            display: block;
+            border: 1px solid var(--border);
+            background: #111;
+        }
+
+        .example-card figcaption {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .step-image {
+            margin: 14px 0 4px;
+            text-align: center;
+        }
+
+        .step-image img {
+            width: 100%;
+            max-width: 320px;
+            display: inline-block;
+            border: 1px solid var(--border);
+            background: #111;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .faq {
+            margin-top: 16px;
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 14px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 40px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 820px) {
+            .format-grid,
+            .example-grid,
+            .choice-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 20px;
+            }
+
+            .format-preview {
+                height: 118px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "切り取らずにInstagram用に写真をフォーマットする方法",
+  "dateModified": "2026-10-26",
+  "description": "画像の重要な部分をトリミングせずに、 Simple Borderを使用してInstagram用に写真をフォーマットするためのステップバイステップの手順。",
+  "image": "https://simpleborder.app/i/how-to/ig-white-border.jpg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhoneまたは Android スマートフォン"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "写真またはビデオを選択してください",
+      "text": "Simple Borderを開き、 Instagram用に準備したい写真またはビデオを選択します。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Instagramフォーマットを選択してください",
+      "text": "投稿する場所に応じて、スクエア、4:5、3:4、または 9:16 を選択します。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "枠線のスタイルを選択してください",
+      "text": "画像を切り取らずに空のスペースを埋めるには、単色の境界線または柔らかいぼかした境界線を使用します。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "エクスポートして投稿する",
+      "text": "結果を保存し、写真全体が表示された状態でInstagramにアップロードします。"
+    }
+  ],
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Instagram写真をトリミングしないようにするにはどうすればよいですか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Instagram表示できる形式に写真を入れます。 Simple Border画像を切り込むのではなく、画像の周囲にスペースを追加します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "枠線を追加すると画質が低下しますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border 、元の画像の周囲にピクセルを追加し、エクスポートを鮮明に保つように構築されています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "カルーセルにはどの形式を使用すればよいですか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "各スライドに 1 つの形式を使用します。正方形は混合写真の場合はシンプルですが、4:5 ではフィードの垂直方向のスペースが広がります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "上下にぼやけたバーのある風景写真を投稿するにはどうすればよいですか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Borderで風景写真を開き、正方形 (1:1) や 4:5 などの縦長のキャンバスを選択し、柔らかいぼかし境界線を選択します。上下に追加されたスペースでは、写真のぼかしたバージョンが使用されていますが、全体の構成は表示されたままです。ストーリーの場合は、9:16 を選択します。プレビューを確認し、フレーム画像をエクスポートし、保存したファイルをInstagramにアップロードします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "白い境界線を使用するか、ぼかした境界線を使用する必要がありますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "クリーンなギャラリールックには白または黒を使用してください。何もない空間を画像の一部のように感じさせたい場合は、ソフトブラーを使用します。"
+      }
+    }
+  ],
+  "inLanguage": "ja"
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-format-images-for-instagram-without-cropping.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/instagram-bilder-ohne-zuschnitt.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/imagenes-para-instagram-sin-recortar.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/photos-instagram-sans-recadrage.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/bina-crop-instagram-photo.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/instagram-no-crop.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/instagram-photo-no-crop.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/fotos-instagram-sem-corte.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/instagram-fotos-uden-beskaering.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/foto-instagram-tanpa-potong.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/foto-instagram-senza-ritaglio.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/instagram-fotos-zonder-bijsnijden.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/zdjecia-na-instagram-bez-kadrowania.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/instagram-bilder-utan-beskarning.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-format-images-for-instagram-without-cropping.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/ja/ios-update.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">9.0.0 の新機能</span><span class="promo-copy">iPhoneおよびiPadでは写真やビデオを二重枠でフレームに収めることができます。</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="ホームへ" href="/ja/"><img alt="Simple Borderのアプリアイコン" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/ja/">Simple Border</a></div>
+</div>
+<nav aria-label="Simple Borderをダウンロード" class="store-links header-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="instagram-format-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-instagram-formats&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="App Storeからダウンロード"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="instagram-format-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Google Playからダウンロード"/>
+</a>
+</nav>
+</header>
+<main>
+<h1 class="page-title">トリミングせずに写真をInstagramに投稿する方法</h1>
+<p class="subtitle">適切な形状を選択し、写真全体を表示したままにして、 Simple Borderからきれいな投稿をエクスポートします。</p>
+<section class="intro">
+<p>Instagram 、写真が投稿したい場所にすでに適合している場合に最適に機能します。図形の幅が広すぎたり、高さが高すぎたりすると、 Instagramトリミングされる場合があります。 Simple Border 、写真の周囲にスペースを追加することでこの問題を解決し、画像全体が表示されたままになります。</p>
+</section>
+<section aria-labelledby="pick-format" class="section">
+<h2 id="pick-format">形式を選択してください</h2>
+<p>写真が表示される場所から始めます。これらは、ほとんどの人が必要とする実際的な選択肢です。</p>
+<div class="format-grid">
+<article class="format-card">
+<div aria-hidden="true" class="format-preview">
+<div class="ratio-shape ratio-square">1:1</div>
+</div>
+<h3>1:1 正方形</h3>
+<p class="format-dims">1080 × 1080 ピクセル</p>
+<p>クラシックなグリッドの外観。 1 つのセットにポートレート写真と風景写真を混在させる場合に適しています。</p>
+</article>
+<article class="format-card">
+<div aria-hidden="true" class="format-preview">
+<div class="ratio-shape ratio-portrait">4:5</div>
+</div>
+<h3>4:5 ポートレート</h3>
+<p class="format-dims">1080 × 1350 ピクセル</p>
+<p>安全なフィードのデフォルト。写真に大きすぎることを感じさせずに、より垂直方向のスペースを与えます。</p>
+</article>
+<article class="format-card">
+<div aria-hidden="true" class="format-preview">
+<div class="ratio-shape ratio-photo">3:4</div>
+</div>
+<h3>3:4写真</h3>
+<p class="format-dims">1080×1440ピクセル</p>
+<p>フィードやプロフィール グリッドによくフィットする縦長の縦長の形状。これは、直立して撮影したiPhone写真と一致します。カメラはデフォルトで 4:3 で撮影しますが、縦に保持すると 3:4 になります。そのため、トリミングなしでフルフレームが収まります。</p>
+</article>
+<article class="format-card">
+<div aria-hidden="true" class="format-preview">
+<div class="ratio-shape ratio-story">9:16</div>
+</div>
+<h3>9:16 ストーリー/リール</h3>
+<p class="format-dims">1080 × 1920 ピクセル</p>
+<p>ストーリー、リールのカバー、フルハイトの共有用に垂直画面いっぱいに表示されます。</p>
+</article>
+</div>
+<p><small>これらは各形状に対して一般的に推奨されるサイズです。 Simple Border写真を縮小しません。画像の最大解像度でボーダーを追加するため、エクスポートは通常これらの数値よりも大きくなり、鮮明なままになります。また、多くの写真家は、コンピューターから instagram.com に投稿すると、電話アプリよりも多少詳細が保存されることに気付きます。公式の制限については、 <a href="https://www.facebook.com/help/instagram/1631821640426723" rel="noopener" target="_blank">Instagramヘルプ</a>を参照してください。</small></p>
+</section>
+<section aria-labelledby="showcases" class="section">
+<h2 id="showcases">境界線がトリミングよりも優れている理由</h2>
+<p>写真を強制的にフレームいっぱいにすると、 Instagram何かを切り取らなければなりません。境界線がショット全体を保持します。</p>
+<div class="example-grid">
+<figure class="example-card">
+<img alt="シーンの下部が切り取られたフレームいっぱいの背の高い写真" loading="lazy" src="/i/how-to/ig-no-border-top.jpg"/>
+<figcaption>フレームを埋めればトップを維持できますが、食品カウンターは切り取られます。</figcaption>
+</figure>
+<figure class="example-card">
+<img alt="同じ写真が下にフレーム化されているため、シーンの上部が切り取られています" loading="lazy" src="/i/how-to/ig-no-border-bottom.jpg"/>
+<figcaption>カウンターを節約するために下にシフトすると、代わりに上部がドロップアウトします。</figcaption>
+</figure>
+<figure class="example-card">
+<img alt="同じ写真に白い境界線を付けて、画像全体が表示されるようにします" loading="lazy" src="/i/how-to/ig-white-border.jpg"/>
+<figcaption>白い境界線を追加すると、写真全体が収まり、何も切り取られません。</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="steps" class="section">
+<h2 id="steps">Simple Borderで写真をフォーマットする</h2>
+<ol>
+<li><strong>写真またはビデオを選択します</strong><br/> Simple Borderを開き、投稿するメディアを選択します。</li>
+<li><strong>Instagramフォーマットを選択する</strong><br/>投稿に応じて、スクエア、4:5、3:4、または 9:16 を使用します。</li>
+<li><strong>実線またはぼかした境界線を選択します</strong><br/>追加したスペースを溶け込ませたい場合は、白、黒、カスタム カラー、または柔らかいぼかした境界線を使用します。</li>
+<li><strong>エクスポートと投稿</strong><br/>結果を保存し、画像全体が表示された状態でInstagramにアップロードします。</li>
+</ol>
+</section>
+<section aria-labelledby="which-format" class="section">
+<h2 id="which-format">どの形式を使用すればよいですか?</h2>
+<div class="choice-grid">
+<article class="choice-card">
+<h3>シングルフィード写真</h3>
+<p>より多くの画面スペースが必要な場合は、4:5 を使用します。構図のバランスがすでに整っている場合は正方形を使用します。</p>
+</article>
+<article class="choice-card">
+<h3>カルーセル</h3>
+<p>各スライドに 1 つの形式を使用します。混合形状の場合は正方形が最も簡単です。 4:5の方が没入感が高いです。</p>
+</article>
+<article class="choice-card">
+<h3>風景写真</h3>
+<p>トリミングによりシーンの重要な部分が削除される場合は、正方形または境界線付きの 4:5 を使用してください。<a href="#landscape-blurred-bars">柔らかい背景にはぼかしたバーを使用します</a>。</p>
+</article>
+<article class="choice-card">
+<h3>ポートレート写真</h3>
+<p>カメラの写真と一致する場合は、最初に 3:4 を試してください。馴染みのあるフィード形状が必要な場合は、4:5 を使用します。</p>
+</article>
+<article class="choice-card">
+<h3>ストーリーとリール</h3>
+<p>9:16を使用します。元の写真の高さが足りない場合は、ぼかした境界線を追加します。</p>
+</article>
+<article class="choice-card">
+<h3>すっきりとしたギャラリーの外観</h3>
+<p>白い枠線を使用するか、<a href="/ja/black-photo-border.html">黒い枠線のガイド</a>に従い、セット全体で同じ太さを保ちます。</p>
+</article>
+</div>
+</section>
+<section aria-labelledby="faq" class="section">
+<h2 id="faq">よくある質問</h2>
+<div class="faq">
+<div class="faq-item">
+<h3>Instagram写真をトリミングしないようにするにはどうすればよいですか?</h3>
+<p>Instagram表示できる形式に写真を入れます。 Simple Border画像を切り込むのではなく、画像の周囲にスペースを追加します。</p>
+</div>
+<div class="faq-item">
+<h3>枠線を追加すると画質が低下しますか?</h3>
+<p>Simple Border 、元の画像の周囲にピクセルを追加し、エクスポートを鮮明に保つように構築されています。</p>
+</div>
+<div class="faq-item">
+<h3>カルーセルにはどの形式を使用すればよいですか?</h3>
+<p>各スライドに 1 つの形式を使用します。正方形は混合写真の場合はシンプルですが、4:5 ではフィードの垂直方向のスペースが広がります。</p>
+</div>
+<div class="faq-item">
+<h3 id="landscape-blurred-bars">上下にぼやけたバーのある風景写真を投稿するにはどうすればよいですか?</h3>
+<p>Simple Borderで風景写真を開き、正方形 (1:1) や 4:5 などの縦長のキャンバスを選択し、柔らかいぼかし境界線を選択します。上下に追加されたスペースでは、写真のぼかしたバージョンが使用されていますが、全体の構成は表示されたままです。ストーリーの場合は、9:16 を選択します。プレビューを確認し、フレーム画像をエクスポートし、保存したファイルをInstagramにアップロードします。</p>
+</div>
+<div class="faq-item">
+<h3>白い境界線を使用するか、ぼかした境界線を使用する必要がありますか?</h3>
+<p>クリーンなギャラリールックには白または黒を使用してください。何もない空間を画像の一部のように感じさせたい場合は、ソフトブラーを使用します。</p>
+</div>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">関連ガイド</h2>
+<p>複数の写真をまとめて投稿するなら、<a href="/ja/instagram-carousel-iphone.html">Instagramカルーセルのガイド</a>をご覧ください。写真に初めて枠を付けるなら、<a href="/ja/iphone-photo-frame.html">写真に枠を付ける方法</a>から始めましょう。暗い枠で写真を引き立てたい場合は、<a href="/ja/black-photo-border.html">黒い枠や黒帯を付ける方法</a>をご覧ください。</p>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/ja/">Simple Border</a> · 無断転載を禁じます。</div>
+<nav aria-label="フッターナビゲーション"><a href="/ja/#guides">ガイド</a> <a href="/ja/ios-update.html">アップデート履歴</a> <a href="mailto:support+simpleborder@sneawo.com">サポート</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">プライバシー</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">利用規約</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="言語"><details><summary>言語 · 日本語</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-format-images-for-instagram-without-cropping.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/instagram-bilder-ohne-zuschnitt.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/imagenes-para-instagram-sin-recortar.html">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/photos-instagram-sans-recadrage.html">Français</a></li>
+<li><a lang="hi" hreflang="hi" href="/hi/bina-crop-instagram-photo.html">हिन्दी</a></li>
+<li><span lang="ja" aria-current="page">日本語</span></li>
+<li><a lang="ko" hreflang="ko" href="/ko/instagram-photo-no-crop.html">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/fotos-instagram-sem-corte.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/instagram-fotos-uden-beskaering.html">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/foto-instagram-tanpa-potong.html">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/foto-instagram-senza-ritaglio.html">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/instagram-fotos-zonder-bijsnijden.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/zdjecia-na-instagram-bez-kadrowania.html">Polski</a></li>
+<li><a lang="sv" hreflang="sv" href="/sv/instagram-bilder-utan-beskarning.html">Svenska</a></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

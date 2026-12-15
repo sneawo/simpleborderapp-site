@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>写真に黒い枠や黒帯を付ける方法 – Simple Border</title>
+<meta content="写真の四辺すべてに黒いフレームを追加するか、写真の上下に黒いバーを追加します。 iPhoneと Android のエクスポートと正確な設定の両方を参照してください。" name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/ja/black-photo-border.html" rel="canonical"/>
+<meta content="写真に黒い枠や黒帯を付ける方法" property="og:title"/>
+<meta content="写真の四方に黒いフレームを追加するか、写真の上下または横に黒いバーを追加します。例を参照し、 iPhoneまたは Android で切り抜きなしの手順に従ってください。" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://simpleborder.app/ja/black-photo-border.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/how-to/black-bars-example.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            background: linear-gradient(90deg, rgba(126, 231, 135, .12), rgba(11, 11, 12, .75));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, .2), rgba(11, 11, 12, .7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy,
+        .subtitle {
+            color: var(--muted);
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store {
+            margin-top: 18px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(30px, 6vw, 48px);
+            line-height: 1.12;
+            letter-spacing: -.5px;
+        }
+
+        .subtitle {
+            margin: 0 0 22px;
+            font-size: 17px;
+        }
+
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 22px;
+        }
+
+        .section h3 {
+            margin: 20px 0 8px;
+            font-size: 18px;
+        }
+
+        .section p {
+            margin: 0 0 12px;
+        }
+
+        .section ol,
+        .section ul {
+            margin: 0 0 12px 20px;
+            padding: 0;
+        }
+
+        .section li {
+            margin: 8px 0;
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .guide-image {
+            display: block;
+            width: min(100%, 340px);
+            height: auto;
+            max-height: 620px;
+            margin: 18px auto;
+            object-fit: cover;
+            object-position: top;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .comparison-grid figure {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .comparison-grid img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .comparison-grid figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+        }
+
+        .comparison-grid strong {
+            display: block;
+            color: var(--fg);
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-item h3,
+        .faq-item p {
+            margin: 0 0 6px;
+        }
+
+        .bottom-cta {
+            text-align: center;
+        }
+
+        .bottom-cta .store-links {
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 40px 0 16px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .wrap {
+                padding: 20px;
+            }
+
+            .comparison-grid {
+                gap: 10px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "写真に黒い枠線または黒いバーを追加する方法",
+  "description": "トリミングせずに写真に黒い枠、黒いフレーム、または黒いバーを追加するためのステップバイステップの手順。",
+  "dateModified": "2026-11-29",
+  "image": "https://simpleborder.app/i/how-to/black-border-color-picker.jpg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhoneまたは Android スマートフォン"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "写真を開く",
+      "text": "Simple Borderを開き、フレームに入れたい写真を選択します。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "アスペクト比を選択してください",
+      "text": "各辺のフレームに [オリジナル] を選択するか、正方形、4:5、または 9:16 を選択して特定の形式に適合する黒いバーを作成します。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "黒を選択してください",
+      "text": "カラーピッカーを開き、境界線の色として黒を選択します。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "境界線を調整する",
+      "text": "すべての辺の境界線のフレーム サイズを大きくします。選択したアスペクト比によって作成された未使用のスペースに黒いバーのみを表示したい場合は、フレーム サイズを 0 に設定します。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "写真をエクスポートする",
+      "text": "完成したイメージを保存または共有します。 Simple Border元の構成をトリミングせずにピクセルとしてボーダーを追加します。"
+    }
+  ],
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "iPhoneまたは Android で写真に黒い枠線を追加するにはどうすればよいですか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Borderで写真を開き、アスペクト比を選択し、カラーピッカーで黒を選択し、境界線の幅を調整して、画像をエクスポートします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "写真をトリミングせずに黒いバーを追加するにはどうすればよいですか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "必要な出力アスペクト比を選択し、境界線の色を黒に設定し、フレーム サイズを 0 に設定します。 Simple Borderでは、写真を拡大したりトリミングしたりする代わりに、未使用のスペースのみを黒いバーで埋めます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "黒枠を追加すると画質が低下しますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border写真の構成をトリミングするのではなく、写真の周囲にピクセルを追加します。ピクセル寸法を維持しても、ロスレス ファイルが保証されるわけではありません。エクスポート形式と品質設定は、保存された画像に影響します。 写真エクスポート テスト で測定された寸法とメタデータを比較し、バッチをエクスポートする前に保存された画像をフル サイズで検査します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "動画に黒い枠線を追加できますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。同じ枠線の色、アスペクト比、エクスポート ワークフローが、サポートされているビデオで機能します。"
+      }
+    }
+  ],
+  "inLanguage": "ja"
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-add-black-borders-to-photos.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/schwarze-fotoraender.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/anadir-bordes-negros-fotos.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/ajouter-bordures-noires-photo.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/photo-par-kala-border.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/black-photo-border.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/black-photo-border.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/adicionar-bordas-pretas-fotos.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/sort-kant-om-foto.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/tambah-bingkai-hitam-foto.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/aggiungere-bordi-neri-foto.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/zwarte-rand-om-foto.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/dodaj-czarna-ramke-do-zdjecia.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/lagg-till-svart-ram-pa-foto.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-add-black-borders-to-photos.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/ja/ios-update.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">9.0.0 の新機能</span><span class="promo-copy">iPhoneおよびiPadでは写真やビデオを二重枠でフレームに収めることができます。</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="ホームへ" href="/ja/"><img alt="Simple Borderのアプリアイコン" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/ja/">Simple Border</a></div>
+</div>
+<nav aria-label="Simple Borderをダウンロード" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="App Storeからダウンロード"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Google Playからダウンロード"/>
+</a>
+</nav>
+</header>
+<main>
+<h1 class="page-title">写真に黒い枠や黒帯を付ける方法</h1>
+<p class="subtitle" id="quick-answer-title">iPhoneまたは Android では、 Simple Borderで写真を開き、カラー ピッカーで黒を選択します。フレーム サイズを大きくして、4 辺すべてに黒を追加します。風景写真の上下にバーを追加するには、正方形のキャンバスを選択し、フレーム サイズを 0 に設定します。</p>
+<section aria-label="同じ写真に 2 つの黒い境界線を設定する" id="border-vs-bars">
+<div class="comparison-grid">
+<figure>
+<img alt="四方に黒いスペースがある正方形のキャンバスに描かれた海岸の写真" height="1280" src="/i/how-to/black-frame-example.jpg" width="1280"/>
+<figcaption><strong>4 辺すべてが黒いフレーム</strong>「正方形」を選択し、左右にも黒が表示されるまでフレーム サイズを大きくします。</figcaption>
+</figure>
+<figure>
+<img alt="左右の端まで同じ海岸が広がっており、上下に黒い帯がある" height="1280" src="/i/how-to/black-bars-example.jpg" width="1280"/>
+<figcaption><strong>上下の黒いバー</strong>[正方形] を選択し、フレーム サイズを 0 のままにします。写真の全幅がキャンバスいっぱいに表示されます。</figcaption>
+</figure>
+</div>
+<p id="choose-black-border">写真の元の形状を維持するには、 <strong>オリジナル</strong>を選択し、フレーム サイズを大きくします。ポートレートの横のバーの場合は、幅の広いキャンバスを選択し、サイズを<strong>0</strong>のままにします。キャンバスと写真が同じ形状の場合、バーを配置するスペースはありません。</p>
+<div aria-label="Simple Borderをダウンロード" class="store-links intro-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-intro" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="App Storeからダウンロード"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-intro" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Google Playからダウンロード"/>
+</a>
+</div>
+</section>
+<section aria-labelledby="black-border-steps" class="section">
+<h2 id="black-border-steps">Simple Borderで黒枠を追加する</h2>
+<ol>
+<li><strong>写真を開きます。</strong> Simple Borderを起動し、フレームに入れたい写真またはビデオを選択します。</li>
+<li><strong>アスペクト比を選択します。</strong>全辺のフレームに [オリジナル] を使用するか、写真を特定の形式に合わせる必要がある場合は正方形、4:5、または 9:16 を選択します。</li>
+<li><strong>黒を選択してください。</strong>カラーピッカーを開き、実線の境界線として黒を選択します。</li>
+<li><strong>フレームサイズを設定します。</strong>値を大きくすると、四方に黒い境界線が表示されます。選択したアスペクト比によって作成された未使用のスペースに黒いバーのみを表示したい場合は、 <strong>0</strong>に設定します。</li>
+<li><strong>輸出。</strong>完成した画像を保存するか、直接共有します。アプリは、元の写真を切り取るのではなく、ピクセルとして境界線を追加します。</li>
+</ol>
+<p>Android を使用していますか?<a href="/ja/android-photo-frame.html#android-saved-exports">保存された写真やビデオの場所</a>を含む、 <a href="/ja/android-photo-frame.html">Android の写真境界ガイド</a>に従ってください。</p>
+<img alt="風景写真の周りの黒いバーをプレビュー中にSimple Borderで黒を選択する" class="guide-image" height="1280" loading="lazy" src="/i/how-to/black-border-color-picker.jpg" width="591"/>
+</section>
+<section aria-labelledby="aspect-ratio" class="section">
+<h2 id="aspect-ratio">適切な形式を選択してください</h2>
+<ul>
+<li><strong>オリジナル:</strong>写真の形状を変えずに、均一な黒のフレームを追加します。</li>
+<li><strong>正方形 (1:1):</strong>正方形のソーシャル投稿や一貫したカルーセルのサイズに便利です。</li>
+<li><strong>ポートレート (4:5):</strong> Instagramフィード内のより多くの垂直スペースを埋めます。</li>
+<li><strong>縦型 (9:16):</strong>ストーリー、リール、その他の全画面配置用に横長または正方形のメディアを準備します。</li>
+</ul>
+<p>黒いバーの場合は、ターゲット比率を選択し、フレーム サイズを<strong>0</strong>に設定します。 Simple Border画像を拡大するのではなく、未使用のキャンバスを黒で塗りつぶすため、重要な詳細がフレーム内に残ります。</p>
+</section>
+<section aria-labelledby="other-styles" class="section">
+<h2 id="other-styles">推奨される色とぼかした境界線</h2>
+<p>黒だけが選択肢ではありません。カラー ピッカーは、写真にすでに表示されている色を提案できるため、境界線が画像とつながっているように感じられます。空のスペースを写真の延長のように感じさせたい場合は、単色から柔らかいぼかした境界線に切り替えることもできます。</p>
+<p>一貫したギャラリーまたはポートフォリオを作成するには、セット全体で同じ黒の実線の境界線を使用します。ストーリーやビデオの場合、ブラーを使用すると、クロップを回避しながら、より没入感を感じることができます。</p>
+</section>
+<section aria-labelledby="black-border-faq" class="section">
+<h2 id="black-border-faq">よくある質問</h2>
+<div class="faq-item">
+<h3>iPhoneまたは Android で写真に黒い枠線を追加するにはどうすればよいですか?</h3>
+<p>Simple Borderで写真を開き、アスペクト比を選択し、カラーピッカーで黒を選択し、境界線の幅を調整して、画像をエクスポートします。</p>
+</div>
+<div class="faq-item">
+<h3>写真をトリミングせずに黒いバーを追加するにはどうすればよいですか?</h3>
+<p>必要な出力アスペクト比を選択し、境界線の色を黒に設定し、フレーム サイズを 0 に設定します。 Simple Borderでは、写真を拡大したりトリミングしたりする代わりに、未使用のスペースのみを黒いバーで埋めます。</p>
+</div>
+<div class="faq-item">
+<h3>黒枠を追加すると画質が低下しますか?</h3>
+<p>Simple Border写真の構成をトリミングするのではなく、写真の周囲にピクセルを追加します。ピクセル寸法を維持しても、ロスレス ファイルが保証されるわけではありません。エクスポート形式と品質設定は、保存された画像に影響します。<a href="/ja/white-border-apps.html#methodology">写真エクスポート テスト</a>で測定された寸法とメタデータを比較し、バッチをエクスポートする前に保存された画像をフル サイズで検査します。</p>
+</div>
+<div class="faq-item">
+<h3>動画に黒い枠線を追加できますか?</h3>
+<p>はい。同じ枠線の色、アスペクト比、エクスポート ワークフローが、サポートされているビデオで機能します。</p>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">関連ガイド</h2>
+<p>一般的なiPhoneワークフローについては、 <a href="/ja/iphone-photo-frame.html">「 iPhoneで写真に枠線を追加する方法」</a>を参照してください。投稿を準備している場合は、 <a href="/ja/instagram-no-crop.html">Instagramフォーマット ガイド</a>でサイズを比較するか、<a href="/ja/instagram-carousel-iphone.html">カルーセル ガイド</a>で複数の画像を準備します。白枠とエクスポートの比較については、 <a href="/ja/white-border-apps.html">6 つの白枠アプリの比較を</a>参照してください。</p>
+</section>
+<section aria-labelledby="try-simple-border" class="section bottom-cta">
+<h2 id="try-simple-border">トリミングせずに黒い境界線を追加します</h2>
+<p>Simple Borderをダウンロードして黒を選択し、数回タップするだけできれいなフレーム付き写真をエクスポートできます。</p>
+<div aria-label="Simple Borderをダウンロード" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-bottom" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="App Storeからダウンロード"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-bottom" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Google Playからダウンロード"/>
+</a>
+</div>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/ja/">Simple Border</a> · 無断転載を禁じます。</div>
+<nav aria-label="フッターナビゲーション"><a href="/ja/#guides">ガイド</a> <a href="/ja/ios-update.html">アップデート履歴</a> <a href="mailto:support+simpleborder@sneawo.com">サポート</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">プライバシー</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">利用規約</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="言語"><details><summary>言語 · 日本語</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-add-black-borders-to-photos.html">English</a></li>
+<li><a lang="de" hreflang="de" href="/de/schwarze-fotoraender.html">Deutsch</a></li>
+<li><a lang="es" hreflang="es" href="/es/anadir-bordes-negros-fotos.html">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/ajouter-bordures-noires-photo.html">Français</a></li>
+<li><a lang="hi" hreflang="hi" href="/hi/photo-par-kala-border.html">हिन्दी</a></li>
+<li><span lang="ja" aria-current="page">日本語</span></li>
+<li><a lang="ko" hreflang="ko" href="/ko/black-photo-border.html">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/adicionar-bordas-pretas-fotos.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/sort-kant-om-foto.html">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/tambah-bingkai-hitam-foto.html">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/aggiungere-bordi-neri-foto.html">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/zwarte-rand-om-foto.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/dodaj-czarna-ramke-do-zdjecia.html">Polski</a></li>
+<li><a lang="sv" hreflang="sv" href="/sv/lagg-till-svart-ram-pa-foto.html">Svenska</a></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

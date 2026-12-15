@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Schwarze Ränder oder Balken zu Fotos hinzufügen – Simple Border</title>
+<meta content="Fügen Sie an allen vier Seiten einen schwarzen Rahmen oder schwarze Balken über und unter einem Foto hinzu. Sehen Sie sich beide Exporte und die genauen Einstellungen für iPhone und Android an." name="description"/>
+<link href="/i/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="https://simpleborder.app/de/schwarze-fotoraender.html" rel="canonical"/>
+<meta content="Schwarze Ränder oder Balken zu Fotos hinzufügen" property="og:title"/>
+<meta content="Fügen Sie auf jeder Seite einen schwarzen Rahmen oder schwarze Balken über, unter oder neben einem Foto hinzu. Sehen Sie sich Beispiele an und befolgen Sie die No-Crop-Schritte auf iPhone oder Android." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://simpleborder.app/de/schwarze-fotoraender.html" property="og:url"/>
+<meta content="https://simpleborder.app/i/how-to/black-bars-example.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+        :root {
+            --bg: #0b0b0c;
+            --fg: #f5f5f7;
+            --muted: #b7b7bd;
+            --accent: #7ee787;
+            --card: #151517;
+            --border: #26262a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+            color: var(--fg);
+            background: radial-gradient(1000px 600px at 80% -10%, #1b1b1f 10%, #0b0b0c 60%);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--fg);
+            text-decoration: none;
+        }
+
+        .promo-bar {
+            display: block;
+            background: linear-gradient(90deg, rgba(126, 231, 135, .12), rgba(11, 11, 12, .75));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .promo-bar:hover {
+            background: linear-gradient(90deg, rgba(126, 231, 135, .2), rgba(11, 11, 12, .7));
+        }
+
+        .promo-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .promo-kicker {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .promo-copy,
+        .subtitle {
+            color: var(--muted);
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px #333;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .store-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .store-badge {
+            display: inline-flex;
+            line-height: 0;
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .store-badge:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .store-badge img {
+            width: auto;
+            height: 40px;
+        }
+
+        .intro-store {
+            margin-top: 18px;
+        }
+
+        .intro-store .store-badge img {
+            height: 44px;
+        }
+
+        .page-title {
+            margin: 28px 0 8px;
+            font-size: clamp(30px, 6vw, 48px);
+            line-height: 1.12;
+            letter-spacing: -.5px;
+        }
+
+        .subtitle {
+            margin: 0 0 22px;
+            font-size: 17px;
+        }
+
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 22px;
+        }
+
+        .section h3 {
+            margin: 20px 0 8px;
+            font-size: 18px;
+        }
+
+        .section p {
+            margin: 0 0 12px;
+        }
+
+        .section ol,
+        .section ul {
+            margin: 0 0 12px 20px;
+            padding: 0;
+        }
+
+        .section li {
+            margin: 8px 0;
+        }
+
+        .section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .guide-image {
+            display: block;
+            width: min(100%, 340px);
+            height: auto;
+            max-height: 620px;
+            margin: 18px auto;
+            object-fit: cover;
+            object-position: top;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .comparison-grid figure {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .comparison-grid img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .comparison-grid figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+        }
+
+        .comparison-grid strong {
+            display: block;
+            color: var(--fg);
+        }
+
+        .faq-item+.faq-item {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-item h3,
+        .faq-item p {
+            margin: 0 0 6px;
+        }
+
+        .bottom-cta {
+            text-align: center;
+        }
+
+        .bottom-cta .store-links {
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 40px 0 16px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .promo-inner {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .wrap {
+                padding: 20px;
+            }
+
+            .comparison-grid {
+                gap: 10px;
+            }
+        }
+    </style>
+<script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "So fügen Sie einem Foto einen schwarzen Rand oder schwarze Balken hinzu",
+  "description": "Schritt-für-Schritt-Anleitung zum Hinzufügen eines schwarzen Randes, eines schwarzen Rahmens oder schwarzer Balken zu einem Foto ohne Zuschneiden.",
+  "dateModified": "2026-11-29",
+  "image": "https://simpleborder.app/i/how-to/black-border-color-picker.jpg",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone oder Android-Telefon"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Simple Border - No Crop"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Öffnen Sie ein Foto",
+      "text": "Öffnen Sie Simple Border und wählen Sie das Foto aus, das Sie einrahmen möchten."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Wählen Sie ein Seitenverhältnis",
+      "text": "Wählen Sie „Original“ für einen Rahmen auf jeder Seite oder wählen Sie „Quadrat“, „4:5“ oder „9:16“, um schwarze Balken zu erstellen, die zu einem bestimmten Format passen."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Wählen Sie Schwarz",
+      "text": "Öffnen Sie den Farbwähler und wählen Sie Schwarz als Rahmenfarbe aus."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Passen Sie den Rand an",
+      "text": "Erhöhen Sie die Rahmengröße, um auf jeder Seite einen Rand zu erhalten. Stellen Sie die Bildgröße auf 0 ein, wenn Sie nur schwarze Balken im ungenutzten Bereich haben möchten, der durch das ausgewählte Seitenverhältnis entsteht."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Exportieren Sie das Foto",
+      "text": "Speichern oder teilen Sie das fertige Bild. Simple Border fügt den Rand in Pixeln hinzu, ohne die Originalkomposition zu beschneiden."
+    }
+  ],
+  "inLanguage": "de"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie füge ich einem Foto auf dem iPhone oder Android einen schwarzen Rand hinzu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Öffnen Sie das Foto in Simple Border, wählen Sie ein Seitenverhältnis, wählen Sie Schwarz im Farbwähler, passen Sie die Rahmenbreite an und exportieren Sie das Bild."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie füge ich schwarze Balken hinzu, ohne das Foto zu beschneiden?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wählen Sie das gewünschte Seitenverhältnis für die Ausgabe, stellen Sie die Rahmenfarbe auf Schwarz und die Rahmengröße auf 0 ein. Simple Border füllt nur den ungenutzten Raum mit schwarzen Balken, anstatt das Foto zu vergrößern oder zu beschneiden."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Reduziert das Hinzufügen eines schwarzen Rahmens die Bildqualität?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple Border werden Pixel um das Foto herum hinzugefügt, anstatt dessen Komposition zu beschneiden. Die Beibehaltung der Pixelabmessungen garantiert keine verlustfreie Datei: Exportformat- und Qualitätseinstellungen wirken sich weiterhin auf das gespeicherte Bild aus. Vergleichen Sie die gemessenen Abmessungen und Metadaten in unserem Fotoexporttest und prüfen Sie dann ein gespeichertes Bild in voller Größe, bevor Sie einen Stapel exportieren."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich Videos schwarze Ränder hinzufügen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Die gleiche Rahmenfarbe, das gleiche Seitenverhältnis und der gleiche Export-Workflow funktionieren mit unterstützten Videos."
+      }
+    }
+  ],
+  "inLanguage": "de"
+}
+</script>
+<!-- simple-border:localization:head:start -->
+<link rel="alternate" hreflang="en" href="https://simpleborder.app/how-to-add-black-borders-to-photos.html">
+<link rel="alternate" hreflang="de" href="https://simpleborder.app/de/schwarze-fotoraender.html">
+<link rel="alternate" hreflang="es" href="https://simpleborder.app/es/anadir-bordes-negros-fotos.html">
+<link rel="alternate" hreflang="fr" href="https://simpleborder.app/fr/ajouter-bordures-noires-photo.html">
+<link rel="alternate" hreflang="hi" href="https://simpleborder.app/hi/photo-par-kala-border.html">
+<link rel="alternate" hreflang="ja" href="https://simpleborder.app/ja/black-photo-border.html">
+<link rel="alternate" hreflang="ko" href="https://simpleborder.app/ko/black-photo-border.html">
+<link rel="alternate" hreflang="pt-BR" href="https://simpleborder.app/pt-br/adicionar-bordas-pretas-fotos.html">
+<link rel="alternate" hreflang="da" href="https://simpleborder.app/da/sort-kant-om-foto.html">
+<link rel="alternate" hreflang="id" href="https://simpleborder.app/id/tambah-bingkai-hitam-foto.html">
+<link rel="alternate" hreflang="it" href="https://simpleborder.app/it/aggiungere-bordi-neri-foto.html">
+<link rel="alternate" hreflang="nl" href="https://simpleborder.app/nl/zwarte-rand-om-foto.html">
+<link rel="alternate" hreflang="pl" href="https://simpleborder.app/pl/dodaj-czarna-ramke-do-zdjecia.html">
+<link rel="alternate" hreflang="sv" href="https://simpleborder.app/sv/lagg-till-svart-ram-pa-foto.html">
+<link rel="alternate" hreflang="x-default" href="https://simpleborder.app/how-to-add-black-borders-to-photos.html">
+<style>
+footer > .sb-languages{display:block;flex:0 0 100%;min-width:0}
+.sb-languages summary{width:fit-content;max-width:100%;cursor:pointer;padding:6px 0;color:var(--fg,#f5f7f5)}
+.sb-languages ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0}
+.sb-languages a,.sb-languages [aria-current]{display:inline-block;padding:6px 0}
+.sb-languages a{color:var(--accent,#7ee787);text-decoration:underline;text-underline-offset:3px}
+.sb-languages summary:focus-visible,.sb-languages a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<!-- simple-border:localization:head:end -->
+</head>
+<body>
+<a class="promo-bar" href="/de/versionsverlauf-ios.html#release-9-0-0">
+<div class="promo-inner"><span class="promo-kicker">Neu in 9.0.0</span> <span class="promo-copy">Rahmen Sie Fotos und Videos mit einem doppelten Rand auf iPhone und iPad ein.</span></div>
+</a>
+<div class="wrap">
+<header>
+<div class="brand">
+<a aria-label="Zur Startseite" href="/de/"><img alt="App-Symbol von Simple Border" class="logo" src="/i/icon.png"/></a>
+<div class="brand-title"><a href="/de/">Simple Border</a></div>
+</div>
+<nav aria-label="Simple Border herunterladen" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-header" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Im App Store laden"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-header" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Bei Google Play herunterladen"/>
+</a>
+</nav>
+</header>
+<main>
+<h1 class="page-title">Schwarze Ränder oder Balken zu Fotos hinzufügen</h1>
+<p class="subtitle" id="quick-answer-title">Öffnen Sie auf iPhone oder Android Ihr Foto in Simple Border und wählen Sie im Farbwähler Schwarz aus. Erhöhen Sie die Rahmengröße, um an allen vier Seiten Schwarz hinzuzufügen. Um über und unter einem Landschaftsfoto Balken hinzuzufügen, wählen Sie eine quadratische Leinwand und stellen Sie die Rahmengröße auf 0 ein.</p>
+<section aria-label="Zwei schwarze Randeinstellungen auf demselben Foto" id="border-vs-bars">
+<div class="comparison-grid">
+<figure>
+<img alt="Ein Küstenfoto auf einer quadratischen Leinwand mit schwarzem Raum auf allen vier Seiten" height="1280" src="/i/how-to/black-frame-example.jpg" width="1280"/>
+<figcaption><strong>Schwarzer Rahmen auf allen vier Seiten</strong> Wählen Sie „Quadrat“ und erhöhen Sie die Rahmengröße, bis auch links und rechts Schwarz zu sehen ist.</figcaption>
+</figure>
+<figure>
+<img alt="Die gleiche Küste erstreckt sich bis zum linken und rechten Rand, mit schwarzen Balken oben und unten" height="1280" src="/i/how-to/black-bars-example.jpg" width="1280"/>
+<figcaption><strong>Schwarze Balken oben und unten.</strong> Wählen Sie „Quadrat“ und belassen Sie die Rahmengröße bei 0. Die gesamte Breite des Fotos füllt die Leinwand aus.</figcaption>
+</figure>
+</div>
+<p id="choose-black-border">Um die ursprüngliche Form des Fotos beizubehalten, wählen Sie <strong>Original</strong> und erhöhen Sie die Rahmengröße. Wählen Sie für Balken neben einem Porträt eine breitere Leinwand und belassen Sie die Größe bei <strong>0</strong>. Wenn Leinwand und Foto die gleiche Form haben, ist kein Platz für Balken.</p>
+<div aria-label="Simple Border herunterladen" class="store-links intro-store">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-intro" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Im App Store laden"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-intro" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Bei Google Play herunterladen"/>
+</a>
+</div>
+</section>
+<section aria-labelledby="black-border-steps" class="section">
+<h2 id="black-border-steps">Fügen Sie mit Simple Border einen schwarzen Rand hinzu</h2>
+<ol>
+<li><strong>Öffnen Sie ein Foto.</strong> Starten Sie Simple Border und wählen Sie das Foto oder Video aus, das Sie einrahmen möchten.</li>
+<li><strong>Wählen Sie ein Seitenverhältnis.</strong> Verwenden Sie „Original“ für einen Rahmen an jeder Seite oder wählen Sie „Quadrat“, „4:5“ oder „9:16“, wenn das Foto in ein bestimmtes Format passen muss.</li>
+<li><strong>Wählen Sie Schwarz.</strong> Öffnen Sie die Farbauswahl und wählen Sie Schwarz für den einfarbigen Rand.</li>
+<li><strong>Stellen Sie die Rahmengröße ein.</strong> Erhöhen Sie den Wert, um auf jeder Seite einen schwarzen Rand zu erhalten. Setzen Sie den Wert auf <strong>0</strong>, wenn Sie nur schwarze Balken im ungenutzten Bereich haben möchten, der durch das ausgewählte Seitenverhältnis entsteht.</li>
+<li><strong>Export.</strong> Speichern Sie das fertige Bild oder teilen Sie es direkt. Die App fügt den Rand als Pixel hinzu, anstatt ihn in das Originalfoto einzuschneiden.</li>
+</ol>
+<p>Verwenden Sie Android? Befolgen Sie die <a href="/de/foto-rahmen-android.html">Android-Anleitung zum Fotorahmen</a> und erfahren Sie, <a href="/de/foto-rahmen-android.html#android-saved-exports">wo Sie gespeicherte Fotos und Videos finden</a>.</p>
+<img alt="Wählen Sie Schwarz in Simple Border aus, während Sie schwarze Balken um ein Landschaftsfoto in der Vorschau anzeigen" class="guide-image" height="1280" loading="lazy" src="/i/how-to/black-border-color-picker.jpg" width="591"/>
+</section>
+<section aria-labelledby="aspect-ratio" class="section">
+<h2 id="aspect-ratio">Wählen Sie das richtige Format</h2>
+<ul>
+<li><strong>Original:</strong> Fügt einen einheitlichen schwarzen Rahmen hinzu, ohne die Form des Fotos zu verändern.</li>
+<li><strong>Quadratisch (1:1):</strong> nützlich für quadratische Social-Media-Beiträge und konsistente Karussellabmessungen.</li>
+<li><strong>Porträt (4:5):</strong> füllt mehr vertikalen Raum im Instagram Feed.</li>
+<li><strong>Vertikal (9:16):</strong> Bereitet Quer- oder Quadratmedien für Stories, Reels und andere Vollbildplatzierungen vor.</li>
+</ul>
+<p>Wählen Sie für schwarze Balken das Zielverhältnis und stellen Sie die Bildgröße auf <strong>0</strong> ein. Simple Border füllt die ungenutzte Leinwand mit Schwarz, anstatt das Bild zu vergrößern, sodass wichtige Details im Rahmen bleiben.</p>
+</section>
+<section aria-labelledby="other-styles" class="section">
+<h2 id="other-styles">Vorgeschlagene Farben und unscharfe Ränder</h2>
+<p>Schwarz ist nicht die einzige Option. Der Farbwähler kann Farben vorschlagen, die bereits in Ihrem Foto vorkommen, wodurch sich der Rand besser mit dem Bild verbindet. Sie können auch von einer Volltonfarbe zu einem weichen, unscharfen Rand wechseln, wenn Sie möchten, dass der leere Bereich wie eine Erweiterung des Fotos wirkt.</p>
+<p>Für eine konsistente Galerie oder ein einheitliches Portfolio verwenden Sie für die gesamte Sammlung denselben durchgehenden schwarzen Rand. Bei Storys oder Videos kann die Unschärfe eindringlicher wirken und gleichzeitig einen Ausschnitt vermeiden.</p>
+</section>
+<section aria-labelledby="black-border-faq" class="section">
+<h2 id="black-border-faq">Häufig gestellte Fragen</h2>
+<div class="faq-item">
+<h3>Wie füge ich einem Foto auf dem iPhone oder Android einen schwarzen Rand hinzu?</h3>
+<p>Öffnen Sie das Foto in Simple Border, wählen Sie ein Seitenverhältnis, wählen Sie Schwarz im Farbwähler, passen Sie die Rahmenbreite an und exportieren Sie das Bild.</p>
+</div>
+<div class="faq-item">
+<h3>Wie füge ich schwarze Balken hinzu, ohne das Foto zu beschneiden?</h3>
+<p>Wählen Sie das gewünschte Seitenverhältnis für die Ausgabe, stellen Sie die Rahmenfarbe auf Schwarz und die Rahmengröße auf 0 ein. Simple Border füllt nur den ungenutzten Raum mit schwarzen Balken, anstatt das Foto zu vergrößern oder zu beschneiden.</p>
+</div>
+<div class="faq-item">
+<h3>Reduziert das Hinzufügen eines schwarzen Rahmens die Bildqualität?</h3>
+<p>Simple Border werden Pixel um das Foto herum hinzugefügt, anstatt dessen Komposition zu beschneiden. Die Beibehaltung der Pixelabmessungen garantiert keine verlustfreie Datei: Exportformat- und Qualitätseinstellungen wirken sich weiterhin auf das gespeicherte Bild aus. Vergleichen Sie die gemessenen Abmessungen und Metadaten in unserem <a href="/de/beste-app-weisse-fotoraender.html#methodology">Fotoexporttest</a> und prüfen Sie dann ein gespeichertes Bild in voller Größe, bevor Sie einen Stapel exportieren.</p>
+</div>
+<div class="faq-item">
+<h3>Kann ich Videos schwarze Ränder hinzufügen?</h3>
+<p>Ja. Die gleiche Rahmenfarbe, das gleiche Seitenverhältnis und der gleiche Export-Workflow funktionieren mit unterstützten Videos.</p>
+</div>
+</section>
+<section aria-labelledby="related-guides" class="section">
+<h2 id="related-guides">Verwandte Leitfäden</h2>
+<p>Für einen allgemeinen iPhone -Workflow lesen Sie, <a href="/de/foto-rahmen-iphone.html">wie Sie Fotos auf iPhone Rahmen hinzufügen</a>. Wenn Sie einen Beitrag vorbereiten, vergleichen Sie die Größen im <a href="/de/instagram-bilder-ohne-zuschnitt.html">Instagram -Format-Leitfaden</a> oder bereiten Sie mehrere Bilder mit dem <a href="/de/instagram-karussell-iphone.html">Karussell-Leitfaden</a> vor. Informationen zu weißen Rahmen und Exportvergleichen finden Sie <a href="/de/beste-app-weisse-fotoraender.html">unter Sechs verglichene Apps mit weißen Rändern</a>.</p>
+</section>
+<section aria-labelledby="try-simple-border" class="section bottom-cta">
+<h2 id="try-simple-border">Fügen Sie einen schwarzen Rand hinzu, ohne ihn zu beschneiden</h2>
+<p>Laden Sie Simple Border herunter, wählen Sie Schwarz und exportieren Sie mit wenigen Fingertipps ein sauber gerahmtes Foto.</p>
+<div aria-label="Simple Border herunterladen" class="store-links">
+<a class="store-badge" data-umami-event="app-store-download" data-umami-event-location="black-border-guide-bottom" href="https://apps.apple.com/app/apple-store/id6451375021?pt=124097192&amp;ct=website-black-borders&amp;mt=8" rel="noopener" target="_blank">
+<img src="/i/store-badges/app-store.svg" alt="Im App Store laden"/>
+</a>
+<a class="store-badge" data-umami-event="google-play-download" data-umami-event-location="black-border-guide-bottom" href="https://play.google.com/store/apps/details?id=com.sneawo.simpleborder" rel="noopener" target="_blank">
+<img src="/i/store-badges/google-play.svg" alt="Bei Google Play herunterladen"/>
+</a>
+</div>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <a href="/de/">Simple Border</a> · Alle Rechte vorbehalten.</div>
+<nav aria-label="Fußzeilennavigation"><a href="/de/#guides">Anleitungen</a> <a href="/de/versionsverlauf-ios.html">Versionsverlauf</a> <a href="mailto:support+simpleborder@sneawo.com">Support</a> <a href="https://sneawo.com/privacy-policy.html" rel="noopener" target="_blank">Datenschutz</a> <a href="https://sneawo.com/terms.html" rel="noopener" target="_blank">Nutzungsbedingungen</a> </nav>
+<!-- simple-border:localization:nav:start -->
+
+<nav class="sb-languages" aria-label="Sprache"><details><summary>Sprache · Deutsch</summary>
+<ul>
+<li><a lang="en" hreflang="en" href="/how-to-add-black-borders-to-photos.html">English</a></li>
+<li><span lang="de" aria-current="page">Deutsch</span></li>
+<li><a lang="es" hreflang="es" href="/es/anadir-bordes-negros-fotos.html">Español</a></li>
+<li><a lang="fr" hreflang="fr" href="/fr/ajouter-bordures-noires-photo.html">Français</a></li>
+<li><a lang="hi" hreflang="hi" href="/hi/photo-par-kala-border.html">हिन्दी</a></li>
+<li><a lang="ja" hreflang="ja" href="/ja/black-photo-border.html">日本語</a></li>
+<li><a lang="ko" hreflang="ko" href="/ko/black-photo-border.html">한국어</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/adicionar-bordas-pretas-fotos.html">Português (Brasil)</a></li>
+<li><a lang="da" hreflang="da" href="/da/sort-kant-om-foto.html">Dansk</a></li>
+<li><a lang="id" hreflang="id" href="/id/tambah-bingkai-hitam-foto.html">Bahasa Indonesia</a></li>
+<li><a lang="it" hreflang="it" href="/it/aggiungere-bordi-neri-foto.html">Italiano</a></li>
+<li><a lang="nl" hreflang="nl" href="/nl/zwarte-rand-om-foto.html">Nederlands</a></li>
+<li><a lang="pl" hreflang="pl" href="/pl/dodaj-czarna-ramke-do-zdjecia.html">Polski</a></li>
+<li><a lang="sv" hreflang="sv" href="/sv/lagg-till-svart-ram-pa-foto.html">Svenska</a></li>
+</ul>
+</details></nav>
+<!-- simple-border:localization:nav:end -->
+</footer>
+</div>
+<script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
