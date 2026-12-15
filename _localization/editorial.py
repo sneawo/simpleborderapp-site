@@ -155,6 +155,8 @@ class EditorialPage(HTMLParser):
             self.link = [a.get('href'), a.get('aria-current'), a.get('aria-label'), []]
             self.cta = 'store-badge' in cls
             self.promo = 'promo-bar' in cls
+        if tag == 'img' and self.cta:
+            self.link[-1].append(a.get('alt') or '')
 
     def handle_endtag(self, tag):
         if tag in COPY_BLOCKS:

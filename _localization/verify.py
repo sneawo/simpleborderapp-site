@@ -26,6 +26,8 @@ class Page(HTMLParser):
         self.links = []
         self.media = []
         self.store_links = []
+        self.store_badges = []
+        self.badge_images = None
         self.ids = []
         self.analytics = []
         self.robots = []
@@ -48,9 +50,18 @@ class Page(HTMLParser):
             href = a['href']
             self.links.append(href)
             if urlsplit(href).netloc in ('apps.apple.com', 'play.google.com'):
-                self.store_links.append((href, tuple(sorted((k, v) for k, v in a.items() if k.startswith('data-umami-')))))
+                store_link = (href, tuple(sorted((k, v) for k, v in a.items() if k.startswith('data-umami-'))))
+                self.store_links.append(store_link)
+                if tag == 'a' and 'store-badge' in a.get('class', '').split():
+                    self.badge_images = []
+                    self.store_badges.append((store_link, self.badge_images))
             if tag == 'use':
                 self.media.append(href)
+        if tag == 'img' and self.badge_images is not None:
+            image = a.copy()
+            assert (image.pop('alt', '') or '').strip(), 'Store badge is missing alternative text'
+            image['src'] = '/' + image['src'].lstrip('/')
+            self.badge_images.append(image)
         if tag == 'link':
             if a.get('rel') == 'canonical':
                 self.canonicals.append(a['href'])
@@ -79,6 +90,8 @@ class Page(HTMLParser):
             self.analytics.append({key: (value or '') for key, value in a.items()})
 
     def handle_endtag(self, tag):
+        if tag == 'a':
+            self.badge_images = None
         if self.open_text != tag:
             return
         text = ''.join(self.buffer).strip()
@@ -119,11 +132,10 @@ def verify(directory, enabled, preview):
             assert len(parsed.ids) == len(set(parsed.ids)), (route, 'duplicate ids')
             assert Counter(parsed.ids) == Counter(ref.ids), (route, 'anchors changed')
             assert Counter(parsed.store_links) == Counter(ref.store_links), (route, 'store links changed')
+            assert parsed.store_badges == ref.store_badges, (route, 'store badge asset, dimensions or placement changed')
+            assert 'localized-store-cta' not in actual, (route, 'text-only store badge or stale CSS')
             normalize = lambda address: urljoin(ORIGIN + '/', address)
-            expected_media = ref.media if lang == 'en' else [
-                address for address in ref.media if '/store-badges/' not in normalize(address)
-            ]
-            assert Counter(map(normalize, parsed.media)) == Counter(map(normalize, expected_media)), (route, 'media changed')
+            assert Counter(map(normalize, parsed.media)) == Counter(map(normalize, ref.media)), (route, 'media changed')
             assert len(parsed.json_sources) == len(ref.json_sources), (route, 'JSON-LD inventory changed')
             if preview:
                 assert parsed.robots == ['noindex, nofollow'] and not parsed.analytics, route
