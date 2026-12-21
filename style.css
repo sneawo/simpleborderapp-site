@@ -1257,9 +1257,92 @@ main, .changelog { overflow-wrap: anywhere; }
     margin-top: 10px;
 }
 
-.hdr-example { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.hdr-demo { overflow-wrap: anywhere; }
 
-.hdr-example img { dynamic-range-limit: no-limit; }
+.hdr-demo .hdr-view {
+    margin: 1.25rem auto 0;
+    max-width: 34rem;
+    position: relative;
+}
+
+.hdr-view picture, .hdr-view img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.hdr-view img { dynamic-range-limit: no-limit; }
+.hdr-view input:not(:checked) ~ picture img { dynamic-range-limit: standard; }
+
+.hdr-view input, .hdr-view label {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 52px;
+    height: 44px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.hdr-view input { opacity: 0; }
+.hdr-view label { display: grid; place-items: center; }
+
+.hdr-view label span {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 30px;
+    border-radius: 30px;
+    color: white;
+    background: rgb(0 0 0 / 72%);
+    font: 600 12px/1 system-ui, sans-serif;
+    box-shadow: 0 0 0 2px var(--accent), 0 0 0 3px #0007;
+}
+
+.hdr-view input:focus-visible + label span { outline: 3px solid white; outline-offset: 4px; }
+
+.hdr-view input:not(:checked) + label span::after {
+    content: "";
+    position: absolute;
+    width: 32px;
+    height: 2px;
+    border-radius: 4px;
+    background: white;
+    box-shadow: 0 0 0 1px #000b;
+    transform: rotate(45deg);
+}
+
+.hdr-view figcaption { margin-top: .75rem; text-align: center; }
+.hdr-view input:checked ~ figcaption .hdr-off,
+.hdr-view input:not(:checked) ~ figcaption .hdr-on { display: none; }
+.hdr-view .hdr-on { color: var(--accent); }
+.hdr-demo .hdr-download { margin: 1.25rem auto 2rem; text-align: center; }
+
+.hdr-charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 1.25rem 0;
+}
+
+.hdr-charts figure { margin: 0; }
+.hdr-charts figcaption { font-weight: 650; }
+.hdr-charts img { display: block; width: 100%; height: auto; margin: .5rem 0; }
+.hdr-axis { position: relative; display: flex; justify-content: space-between; color: var(--muted); font-size: .8125rem; }
+.hdr-axis span { position: absolute; left: 44.444%; transform: translateX(-50%); }
+
+.hdr-demo details { margin-top: 1.5rem; border-top: 1px solid var(--border); }
+.hdr-demo summary { cursor: pointer; color: var(--accent); padding: 1rem 0; font-weight: 600; }
+.hdr-demo details p { font-size: .9375rem; }
+.hdr-demo .hdr-command { background: var(--bg); padding: .875rem; border-radius: 8px; }
+.hdr-demo code { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+    .hdr-charts { grid-template-columns: 1fr; gap: 1rem; }
+}
+
+.hdr-view figcaption strong { display: block; margin-bottom: .25rem; }
+.hdr-view input:not(:checked) + label span { box-shadow: 0 0 0 2px white, 0 0 0 3px #0007; }
 
 .section .export-link {
     display: inline-block;
@@ -1293,15 +1376,6 @@ main, .changelog { overflow-wrap: anywhere; }
 .terms dd {
     margin: 4px 0 0;
     max-width: 74ch;
-}
-
-@media (max-width: 720px) {
-    .hdr-example { grid-template-columns: 1fr; }
-
-    .hdr-example figure {
-        max-width: 360px;
-        margin: 0 auto;
-    }
 }
 
 @media (max-width: 640px) {

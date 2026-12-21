@@ -14,7 +14,7 @@
 <meta content="https://simpleborder.app/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html" property="og:url"/>
 <meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
 <meta content="2026-10-14" property="article:published_time"/>
-<meta content="2026-11-09" property="article:modified_time"/>
+<meta content="2026-12-21" property="article:modified_time"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <link rel="stylesheet" href="../style.css">
 <script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
@@ -31,7 +31,7 @@
       "mainEntityOfPage": "https://simpleborder.app/id/bingkai-foto-tanpa-kehilangan-hdr-exif.html",
       "image": "https://simpleborder.app/i/examples/hdr-iphone-13-preview.jpg",
       "datePublished": "2026-10-14",
-      "dateModified": "2026-11-09",
+      "dateModified": "2026-12-21",
       "author": {
         "@type": "Organization",
         "name": "Simple Border",
@@ -159,7 +159,7 @@
 <article>
 <h1 class="page-title">Tambahkan bingkai foto tanpa kehilangan HDR atau EXIF</h1>
 <p class="subtitle">Pertahankan sorotan terang, simpan detail kamera, dan periksa foto yang sebenarnya Anda simpan.</p>
-<p class="article-meta">Ditulis oleh pengembang Simple Border. Diperbarui <time datetime="2026-11-09">9 November 2026</time>. Alur kerja HDR : iOS dan macOS.</p>
+<p class="article-meta">Ditulis oleh pengembang Simple Border. Diperbarui <time datetime="2026-12-21">21 Desember 2026</time>. Alur kerja HDR : iOS dan macOS.</p>
 <p class="guide-language-note"><small>Panduan ini berbahasa Indonesia. Aplikasi iPhone dan iPad belum menyediakan antarmuka bahasa Indonesia; contoh di sini memakai label bahasa Inggris.</small></p><section aria-label="Jawaban singkat" class="intro">
 <p class="quick-answer"><strong>Jawaban cepat:</strong> Buka foto HDR yang didukung di Simple Border di iPhone atau Mac, pilih batas Anda, dan biarkan HDR aktif saat menyimpan. Jika Anda lebih suka foto tanpa HDR, Anda dapat mematikannya dengan mengaktifkan <strong>Always save as SDR</strong> di Pengaturan. Untuk menyimpan detail kamera EXIF, mulailah dengan foto asli dan periksa hasil yang disimpan. HDR dan EXIF adalah properti terpisah: verifikasi keduanya sebelum berbagi.</p>
 <p>Simple Border memperkenalkan ekspor foto dan video HDR di iOS dan macOS dalam <a href="/id/pembaruan-ios.html#release-8-7-0">versi 8.7.0</a>. Alur kerja di bawah ini menggunakan kontrol tersebut. Lihat ekspor HDR nyata dan pengujian metadata dan resolusi terpisah di bagian bawah.</p>
@@ -190,32 +190,48 @@
 </dl>
 <p><small>Untuk mengetahui perilaku format HDR yang mendasarinya, lihat <a href="https://developer.apple.com/videos/play/wwdc2024/10177/" rel="noopener" target="_blank">Ikhtisar gambar HDR</a> Apple.</small></p>
 </section>
-<section aria-labelledby="hdr-example" class="section">
-<h2 id="hdr-example">Ekspor HDR nyata dari Simple Border</h2>
-<p>Foto iPhone 13 ini dibingkai dan diekspor dengan Simple Border. Pengembang memeriksa secara visual tampilan HDR -nya di layar MacBook dan iPhone pada 14 Oktober 2026.</p>
-<div class="evidence hdr-example">
-<figure>
-<picture>
-<source srcset="/i/examples/hdr-iphone-13-preview.avif" type="image/avif"/>
-<img alt="Foto iPhone berbatas putih berupa teluk berwarna biru kehijauan dengan perahu, dibingkai oleh pepohonan pinus yang rindang" decoding="async" height="1200" loading="lazy" src="/i/examples/hdr-iphone-13-preview.jpg" width="960"/>
-</picture>
-<figcaption>Pratinjau HDR yang dioptimalkan, 960 × 1200. Browser dan layar yang kompatibel menampilkan sorotan HDR ; pengaturan lain menunjukkan rendisi SDR.</figcaption>
-</figure>
-<div>
-<dl class="facts">
-<dt>Kamera</dt><dd>iPhone 13</dd>
-<dt>Ekspor berbingkai</dt><dd>3395 × 4244 piksel</dd>
-<dt>File ukuran penuh</dt><dd>JPEG, 6,2 MB</dd>
-<dt>Peta perolehan HDR</dt><dd>Hadir dalam ekspor</dd>
-<dt>Pemeriksaan visual</dt><dd>MacBook dan iPhone</dd>
-</dl>
-<p><a aria-describedby="hdr-viewing-note" class="export-link" data-umami-event="hdr-export-download" download="simple-border-hdr-iphone-13.jpg" href="/i/examples/hdr-iphone-13-export.jpg">Unduh foto HDR ukuran penuh · 6,2 MB</a></p>
-<p id="hdr-viewing-note">Jika HDR tidak muncul di browser Anda, unduh JPEG asli dan buka di Foto pada iPhone atau Mac, atau penampil berkemampuan HDR lainnya pada layar yang kompatibel. <a href="#hdr-browser-faq">Mengapa HDR terlihat berbeda di Instagram dan browser?</a></p>
-<p><small>Pratinjau berukuran sekitar 138 KB dalam format HDR AVIF, dengan fallback JPEG peta gain 350 KB. Ekspor 6,2 MB yang tidak berubah hanya diunduh jika Anda memilihnya.</small></p>
-</div>
-</div>
-<p><small>Pratinjau web diubah ukurannya dan dikodekan ulang dari gambar ekspor dan peta perolehan HDR. Ini adalah satu foto yang diekspor dan pemeriksaan visual oleh pengembang, bukan perbandingan terkontrol dengan pengambilan aslinya. Pembuatan aplikasi, versi penampil, dan model tampilan persisnya tidak dicatat.</small></p>
-</section>
+<section class="section hdr-demo" aria-labelledby="hdr-example">
+                    <h2 id="hdr-example">Coba tombol HDR</h2>
+                    <p>Di Simple Border, tombol HDR ada di kanan atas foto. Biarkan HDR aktif untuk mempertahankan kilau pada bagian yang terang. Ketuk tombol di sini untuk mencoba kedua pengaturan.</p>
+                    <figure class="hdr-view">
+                        <input type="checkbox" role="switch" id="hdr-preview-switch" aria-describedby="hdr-viewing-note" checked>
+                        <label for="hdr-preview-switch"><span>HDR</span></label>
+                        <picture>
+                        <source srcset="/i/examples/hdr-iphone-13-preview.avif" type="image/avif"/>
+                        <img alt="Foto iPhone berbatas putih berupa teluk berwarna biru kehijauan dengan perahu, dibingkai oleh pepohonan pinus yang rindang" decoding="async" height="1200" loading="lazy" src="/i/examples/hdr-iphone-13-preview.jpg" width="960"/>
+                        </picture>
+                        <figcaption>
+                            <strong class="hdr-on">HDR aktif</strong><strong class="hdr-off">HDR nonaktif</strong>
+                            <span id="hdr-viewing-note">Di layar SDR, foto dari iPhone 13 ini mungkin terlihat seperti JPEG biasa. Jika layar dan browser mendukung HDR, perhatikan pantulan cahaya yang lebih terang di sekitar perahu.</span>
+                        </figcaption>
+                    </figure>
+                    <div class="hdr-download">
+                        <p><a aria-describedby="hdr-viewing-note" class="export-link" data-umami-event="hdr-export-download" download="simple-border-hdr-iphone-13.jpg" href="/i/examples/hdr-iphone-13-export.jpg">Unduh foto HDR ukuran penuh · 6,2 MB</a></p>
+                        <small>Buka JPEG ukuran penuh di app Foto di iPhone atau Mac untuk melihat hasilnya. <a href="#hdr-browser-faq">Mengapa HDR bisa terlihat berbeda di Instagram?</a></small>
+                    </div>
+                    <h3>Apa yang berubah dengan HDR?</h3>
+                    <p>Baca setiap histogram dari gelap ke terang. Garis putus-putus menandai putih SDR. Batang hijau menunjukkan bagian yang lebih terang lagi, sekitar 0,8% dari seluruh piksel foto ini.</p>
+                    <div class="hdr-charts">
+                        <figure>
+                            <figcaption>SDR</figcaption>
+                            <img src="/i/examples/iphone-13-sdr-histogram.svg" width="432" height="132" loading="lazy" alt="Pada SDR, batang berhenti di garis putus-putus.">
+                            <div class="hdr-axis">0<span>1× · Putih SDR</span><bdi>5×</bdi></div>
+                        </figure>
+                        <figure>
+                            <figcaption>HDR</figcaption>
+                            <img src="/i/examples/iphone-13-hdr-histogram.svg" width="432" height="132" loading="lazy" alt="Pada HDR, bagian terang melewati garis putus-putus.">
+                            <div class="hdr-axis">0<span>1× · Putih SDR</span><bdi>5×</bdi></div>
+                        </figure>
+                    </div>
+                    <details>
+                        <summary>Periksa gain map HDR tanpa layar HDR</summary>
+                        <p>Unduh JPEG ukuran penuh di atas. Di Terminal, buka folder tempat file disimpan, lalu jalankan perintah berikut dengan <a href="https://exiftool.org/TagNames.pdf#page=28">ExifTool</a>.</p>
+                        <p class="hdr-command" dir="ltr"><code>exiftool -ee -s -AuxiliaryImageType simple-border-hdr-iphone-13.jpg</code></p>
+                        <p>Dalam JPEG ini, nilai <code>AuxiliaryImageType</code> berakhiran <code>hdrgainmap</code>. Ini menunjukkan bahwa file contoh memuat gain map HDR dari Apple.</p>
+                        <p>Format HDR lain dapat menggunakan tag yang berbeda. Pemeriksaan ini menemukan gain map di file ekspor. Untuk membandingkan bagian yang terang, buka foto asli dan hasil ekspor di penampil dan layar HDR yang sama.</p>
+                        <p><small>Kedua grafik memakai 3.000 × 4.000 piksel yang sama di dalam bingkai putih JPEG ukuran penuh. Apple Core Image mendekode gambar dasar SDR dan versi HDR dengan peta penguatan. Skala kedua grafik sama, dengan akar kuadrat luminans dan jumlah piksel dalam skala logaritmik. 1× adalah putih SDR.</small></p>
+                    </details>
+                </section>
 <section aria-labelledby="export-example" class="section">
 <h2 id="export-example">Ekspor foto asli: dimensi dan metadata</h2>
 <p>Dalam perbandingan Agustus 2026, kami menggunakan gambar <strong>2422 × 3633</strong> dari alur kerja Sony ZV-E10 RAW dan meminta <strong>bingkai 4:5 dengan bingkai putih 5%</strong>. Ekspor Simple Border yang direkam menyimpan metadata dan lokasi kamera.</p>

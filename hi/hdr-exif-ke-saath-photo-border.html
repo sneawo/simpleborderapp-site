@@ -14,7 +14,7 @@
 <meta content="https://simpleborder.app/hi/hdr-exif-ke-saath-photo-border.html" property="og:url"/>
 <meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
 <meta content="2026-10-14" property="article:published_time"/>
-<meta content="2026-11-09" property="article:modified_time"/>
+<meta content="2026-12-21" property="article:modified_time"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <link rel="stylesheet" href="../style.css">
 <script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
@@ -31,7 +31,7 @@
       "mainEntityOfPage": "https://simpleborder.app/hi/hdr-exif-ke-saath-photo-border.html",
       "image": "https://simpleborder.app/i/examples/hdr-iphone-13-preview.jpg",
       "datePublished": "2026-10-14",
-      "dateModified": "2026-11-09",
+      "dateModified": "2026-12-21",
       "author": {
         "@type": "Organization",
         "name": "Simple Border",
@@ -176,7 +176,7 @@
 <article>
 <h1 class="page-title">HDR और EXIF डेटा बनाए रखते हुए फ़ोटो में बॉर्डर लगाएँ</h1>
 <p class="subtitle">उज्ज्वल हाइलाइट्स रखें, कैमरा विवरण बनाए रखें, और उस फोटो की जांच करें जिसे आप वास्तव में सहेजते हैं।</p>
-<p class="article-meta">Simple Border के डेवलपर द्वारा लिखित। <time datetime="2026-11-09">9 नवंबर, 2026 को</time> अपडेट किया गया। HDR वर्कफ़्लो: आईओएस और मैकओएस।</p>
+<p class="article-meta">Simple Border के डेवलपर द्वारा लिखित। <time datetime="2026-12-21">21 दिसंबर 2026</time> अपडेट किया गया। HDR वर्कफ़्लो: आईओएस और मैकओएस।</p>
 <section aria-label="संक्षिप्त जवाब" class="intro">
 <p class="quick-answer"><strong>त्वरित उत्तर:</strong> iPhone या Mac पर Simple Border में समर्थित HDR फोटो खोलें, अपना बॉर्डर चुनें और सेव करते समय HDR सक्षम छोड़ दें। यदि आप HDR बिना तस्वीरें पसंद करते हैं, तो आप सेटिंग्स में <strong>हमेशा SDR में सहेजें</strong> सक्षम करके इसे बंद कर सकते हैं। EXIF कैमरा विवरण बनाए रखने के लिए, मूल फ़ोटो से प्रारंभ करें और सहेजे गए परिणाम की जांच करें। HDR और EXIF अलग-अलग गुण हैं: साझा करने से पहले दोनों को सत्यापित करें।</p>
 <p>Simple Border <a href="/hi/ios-updates.html#release-8-7-0">संस्करण 8.7.0</a> में iOS और macOS पर HDR फोटो और वीडियो निर्यात की शुरुआत की। नीचे दिया गया वर्कफ़्लो उन नियंत्रणों का उपयोग करता है। एक वास्तविक HDR निर्यात और एक अलग मेटाडेटा और रिज़ॉल्यूशन परीक्षण देखें।</p>
@@ -207,32 +207,48 @@
 </dl>
 <p><small>अंतर्निहित HDR प्रारूप व्यवहार के लिए, Apple का <a href="https://developer.apple.com/videos/play/wwdc2024/10177/" rel="noopener" target="_blank">HDR छवि अवलोकन</a> देखें।</small></p>
 </section>
-<section aria-labelledby="hdr-example" class="section">
-<h2 id="hdr-example">Simple Border से एक वास्तविक HDR निर्यात</h2>
-<p>इस iPhone 13 फोटो को Simple Border के साथ फ्रेम और एक्सपोर्ट किया गया था। डेवलपर ने 14 अक्टूबर, 2026 को मैकबुक स्क्रीन और iPhone पर इसकी HDR उपस्थिति की जांच की।</p>
-<div class="evidence hdr-example">
-<figure>
-<picture>
-<source srcset="/i/examples/hdr-iphone-13-preview.avif" type="image/avif"/>
-<img alt="छायादार देवदार के पेड़ों से घिरी नौकाओं के साथ फ़िरोज़ा खाड़ी की सफेद सीमा वाली iPhone तस्वीर" decoding="async" height="1200" loading="lazy" src="/i/examples/hdr-iphone-13-preview.jpg" width="960"/>
-</picture>
-<figcaption>अनुकूलित HDR पूर्वावलोकन, 960 × 1200। संगत ब्राउज़र और डिस्प्ले HDR हाइलाइट्स दिखाते हैं; अन्य सेटअप SDR प्रतिपादन दिखाते हैं।</figcaption>
-</figure>
-<div>
-<dl class="facts">
-<dt>कैमरा</dt><dd>iPhone 13</dd>
-<dt>फ़्रेमयुक्त निर्यात</dt><dd>3395 × 4244 पिक्सेल</dd>
-<dt>पूर्ण आकार की फ़ाइल</dt><dd>JPEG, 6.2 एमबी</dd>
-<dt>HDR लाभ मानचित्र</dt><dd>निर्यात में मौजूद</dd>
-<dt>दृश्य जांच</dt><dd>मैकबुक और iPhone</dd>
-</dl>
-<p><a aria-describedby="hdr-viewing-note" class="export-link" data-umami-event="hdr-export-download" download="simple-border-hdr-iphone-13.jpg" href="/i/examples/hdr-iphone-13-export.jpg">पूर्ण आकार की HDR फोटो डाउनलोड करें · 6.2 एमबी</a></p>
-<p id="hdr-viewing-note">यदि HDR आपके ब्राउज़र में दिखाई नहीं देता है, तो मूल JPEG डाउनलोड करें और इसे iPhone या मैक पर फ़ोटो में खोलें, या संगत डिस्प्ले पर किसी अन्य HDR -सक्षम व्यूअर में खोलें। <a href="#hdr-browser-faq">Instagram और ब्राउज़र में HDR अलग क्यों दिख सकता है?</a></p>
-<p><small>पूर्वावलोकन HDR AVIF प्रारूप में लगभग 138 केबी का है, जिसमें 350 केबी गेन-मैप JPEG फ़ॉलबैक है। अपरिवर्तित 6.2 एमबी निर्यात केवल तभी डाउनलोड होता है जब आप इसे चुनते हैं।</small></p>
-</div>
-</div>
-<p><small>वेब पूर्वावलोकन का आकार बदला गया और निर्यात की छवि और HDR गेन मैप से पुनः एन्कोड किया गया। यह मूल कैप्चर के साथ नियंत्रित तुलना के बजाय एक निर्यात की गई तस्वीर और डेवलपर द्वारा एक दृश्य जांच है। ऐप निर्माण, व्यूअर संस्करण और सटीक डिस्प्ले मॉडल रिकॉर्ड नहीं किए गए थे।</small></p>
-</section>
+<section class="section hdr-demo" aria-labelledby="hdr-example">
+                    <h2 id="hdr-example">HDR बटन आज़माएँ</h2>
+                    <p>Simple Border में फ़ोटो के ऊपर दाईं ओर HDR बटन है। चमकदार हिस्सों की रोशनी बनाए रखने के लिए इसे चालू रखें। दोनों सेटिंग आज़माने के लिए यहाँ बटन पर टैप करें।</p>
+                    <figure class="hdr-view">
+                        <input type="checkbox" role="switch" id="hdr-preview-switch" aria-describedby="hdr-viewing-note" checked>
+                        <label for="hdr-preview-switch"><span>HDR</span></label>
+                        <picture>
+                        <source srcset="/i/examples/hdr-iphone-13-preview.avif" type="image/avif"/>
+                        <img alt="छायादार देवदार के पेड़ों से घिरी नौकाओं के साथ फ़िरोज़ा खाड़ी की सफेद सीमा वाली iPhone तस्वीर" decoding="async" height="1200" loading="lazy" src="/i/examples/hdr-iphone-13-preview.jpg" width="960"/>
+                        </picture>
+                        <figcaption>
+                            <strong class="hdr-on">HDR चालू</strong><strong class="hdr-off">HDR बंद</strong>
+                            <span id="hdr-viewing-note">SDR स्क्रीन पर iPhone 13 की यह फ़ोटो आम JPEG जैसी दिख सकती है। HDR का समर्थन करने वाली स्क्रीन और ब्राउज़र में नावों के आसपास पानी पर पड़ती तेज़ चमक देखें।</span>
+                        </figcaption>
+                    </figure>
+                    <div class="hdr-download">
+                        <p><a aria-describedby="hdr-viewing-note" class="export-link" data-umami-event="hdr-export-download" download="simple-border-hdr-iphone-13.jpg" href="/i/examples/hdr-iphone-13-export.jpg">पूर्ण आकार की HDR फोटो डाउनलोड करें · 6.2 एमबी</a></p>
+                        <small>पूरे आकार की JPEG को अपने iPhone या Mac पर Photos ऐप में खोलकर देखें। <a href="#hdr-browser-faq">Instagram पर HDR अलग क्यों दिख सकता है?</a></small>
+                    </div>
+                    <h3>HDR से क्या बदलता है?</h3>
+                    <p>दोनों हिस्टोग्राम में बाईं ओर गहरे और दाईं ओर चमकीले हिस्से हैं। टूटी हुई रेखा SDR के सफ़ेद रंग की चमक दिखाती है। हरे रंग की पट्टियाँ इससे ज़्यादा चमकीले हिस्से दिखाती हैं, जो इस फ़ोटो के करीब 0.8% पिक्सेल हैं।</p>
+                    <div class="hdr-charts">
+                        <figure>
+                            <figcaption>SDR</figcaption>
+                            <img src="/i/examples/iphone-13-sdr-histogram.svg" width="432" height="132" loading="lazy" alt="SDR में पट्टियाँ टूटी हुई रेखा पर रुक जाती हैं।">
+                            <div class="hdr-axis">0<span>1× · SDR सफ़ेद</span><bdi>5×</bdi></div>
+                        </figure>
+                        <figure>
+                            <figcaption>HDR</figcaption>
+                            <img src="/i/examples/iphone-13-hdr-histogram.svg" width="432" height="132" loading="lazy" alt="HDR में चमकीले हिस्से रेखा से आगे जाते हैं।">
+                            <div class="hdr-axis">0<span>1× · SDR सफ़ेद</span><bdi>5×</bdi></div>
+                        </figure>
+                    </div>
+                    <details>
+                        <summary>HDR स्क्रीन के बिना HDR गेन मैप की जाँच करें</summary>
+                        <p>ऊपर दिया गया पूरे आकार का JPEG डाउनलोड करें। Terminal में वह फ़ोल्डर खोलें जिसमें आपने फ़ाइल सेव की थी, फिर <a href="https://exiftool.org/TagNames.pdf#page=28">ExifTool</a> के साथ यह कमांड चलाएँ।</p>
+                        <p class="hdr-command" dir="ltr"><code>exiftool -ee -s -AuxiliaryImageType simple-border-hdr-iphone-13.jpg</code></p>
+                        <p>इस JPEG में <code>AuxiliaryImageType</code> का मान <code>hdrgainmap</code> पर खत्म होता है। इससे पुष्टि होती है कि फ़ाइल में Apple का HDR गेन मैप मौजूद है।</p>
+                        <p>दूसरे HDR फ़ॉर्मैट अलग टैग इस्तेमाल कर सकते हैं। इस जाँच से एक्सपोर्ट की गई फ़ाइल में गेन मैप का पता चलता है। चमकीले हिस्सों की तुलना करने के लिए मूल और एक्सपोर्ट की गई फ़ोटो एक ही HDR स्क्रीन और एक ही व्यूअर में खोलें।</p>
+                        <p><small>दोनों ग्राफ़ के लिए पूरे आकार की JPEG के सफ़ेद बॉर्डर के अंदर के वही 3,000 × 4,000 पिक्सेल लिए गए हैं। Apple Core Image ने SDR आधार और गेन मैप वाले HDR संस्करण को डिकोड किया। दोनों में चमक के वर्गमूल और पिक्सेल की संख्या के लघुगणक के लिए एक ही पैमाना है। 1× SDR के सफ़ेद रंग की चमक है।</small></p>
+                    </details>
+                </section>
 <section aria-labelledby="export-example" class="section">
 <h2 id="export-example">एक वास्तविक फोटो निर्यात: आयाम और मेटाडेटा</h2>
 <p>हमारी अगस्त 2026 की तुलना में, हमने Sony ZV-E10 RAW वर्कफ़्लो से <strong>2422 × 3633</strong> छवि का उपयोग किया और <strong>5% सफेद बॉर्डर के साथ 4:5 फ्रेम का</strong> अनुरोध किया। रिकॉर्ड किए गए Simple Border एक्सपोर्ट में कैमरा मेटाडेटा और स्थान रखा गया।</p>

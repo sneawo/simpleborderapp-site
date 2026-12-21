@@ -14,7 +14,7 @@
 <meta content="https://simpleborder.app/nl/fotoranden-zonder-verlies-hdr-exif.html" property="og:url"/>
 <meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
 <meta content="2026-10-14" property="article:published_time"/>
-<meta content="2026-11-09" property="article:modified_time"/>
+<meta content="2026-12-21" property="article:modified_time"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <link rel="stylesheet" href="../style.css">
 <script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
@@ -31,7 +31,7 @@
       "mainEntityOfPage": "https://simpleborder.app/nl/fotoranden-zonder-verlies-hdr-exif.html",
       "image": "https://simpleborder.app/i/examples/hdr-iphone-13-preview.jpg",
       "datePublished": "2026-10-14",
-      "dateModified": "2026-11-09",
+      "dateModified": "2026-12-21",
       "author": {
         "@type": "Organization",
         "name": "Simple Border",
@@ -159,7 +159,7 @@
 <article>
 <h1 class="page-title">Geef foto’s een rand zonder HDR of EXIF te verliezen</h1>
 <p class="subtitle">Behoud heldere highlights, bewaar cameradetails en controleer de foto die u daadwerkelijk opslaat.</p>
-<p class="article-meta">Geschreven door de ontwikkelaar van Simple Border. Bijgewerkt <time datetime="2026-11-09">op 9 november 2026</time>. HDR workflow: iOS en macOS.</p>
+<p class="article-meta">Geschreven door de ontwikkelaar van Simple Border. Bijgewerkt <time datetime="2026-12-21">21 december 2026</time>. HDR workflow: iOS en macOS.</p>
 <section aria-label="Kort antwoord" class="intro">
 <p class="quick-answer"><strong>Snel antwoord:</strong> Open een ondersteunde HDR foto in Simple Border op iPhone of Mac, kies uw rand en laat HDR ingeschakeld tijdens het opslaan. Als je de voorkeur geeft aan foto's zonder HDR, kun je dit uitschakelen door <strong>Altijd bewaren als SDR</strong> in te schakelen in Instellingen. Om EXIF cameradetails te behouden, begint u met de originele foto en controleert u het opgeslagen resultaat. HDR en EXIF zijn afzonderlijke eigenschappen: verifieer beide voordat u ze deelt.</p>
 <p>Simple Border introduceerde HDR foto- en video-export op iOS en macOS in <a href="/nl/updates-ios.html#release-8-7-0">versie 8.7.0</a>. De onderstaande workflow maakt gebruik van deze bedieningselementen. Bekijk verderop een echte HDR export en een aparte metadata- en resolutietest.</p>
@@ -190,32 +190,48 @@
 </dl>
 <p><small>Zie het <a href="https://developer.apple.com/videos/play/wwdc2024/10177/" rel="noopener" target="_blank">HDR -beeldoverzicht</a> van Apple voor het onderliggende gedrag van HDR -indeling.</small></p>
 </section>
-<section aria-labelledby="hdr-example" class="section">
-<h2 id="hdr-example">Een echte HDR -export van Simple Border</h2>
-<p>Deze iPhone 13-foto is ingelijst en geëxporteerd met Simple Border. De ontwikkelaar controleerde visueel het HDR uiterlijk op een MacBook-scherm en een iPhone op 14 oktober 2026.</p>
-<div class="evidence hdr-example">
-<figure>
-<picture>
-<source srcset="/i/examples/hdr-iphone-13-preview.avif" type="image/avif"/>
-<img alt="iPhone foto met witte rand van een turquoise baai met boten, omlijst door schaduwrijke pijnbomen" decoding="async" height="1200" loading="lazy" src="/i/examples/hdr-iphone-13-preview.jpg" width="960"/>
-</picture>
-<figcaption>Geoptimaliseerd HDR voorbeeld, 960 × 1200. Compatibele browsers en beeldschermen tonen HDR hoogtepunten; andere opstellingen tonen de SDR weergave.</figcaption>
-</figure>
-<div>
-<dl class="facts">
-<dt>Camera</dt><dd>iPhone 13</dd>
-<dt>Ingelijste export</dt><dd>3395 × 4244 pixels</dd>
-<dt>Bestand op volledige grootte</dt><dd>JPEG, 6,2 MB</dd>
-<dt>HDR versterkingskaart</dt><dd>Aanwezig in de export</dd>
-<dt>Visuele controle</dt><dd>MacBook en iPhone</dd>
-</dl>
-<p><a aria-describedby="hdr-viewing-note" class="export-link" data-umami-event="hdr-export-download" download="simple-border-hdr-iphone-13.jpg" href="/i/examples/hdr-iphone-13-export.jpg">HDR foto op volledige grootte downloaden · 6,2 MB</a></p>
-<p id="hdr-viewing-note">Als HDR niet in uw browser verschijnt, download dan de originele JPEG en open deze in Foto's op iPhone of Mac, of een andere HDR -compatibele viewer op een compatibel scherm. <a href="#hdr-browser-faq">Waarom kan HDR er anders uitzien op Instagram en in een browser?</a></p>
-<p><small>De preview is ongeveer 138 KB groot in HDR AVIF formaat, met een 350 KB gain-map JPEG fallback. De ongewijzigde export van 6,2 MB wordt alleen gedownload wanneer u daarvoor kiest.</small></p>
-</div>
-</div>
-<p><small>Het formaat van het webvoorbeeld is gewijzigd en opnieuw gecodeerd op basis van de exportafbeelding en HDR versterkingskaart. Dit is één geëxporteerde foto en een visuele controle door de ontwikkelaar, in plaats van een gecontroleerde vergelijking met de originele opname. App-build, viewerversies en exacte weergavemodellen zijn niet vastgelegd.</small></p>
-</section>
+<section class="section hdr-demo" aria-labelledby="hdr-example">
+                    <h2 id="hdr-example">Probeer de HDR-knop</h2>
+                    <p>In Simple Border staat de HDR-knop rechtsboven op de foto. Laat HDR aan om heldere reflecties te behouden. Tik hier op de knop om beide instellingen te proberen.</p>
+                    <figure class="hdr-view">
+                        <input type="checkbox" role="switch" id="hdr-preview-switch" aria-describedby="hdr-viewing-note" checked>
+                        <label for="hdr-preview-switch"><span>HDR</span></label>
+                        <picture>
+                        <source srcset="/i/examples/hdr-iphone-13-preview.avif" type="image/avif"/>
+                        <img alt="iPhone foto met witte rand van een turquoise baai met boten, omlijst door schaduwrijke pijnbomen" decoding="async" height="1200" loading="lazy" src="/i/examples/hdr-iphone-13-preview.jpg" width="960"/>
+                        </picture>
+                        <figcaption>
+                            <strong class="hdr-on">HDR aan</strong><strong class="hdr-off">HDR uit</strong>
+                            <span id="hdr-viewing-note">Op een SDR-scherm kan deze foto van een iPhone 13 eruitzien als een gewone JPEG. Als je scherm en browser HDR ondersteunen, zie je helderdere weerspiegelingen rond de boten.</span>
+                        </figcaption>
+                    </figure>
+                    <div class="hdr-download">
+                        <p><a aria-describedby="hdr-viewing-note" class="export-link" data-umami-event="hdr-export-download" download="simple-border-hdr-iphone-13.jpg" href="/i/examples/hdr-iphone-13-export.jpg">HDR foto op volledige grootte downloaden · 6,2 MB</a></p>
+                        <small>Open de JPEG op volledige grootte in Foto’s op je iPhone of Mac om het resultaat te bekijken. <a href="#hdr-browser-faq">Waarom kan HDR er op Instagram anders uitzien?</a></small>
+                    </div>
+                    <h3>Wat verandert er met HDR?</h3>
+                    <p>Elk histogram loopt van donker naar licht. De stippellijn markeert SDR-wit. De groene balken tonen de nog lichtere delen, ongeveer 0,8% van de pixels in deze foto.</p>
+                    <div class="hdr-charts">
+                        <figure>
+                            <figcaption>SDR</figcaption>
+                            <img src="/i/examples/iphone-13-sdr-histogram.svg" width="432" height="132" loading="lazy" alt="Bij SDR stoppen de balken bij de stippellijn.">
+                            <div class="hdr-axis">0<span>1× · SDR-wit</span><bdi>5×</bdi></div>
+                        </figure>
+                        <figure>
+                            <figcaption>HDR</figcaption>
+                            <img src="/i/examples/iphone-13-hdr-histogram.svg" width="432" height="132" loading="lazy" alt="Bij HDR lopen de hooglichten voorbij de stippellijn.">
+                            <div class="hdr-axis">0<span>1× · SDR-wit</span><bdi>5×</bdi></div>
+                        </figure>
+                    </div>
+                    <details>
+                        <summary>Controleer de HDR-gainmap zonder HDR-scherm</summary>
+                        <p>Download de JPEG hierboven op volledige grootte. Open in Terminal de map waarin je het bestand opsloeg en voer deze opdracht uit met <a href="https://exiftool.org/TagNames.pdf#page=28">ExifTool</a>.</p>
+                        <p class="hdr-command" dir="ltr"><code>exiftool -ee -s -AuxiliaryImageType simple-border-hdr-iphone-13.jpg</code></p>
+                        <p>In deze JPEG eindigt de waarde van <code>AuxiliaryImageType</code> op <code>hdrgainmap</code>. Het voorbeeldbestand bevat dus een HDR-gainmap van Apple.</p>
+                        <p>Andere HDR-indelingen kunnen andere metadatavelden gebruiken. Met deze controle spoor je de gainmap op in het geëxporteerde bestand. Vergelijk de lichte gebieden door het origineel en de export in dezelfde viewer en op hetzelfde HDR-scherm te openen.</p>
+                        <p><small>Beide grafieken gebruiken dezelfde 3.000 × 4.000 pixels binnen de witte rand van de JPEG op volledige grootte. Apple Core Image heeft het SDR-basisbeeld en de HDR-versie met de gain map gedecodeerd. De schalen zijn gelijk, met de vierkantswortel van de luminantie en het aantal pixels op een logaritmische schaal. 1× is SDR-wit.</small></p>
+                    </details>
+                </section>
 <section aria-labelledby="export-example" class="section">
 <h2 id="export-example">Een echte foto-export: afmetingen en metadata</h2>
 <p>In onze vergelijking van augustus 2026 gebruikten we een afbeelding <strong>van 2422 × 3633</strong> uit een Sony ZV-E10 RAW-workflow en vroegen we om een <strong>4:5 frame met een witte rand van 5%</strong>. Bij de opgenomen Simple Border export bleven de metagegevens en de locatie van de camera behouden.</p>

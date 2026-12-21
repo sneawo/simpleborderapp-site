@@ -14,7 +14,7 @@
 <meta content="https://simpleborder.app/ja/photo-border-hdr-exif.html" property="og:url"/>
 <meta content="https://simpleborder.app/i/og-image.png" property="og:image"/>
 <meta content="2026-10-14" property="article:published_time"/>
-<meta content="2026-11-09" property="article:modified_time"/>
+<meta content="2026-12-21" property="article:modified_time"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <link rel="stylesheet" href="../style.css">
 <script data-website-id="73f82c83-e126-42bf-9759-c0b78d84a706" defer="" src="https://cloud.umami.is/script.js"></script>
@@ -31,7 +31,7 @@
       "mainEntityOfPage": "https://simpleborder.app/ja/photo-border-hdr-exif.html",
       "image": "https://simpleborder.app/i/examples/hdr-iphone-13-preview.jpg",
       "datePublished": "2026-10-14",
-      "dateModified": "2026-11-09",
+      "dateModified": "2026-12-21",
       "author": {
         "@type": "Organization",
         "name": "Simple Border",
@@ -176,7 +176,7 @@
 <article>
 <h1 class="page-title">HDRとEXIFを保ったまま写真に枠を付ける方法</h1>
 <p class="subtitle">明るいハイライトを保持し、カメラの詳細を保持し、実際に保存した写真を確認します。</p>
-<p class="article-meta">Simple Borderの開発者によって書かれました。 <time datetime="2026-11-09">2026 年 11 月 9 日に</time>更新されました。 HDRワークフロー: iOS および macOS。</p>
+<p class="article-meta">Simple Borderの開発者によって書かれました。 <time datetime="2026-12-21">2026年12月21日</time>更新されました。 HDRワークフロー: iOS および macOS。</p>
 <section aria-label="手順の概要" class="intro">
 <p class="quick-answer"><strong>簡単な答え:</strong> iPhoneまたは Mac のSimple BorderでサポートされているHDR写真を開き、境界線を選択し、保存時にHDRを有効のままにしておきます。 HDRのない写真を希望する場合は、[設定] で<strong>常にSDRで保存</strong>を有効にすることで HDR をオフにすることができます。 EXIFカメラの詳細を保持するには、元の写真から始めて、保存された結果を確認します。 HDRとEXIFは別個のプロパティです。共有する前に両方を確認してください。</p>
 <p>Simple Border<a href="/ja/ios-update.html#release-8-7-0">バージョン 8.7.0</a>では、iOS および macOS でHDR写真とビデオのエクスポートが導入されました。以下のワークフローではこれらのコントロールを使用します。実際のHDRエクスポートと別のメタデータと解像度のテストをさらに下で参照してください。</p>
@@ -207,32 +207,48 @@
 </dl>
 <p><small>基礎となるHDR形式の動作については、Apple の<a href="https://developer.apple.com/videos/play/wwdc2024/10177/" rel="noopener" target="_blank">HDR画像の概要 を</a>参照してください。</small></p>
 </section>
-<section aria-labelledby="hdr-example" class="section">
-<h2 id="hdr-example">Simple Borderからの実際のHDRエクスポート</h2>
-<p>このiPhone 13 の写真は、 Simple Borderを使用してフレームに入れてエクスポートされました。開発者は、2026 年 10 月 14 日に MacBook の画面とiPhoneでHDR外観を視覚的に確認しました。</p>
-<div class="evidence hdr-example">
-<figure>
-<picture>
-<source srcset="/i/examples/hdr-iphone-13-preview.avif" type="image/avif"/>
-<img alt="木陰の松の木々に囲まれた、ボートのあるターコイズブルーの湾を白で縁取ったiPhone写真" decoding="async" height="1200" loading="lazy" src="/i/examples/hdr-iphone-13-preview.jpg" width="960"/>
-</picture>
-<figcaption>最適化されたHDRプレビュー、960 × 1200。互換性のあるブラウザーとディスプレイにはHDRハイライトが表示されます。他のセットアップではSDRレンディションが表示されます。</figcaption>
-</figure>
-<div>
-<dl class="facts">
-<dt>カメラ</dt><dd>iPhone</dd>
-<dt>フレーム付きエクスポート</dt><dd>3395 × 4244 ピクセル</dd>
-<dt>フルサイズのファイル</dt><dd>JPEG 、6.2MB</dd>
-<dt>HDRゲインマップ</dt><dd>エクスポートに存在</dd>
-<dt>目視チェック</dt><dd>MacBookとiPhone</dd>
-</dl>
-<p><a aria-describedby="hdr-viewing-note" class="export-link" data-umami-event="hdr-export-download" download="simple-border-hdr-iphone-13.jpg" href="/i/examples/hdr-iphone-13-export.jpg">フルサイズのHDR写真をダウンロード · 6.2 MB</a></p>
-<p id="hdr-viewing-note">HDRブラウザに表示されない場合は、オリジナルのJPEGをダウンロードし、 iPhoneまたは Mac の写真で開くか、互換性のあるディスプレイ上の別のHDR対応ビューアで開きます。 <a href="#hdr-browser-faq">HDR Instagramとブラウザーで異なって見えるのはなぜですか?</a></p>
-<p><small>プレビューはHDR AVIF形式で約 138 KB で、ゲインマップJPEGフォールバックは 350 KB です。変更されていない 6.2 MB のエクスポートは、選択した場合にのみダウンロードされます。</small></p>
-</div>
-</div>
-<p><small>Web プレビューは、エクスポートの画像とHDRゲイン マップからサイズ変更され、再エンコードされました。これはエクスポートされた 1 枚の写真であり、元のキャプチャと制御された比較ではなく、開発者による視覚的なチェックです。アプリのビルド、ビューアのバージョン、正確な表示モデルは記録されていません。</small></p>
-</section>
+<section class="section hdr-demo" aria-labelledby="hdr-example">
+                    <h2 id="hdr-example">HDRボタンを試す</h2>
+                    <p>Simple Borderでは、写真の右上にHDRボタンが表示されます。明るい部分の輝きを残すには、HDRをオンにします。下の写真のボタンをタップして切り替えてみましょう。</p>
+                    <figure class="hdr-view">
+                        <input type="checkbox" role="switch" id="hdr-preview-switch" aria-describedby="hdr-viewing-note" checked>
+                        <label for="hdr-preview-switch"><span>HDR</span></label>
+                        <picture>
+                        <source srcset="/i/examples/hdr-iphone-13-preview.avif" type="image/avif"/>
+                        <img alt="木陰の松の木々に囲まれた、ボートのあるターコイズブルーの湾を白で縁取ったiPhone写真" decoding="async" height="1200" loading="lazy" src="/i/examples/hdr-iphone-13-preview.jpg" width="960"/>
+                        </picture>
+                        <figcaption>
+                            <strong class="hdr-on">HDRオン</strong><strong class="hdr-off">HDRオフ</strong>
+                            <span id="hdr-viewing-note">iPhone 13で撮ったこの写真は、SDR画面では普通のJPEGと同じように見えることがあります。HDR対応の画面とブラウザでは、船の周りの水面の輝きに注目してください。</span>
+                        </figcaption>
+                    </figure>
+                    <div class="hdr-download">
+                        <p><a aria-describedby="hdr-viewing-note" class="export-link" data-umami-event="hdr-export-download" download="simple-border-hdr-iphone-13.jpg" href="/i/examples/hdr-iphone-13-export.jpg">フルサイズのHDR写真をダウンロード · 6.2 MB</a></p>
+                        <small>フルサイズのJPEGをiPhoneやMacの「写真」で開いて確認できます。 <a href="#hdr-browser-faq">InstagramでHDRの見え方が変わるのはなぜ？</a></small>
+                    </div>
+                    <h3>HDRで何が変わる？</h3>
+                    <p>ヒストグラムは左が暗い部分、右が明るい部分です。破線はSDRの白を示します。それより明るい部分が緑色の棒で、この写真の画素の約0.8%に当たります。</p>
+                    <div class="hdr-charts">
+                        <figure>
+                            <figcaption>SDR</figcaption>
+                            <img src="/i/examples/iphone-13-sdr-histogram.svg" width="432" height="132" loading="lazy" alt="SDRの棒は破線の位置までです。">
+                            <div class="hdr-axis">0<span>1× · SDRの白</span><bdi>5×</bdi></div>
+                        </figure>
+                        <figure>
+                            <figcaption>HDR</figcaption>
+                            <img src="/i/examples/iphone-13-hdr-histogram.svg" width="432" height="132" loading="lazy" alt="HDRでは明るい部分が破線の右側まで伸びています。">
+                            <div class="hdr-axis">0<span>1× · SDRの白</span><bdi>5×</bdi></div>
+                        </figure>
+                    </div>
+                    <details>
+                        <summary>HDR対応ディスプレイなしでゲインマップを確認する</summary>
+                        <p>上のフルサイズJPEGをダウンロードし、ターミナルで保存先のフォルダを開き、<a href="https://exiftool.org/TagNames.pdf#page=28">ExifTool</a>で次のコマンドを実行します。</p>
+                        <p class="hdr-command" dir="ltr"><code>exiftool -ee -s -AuxiliaryImageType simple-border-hdr-iphone-13.jpg</code></p>
+                        <p>このJPEGでは<code>AuxiliaryImageType</code>の値が<code>hdrgainmap</code>で終わります。サンプルにAppleのHDRゲインマップが含まれていることを確認できます。</p>
+                        <p>ほかのHDR形式では異なるタグが使われることがあります。この方法で確認できるのは書き出したファイルのゲインマップです。明るい部分の見え方は、同じHDR対応ディスプレイとビューアで元の写真と書き出した写真を開いて比べてください。</p>
+                        <p><small>どちらのグラフもフルサイズのJPEGの白枠を除いた同じ3,000 × 4,000画素を使っています。Apple Core ImageでSDRのベース画像とゲインマップを適用したHDR画像をデコードしました。横軸は輝度の平方根、縦軸は画素数の対数で、両方とも同じ目盛りです。1×がSDRの白です。</small></p>
+                    </details>
+                </section>
 <section aria-labelledby="export-example" class="section">
 <h2 id="export-example">実際の写真のエクスポート: サイズとメタデータ</h2>
 <p>2026 年 8 月の比較では、Sony ZV-E10 RAW ワークフローの<strong>2422 × 3633</strong>画像を使用し、 <strong>5% の白い境界線を持つ 4:5 フレームを</strong>リクエストしました。記録されたSimple Borderエクスポートには、カメラのメタデータと位置が保持されていました。</p>
